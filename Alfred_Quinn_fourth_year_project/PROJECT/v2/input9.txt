@@ -1,0 +1,7 @@
+1,LongStraight,5,Start1,5,0
+2,LongStraight,5,Start2,5,0
+3,LongStraight,5,Start3,5,0
+4,LongStraight,5,Start4,5,0
+5,LongRight,5,Start5,5,360
+6,LongRight,5,Start6,5,360
+7,LongRight,5,Start3,5,360

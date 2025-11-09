@@ -1,0 +1,7 @@
+LongRight (ID: 6, Length: 5.0, Start: Start6, Radius: 5.0, Angle: 360.0)
+LongRight (ID: 7, Length: 5.0, Start: Start3, Radius: 5.0, Angle: 360.0)
+LongRight (ID: 7, Length: 5.0, Start: Start3, Radius: 5.0, Angle: 360.0)
+LongRight (ID: 5, Length: 5.0, Start: Start5, Radius: 5.0, Angle: 360.0)
+LongRight (ID: 6, Length: 5.0, Start: Start6, Radius: 5.0, Angle: 360.0)
+LongStraight (ID: 4, Length: 5.0, Start: Start4, Radius: 5.0, Angle: 0.0)
+LongRight (ID: 6, Length: 5.0, Start: Start6, Radius: 5.0, Angle: 360.0)

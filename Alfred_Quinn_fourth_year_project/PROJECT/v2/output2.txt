@@ -1,0 +1,1 @@
+LongStraight (ID: 1, Length: 5.0, Start: Start1, Radius: 5.0, Angle: 0.0)

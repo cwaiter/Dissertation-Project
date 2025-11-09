@@ -1,0 +1,4378 @@
+split JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (0, 0), (1, 1), E (90) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((1, 1) -> E (90)), BranchPoint @ ((0, 0) -> S (180))], 
+Parent: no piece, 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (1, 1), (1, 0), E (90),
+curve, (1, 1), (1, -1), S (180),
+curve, (1, 1), (1, 1), N (0),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, -1), S (180),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, 1), N (0),
+straight JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 0), (1, 1), E (90),
+straight JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 2), (1, -1), E (90),
+curve JUNCTION @ (1, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (1, 1), (1, -1), S (180),
+curve JUNCTION @ (1, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90)], 
+Visits: 9917, 
+Wins: 786221.3669576292
+
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((1, 1) -> E (90)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((1, 0) -> E (90.0))], 
+Parent: split JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (0, 0), (1, 1), E (90), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (1, 1), (1, 0), E (90),
+curve, (1, 1), (1, -1), S (180),
+curve, (1, 1), (1, 1), N (0),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, -1), S (180),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, 1), N (0),
+straight JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 2), (1, -1), E (90),
+curve JUNCTION @ (1, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (1, 1), (1, -1), S (180),
+curve JUNCTION @ (1, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (-1, -1), (1, -1), S (180),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (1, -1), (-1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90),
+straight, (1, 0), (1, 0), E (90.0),
+curve, (1, 0), (1, -1), S (180.0),
+curve, (1, 0), (1, 1), N (0.0),
+split JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, 0), (1, -1), S (180.0),
+split JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, 0), (1, 1), N (0.0),
+straight JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, -1), (1, 1), E (90.0),
+curve JUNCTION @ (1, 0) rotation: S (180.0) 
+	straight, (2, 0), (0, -1), S (180.0)
+	curve, (1, 0), (1, -1), S (180.0),
+curve JUNCTION @ (1, 0) rotation: N (0.0) 
+	straight, (2, 0), (0, 1), N (0.0)
+	curve, (1, 0), (1, 1), N (0.0)], 
+Visits: 9860, 
+Wins: 783356.5010665052
+
+curve JUNCTION @ (1, 0) rotation: S (180.0) 
+	straight, (2, 0), (0, -1), S (180.0)
+	curve, (1, 0), (1, -1), S (180.0) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((1, 1) -> E (90)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, 0) -> N (0.0)), BranchPoint @ ((2, -1) -> S (180.0))], 
+Parent: straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (1, 1), (1, 0), E (90),
+curve, (1, 1), (1, -1), S (180),
+curve, (1, 1), (1, 1), N (0),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, -1), S (180),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, 1), N (0),
+straight JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 2), (1, -1), E (90),
+curve JUNCTION @ (1, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (1, 1), (1, -1), S (180),
+curve JUNCTION @ (1, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (-1, -1), (1, -1), S (180),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (1, -1), (-1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90),
+straight, (2, 0), (0, 1), N (0.0),
+curve, (2, 0), (1, 1), E (90.0),
+curve, (2, 0), (-1, 1), W (270.0),
+split JUNCTION @ (2, 0) rotation: N (0.0) 
+	straight, (2, 0), (0, 1), N (0.0)
+	curve, (2, 0), (1, 1), E (90.0),
+split JUNCTION @ (2, 0) rotation: N (0.0) 
+	straight, (2, 0), (0, 1), N (0.0)
+	curve, (2, 0), (-1, 1), W (270.0),
+straight JUNCTION @ (2, 0) rotation: N (0.0) 
+	straight, (2, 0), (0, 1), N (0.0)
+	curve, (3, 0), (-1, 1), N (0.0),
+curve JUNCTION @ (2, 0) rotation: E (90.0) 
+	straight, (2, 1), (1, 0), E (90.0)
+	curve, (2, 0), (1, 1), E (90.0),
+curve JUNCTION @ (2, 0) rotation: W (270.0) 
+	straight, (2, 1), (-1, 0), W (270.0)
+	curve, (2, 0), (-1, 1), W (270.0),
+straight, (2, -1), (0, -1), S (180.0),
+curve, (2, -1), (-1, -1), W (270.0),
+curve, (2, -1), (1, -1), E (90.0),
+split JUNCTION @ (2, -1) rotation: S (180.0) 
+	straight, (2, -1), (0, -1), S (180.0)
+	curve, (2, -1), (-1, -1), W (270.0),
+split JUNCTION @ (2, -1) rotation: S (180.0) 
+	straight, (2, -1), (0, -1), S (180.0)
+	curve, (2, -1), (1, -1), E (90.0),
+straight JUNCTION @ (2, -1) rotation: S (180.0) 
+	straight, (2, -1), (0, -1), S (180.0)
+	curve, (1, -1), (1, -1), S (180.0),
+straight JUNCTION @ (2, -1) rotation: S (180.0) 
+	straight, (2, -1), (0, -1), S (180.0)
+	curve, (3, -1), (-1, -1), S (180.0),
+curve JUNCTION @ (2, -1) rotation: W (270.0) 
+	straight, (2, -2), (-1, 0), W (270.0)
+	curve, (2, -1), (-1, -1), W (270.0),
+curve JUNCTION @ (2, -1) rotation: E (90.0) 
+	straight, (2, -2), (1, 0), E (90.0)
+	curve, (2, -1), (1, -1), E (90.0)], 
+Visits: 9802, 
+Wins: 780382.6088706339
+
+curve JUNCTION @ (1, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (1, 1), (1, -1), S (180) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, -1) -> S (180.0)), BranchPoint @ ((2, 1) -> N (0))], 
+Parent: curve JUNCTION @ (1, 0) rotation: S (180.0) 
+	straight, (2, 0), (0, -1), S (180.0)
+	curve, (1, 0), (1, -1), S (180.0), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, -1), (0, -1), S (180.0),
+curve, (2, -1), (-1, -1), W (270.0),
+curve, (2, -1), (1, -1), E (90.0),
+straight, (2, 1), (0, 1), N (0),
+curve, (2, 1), (1, 1), E (90),
+curve, (2, 1), (-1, 1), W (270)], 
+Visits: 9648, 
+Wins: 771200.4144302497
+
+straight, (2, -1), (0, -1), S (180.0) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, 1) -> N (0)), BranchPoint @ ((2, -2) -> S (180.0))], 
+Parent: curve JUNCTION @ (1, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (1, 1), (1, -1), S (180), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, 1), (0, 1), N (0),
+curve, (2, 1), (1, 1), E (90),
+curve, (2, 1), (-1, 1), W (270),
+straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0)], 
+Visits: 9498, 
+Wins: 761767.4651472333
+
+curve, (2, 1), (-1, 1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, -2) -> S (180.0)), BranchPoint @ ((1, 2) -> W (270))], 
+Parent: straight, (2, -1), (0, -1), S (180.0), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0),
+straight, (1, 2), (-1, 0), W (270),
+curve, (1, 2), (-1, 1), N (0),
+curve, (1, 2), (-1, -1), S (180)], 
+Visits: 9473, 
+Wins: 760195.315810621
+
+curve, (1, 2), (-1, -1), S (180) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, -2) -> S (180.0))], 
+Parent: curve, (2, 1), (-1, 1), W (270), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0)], 
+Visits: 9455, 
+Wins: 759054.6477401019
+
+straight, (0, -1), (0, -1), S (180) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -2) -> S (180.0)), BranchPoint @ ((0, -2) -> S (180))], 
+Parent: curve, (1, 2), (-1, -1), S (180), 
+Children: [straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0),
+straight, (0, -2), (0, -1), S (180),
+curve, (0, -2), (-1, -1), W (270),
+curve, (0, -2), (1, -1), E (90)], 
+Visits: 9437, 
+Wins: 757871.2883393671
+
+straight, (0, -2), (0, -1), S (180) 
+pieces left: ['curve', 'curve', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -2) -> S (180.0)), BranchPoint @ ((0, -3) -> S (180))], 
+Parent: straight, (0, -1), (0, -1), S (180), 
+Children: [straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0),
+straight, (0, -3), (0, -1), S (180),
+curve, (0, -3), (-1, -1), W (270),
+curve, (0, -3), (1, -1), E (90)], 
+Visits: 9392, 
+Wins: 754835.6447784512
+
+curve, (0, -3), (-1, -1), W (270) 
+pieces left: ['curve', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -2) -> S (180.0)), BranchPoint @ ((-1, -4) -> W (270))], 
+Parent: straight, (0, -2), (0, -1), S (180), 
+Children: [straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0),
+straight, (-1, -4), (-1, 0), W (270),
+curve, (-1, -4), (-1, 1), N (0),
+curve, (-1, -4), (-1, -1), S (180)], 
+Visits: 9376, 
+Wins: 753758.0055239853
+
+straight, (-1, -4), (-1, 0), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -2) -> S (180.0)), BranchPoint @ ((-2, -4) -> W (270))], 
+Parent: curve, (0, -3), (-1, -1), W (270), 
+Children: [straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0),
+straight, (-2, -4), (-1, 0), W (270),
+curve, (-2, -4), (-1, 1), N (0),
+curve, (-2, -4), (-1, -1), S (180)], 
+Visits: 9248, 
+Wins: 744796.7290820502
+
+curve, (-2, -4), (-1, -1), S (180) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -2) -> S (180.0)), BranchPoint @ ((-3, -5) -> S (180))], 
+Parent: straight, (-1, -4), (-1, 0), W (270), 
+Children: [straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0),
+straight, (-3, -5), (0, -1), S (180),
+curve, (-3, -5), (-1, -1), W (270),
+curve, (-3, -5), (1, -1), E (90)], 
+Visits: 9059, 
+Wins: 731489.3459116119
+
+straight, (-3, -5), (0, -1), S (180) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -2) -> S (180.0)), BranchPoint @ ((-3, -6) -> S (180))], 
+Parent: curve, (-2, -4), (-1, -1), S (180), 
+Children: [straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0),
+straight, (-3, -6), (0, -1), S (180),
+curve, (-3, -6), (-1, -1), W (270),
+curve, (-3, -6), (1, -1), E (90)], 
+Visits: 8905, 
+Wins: 720601.2268763755
+
+curve, (-3, -6), (1, -1), E (90) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -2) -> S (180.0)), BranchPoint @ ((-2, -7) -> E (90))], 
+Parent: straight, (-3, -5), (0, -1), S (180), 
+Children: [straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0),
+straight, (-2, -7), (1, 0), E (90),
+curve, (-2, -7), (1, -1), S (180),
+curve, (-2, -7), (1, 1), N (0)], 
+Visits: 8866, 
+Wins: 717843.7041908245
+
+straight, (-2, -7), (1, 0), E (90) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight'], 
+[BranchPoint @ ((2, -2) -> S (180.0)), BranchPoint @ ((-1, -7) -> E (90))], 
+Parent: curve, (-3, -6), (1, -1), E (90), 
+Children: [straight, (2, -2), (0, -1), S (180.0),
+curve, (2, -2), (-1, -1), W (270.0),
+curve, (2, -2), (1, -1), E (90.0),
+straight, (-1, -7), (1, 0), E (90),
+curve, (-1, -7), (1, -1), S (180),
+curve, (-1, -7), (1, 1), N (0)], 
+Visits: 8855, 
+Wins: 717067.9119949528
+
+curve, (2, -2), (-1, -1), W (270.0) 
+pieces left: ['curve', 'curve', 'straight', 'straight'], 
+[BranchPoint @ ((-1, -7) -> E (90)), BranchPoint @ ((1, -3) -> W (270.0))], 
+Parent: straight, (-2, -7), (1, 0), E (90), 
+Children: [straight, (-1, -7), (1, 0), E (90),
+curve, (-1, -7), (1, -1), S (180),
+curve, (-1, -7), (1, 1), N (0),
+curve, (1, -3), (-1, -1), S (180.0)], 
+Visits: 8849, 
+Wins: 716637.6181537077
+
+curve, (-1, -7), (1, 1), N (0) 
+pieces left: ['curve', 'straight', 'straight'], 
+[BranchPoint @ ((1, -3) -> W (270.0)), BranchPoint @ ((0, -6) -> N (0))], 
+Parent: curve, (2, -2), (-1, -1), W (270.0), 
+Children: [curve, (1, -3), (-1, -1), S (180.0),
+straight, (0, -6), (0, 1), N (0),
+curve, (0, -6), (1, 1), E (90),
+curve, (0, -6), (-1, 1), W (270)], 
+Visits: 8845, 
+Wins: 716348.3774389848
+
+curve, (1, -3), (-1, -1), S (180.0) 
+pieces left: ['straight', 'straight'], 
+[BranchPoint @ ((0, -6) -> N (0)), BranchPoint @ ((0, -4) -> S (180.0))], 
+Parent: curve, (-1, -7), (1, 1), N (0), 
+Children: [straight, (0, -6), (0, 1), N (0),
+straight, (0, -4), (0, -1), S (180.0)], 
+Visits: 8839, 
+Wins: 715899.1327760083
+
+straight, (0, -6), (0, 1), N (0) 
+pieces left: ['straight'], 
+[BranchPoint @ ((0, -4) -> S (180.0)), BranchPoint @ ((0, -5) -> N (0))], 
+Parent: curve, (1, -3), (-1, -1), S (180.0), 
+Children: [straight, (0, -4), (0, -1), S (180.0),
+straight, (0, -5), (0, 1), N (0)], 
+Visits: 4419, 
+Wins: 357910.7358755436
+
+straight, (0, -4), (0, -1), S (180.0) 
+pieces left: [], 
+[], 
+Parent: straight, (0, -6), (0, 1), N (0), 
+Children: [], 
+Visits: 2209, 
+Wins: 178916.5374253113
+
+80.99435827311584 5.919556 20 2901 
+straight JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (1, 0), (-1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((1, 0) -> E (90)), BranchPoint @ ((0, 0) -> S (180))], 
+Parent: no piece, 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (1, 1), (-1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (1, 0), (1, 0), E (90),
+curve, (1, 0), (1, -1), S (180),
+curve, (1, 0), (1, 1), N (0),
+split JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 0), (1, -1), S (180),
+split JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 0), (1, 1), N (0),
+straight JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, -1), (1, 1), E (90),
+straight JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 1), (1, -1), E (90),
+curve JUNCTION @ (1, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (1, 0), (1, -1), S (180),
+curve JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (2, 0), (0, 1), N (0)
+	curve, (1, 0), (1, 1), N (0),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90)], 
+Visits: 9949, 
+Wins: 686987.715850788
+
+curve, (0, 1), (1, 1), E (90) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((1, 0) -> E (90)), BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((1, 2) -> E (90))], 
+Parent: straight JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (1, 0), (-1, 1), N (0), 
+Children: [straight, (1, 0), (1, 0), E (90),
+curve, (1, 0), (1, -1), S (180),
+curve, (1, 0), (1, 1), N (0),
+split JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 0), (1, -1), S (180),
+split JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 0), (1, 1), N (0),
+straight JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, -1), (1, 1), E (90),
+straight JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 1), (1, -1), E (90),
+curve JUNCTION @ (1, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (1, 0), (1, -1), S (180),
+curve JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (2, 0), (0, 1), N (0)
+	curve, (1, 0), (1, 1), N (0),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90),
+straight, (1, 2), (1, 0), E (90),
+curve, (1, 2), (1, -1), S (180),
+curve, (1, 2), (1, 1), N (0),
+split JUNCTION @ (1, 2) rotation: E (90) 
+	straight, (1, 2), (1, 0), E (90)
+	curve, (1, 2), (1, -1), S (180),
+split JUNCTION @ (1, 2) rotation: E (90) 
+	straight, (1, 2), (1, 0), E (90)
+	curve, (1, 2), (1, 1), N (0),
+straight JUNCTION @ (1, 2) rotation: E (90) 
+	straight, (1, 2), (1, 0), E (90)
+	curve, (1, 1), (1, 1), E (90),
+straight JUNCTION @ (1, 2) rotation: E (90) 
+	straight, (1, 2), (1, 0), E (90)
+	curve, (1, 3), (1, -1), E (90),
+curve JUNCTION @ (1, 2) rotation: S (180) 
+	straight, (2, 2), (0, -1), S (180)
+	curve, (1, 2), (1, -1), S (180),
+curve JUNCTION @ (1, 2) rotation: N (0) 
+	straight, (2, 2), (0, 1), N (0)
+	curve, (1, 2), (1, 1), N (0)], 
+Visits: 9893, 
+Wins: 684156.1036032138
+
+curve, (1, 2), (1, -1), S (180) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((1, 0) -> E (90)), BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((2, 1) -> S (180))], 
+Parent: curve, (0, 1), (1, 1), E (90), 
+Children: [straight, (1, 0), (1, 0), E (90),
+curve, (1, 0), (1, -1), S (180),
+curve, (1, 0), (1, 1), N (0),
+split JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 0), (1, -1), S (180),
+split JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 0), (1, 1), N (0),
+straight JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, -1), (1, 1), E (90),
+straight JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 1), (1, -1), E (90),
+curve JUNCTION @ (1, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (1, 0), (1, -1), S (180),
+curve JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (2, 0), (0, 1), N (0)
+	curve, (1, 0), (1, 1), N (0),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90),
+straight, (2, 1), (0, -1), S (180),
+curve, (2, 1), (-1, -1), W (270),
+curve, (2, 1), (1, -1), E (90),
+split JUNCTION @ (2, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (2, 1), (-1, -1), W (270),
+split JUNCTION @ (2, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (2, 1), (1, -1), E (90),
+straight JUNCTION @ (2, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (1, 1), (1, -1), S (180),
+straight JUNCTION @ (2, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (3, 1), (-1, -1), S (180),
+curve JUNCTION @ (2, 1) rotation: W (270) 
+	straight, (2, 0), (-1, 0), W (270)
+	curve, (2, 1), (-1, -1), W (270),
+curve JUNCTION @ (2, 1) rotation: E (90) 
+	straight, (2, 0), (1, 0), E (90)
+	curve, (2, 1), (1, -1), E (90)], 
+Visits: 9851, 
+Wins: 681993.7890168364
+
+curve JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (2, 0), (0, 1), N (0)
+	curve, (1, 0), (1, 1), N (0) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((2, 0) -> S (180))], 
+Parent: curve, (1, 2), (1, -1), S (180), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90),
+straight, (2, 0), (0, -1), S (180),
+curve, (2, 0), (-1, -1), W (270),
+curve, (2, 0), (1, -1), E (90),
+split JUNCTION @ (2, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (2, 0), (-1, -1), W (270),
+split JUNCTION @ (2, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (2, 0), (1, -1), E (90),
+straight JUNCTION @ (2, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (3, 0), (-1, -1), S (180),
+curve JUNCTION @ (2, 0) rotation: W (270) 
+	straight, (2, -1), (-1, 0), W (270)
+	curve, (2, 0), (-1, -1), W (270),
+curve JUNCTION @ (2, 0) rotation: E (90) 
+	straight, (2, -1), (1, 0), E (90)
+	curve, (2, 0), (1, -1), E (90)], 
+Visits: 9785, 
+Wins: 678190.5902556624
+
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((2, 0) -> S (180)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((1, -1) -> E (90))], 
+Parent: curve JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (2, 0), (0, 1), N (0)
+	curve, (1, 0), (1, 1), N (0), 
+Children: [straight, (2, 0), (0, -1), S (180),
+curve, (2, 0), (-1, -1), W (270),
+curve, (2, 0), (1, -1), E (90),
+split JUNCTION @ (2, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (2, 0), (-1, -1), W (270),
+split JUNCTION @ (2, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (2, 0), (1, -1), E (90),
+straight JUNCTION @ (2, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (3, 0), (-1, -1), S (180),
+curve JUNCTION @ (2, 0) rotation: W (270) 
+	straight, (2, -1), (-1, 0), W (270)
+	curve, (2, 0), (-1, -1), W (270),
+curve JUNCTION @ (2, 0) rotation: E (90) 
+	straight, (2, -1), (1, 0), E (90)
+	curve, (2, 0), (1, -1), E (90),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (-1, -1), (1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90),
+straight, (1, -1), (1, 0), E (90),
+curve, (1, -1), (1, -1), S (180),
+curve, (1, -1), (1, 1), N (0),
+split JUNCTION @ (1, -1) rotation: E (90) 
+	straight, (1, -1), (1, 0), E (90)
+	curve, (1, -1), (1, -1), S (180),
+split JUNCTION @ (1, -1) rotation: E (90) 
+	straight, (1, -1), (1, 0), E (90)
+	curve, (1, -1), (1, 1), N (0),
+straight JUNCTION @ (1, -1) rotation: E (90) 
+	straight, (1, -1), (1, 0), E (90)
+	curve, (1, -2), (1, 1), E (90),
+curve JUNCTION @ (1, -1) rotation: S (180) 
+	straight, (2, -1), (0, -1), S (180)
+	curve, (1, -1), (1, -1), S (180),
+curve JUNCTION @ (1, -1) rotation: N (0) 
+	straight, (2, -1), (0, 1), N (0)
+	curve, (1, -1), (1, 1), N (0)], 
+Visits: 9762, 
+Wins: 676804.2598011742
+
+curve JUNCTION @ (2, 0) rotation: W (270) 
+	straight, (2, -1), (-1, 0), W (270)
+	curve, (2, 0), (-1, -1), W (270) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, -1) -> E (90))], 
+Parent: split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, -1), (1, 0), E (90),
+curve, (2, -1), (1, -1), S (180),
+curve, (2, -1), (1, 1), N (0)], 
+Visits: 9714, 
+Wins: 673771.2756447481
+
+curve, (2, -1), (1, 1), N (0) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((3, 0) -> N (0))], 
+Parent: curve JUNCTION @ (2, 0) rotation: W (270) 
+	straight, (2, -1), (-1, 0), W (270)
+	curve, (2, 0), (-1, -1), W (270), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (3, 0), (0, 1), N (0),
+curve, (3, 0), (1, 1), E (90)], 
+Visits: 9633, 
+Wins: 668334.6342121311
+
+curve, (3, 0), (1, 1), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((4, 1) -> E (90))], 
+Parent: curve, (2, -1), (1, 1), N (0), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (4, 1), (1, 0), E (90),
+curve, (4, 1), (1, -1), S (180),
+curve, (4, 1), (1, 1), N (0)], 
+Visits: 9461, 
+Wins: 656577.3024474019
+
+curve, (4, 1), (1, 1), N (0) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((5, 2) -> N (0))], 
+Parent: curve, (3, 0), (1, 1), E (90), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (5, 2), (0, 1), N (0),
+curve, (5, 2), (1, 1), E (90),
+curve, (5, 2), (-1, 1), W (270)], 
+Visits: 9325, 
+Wins: 647261.2779875656
+
+curve, (5, 2), (-1, 1), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((4, 3) -> W (270))], 
+Parent: curve, (4, 1), (1, 1), N (0), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (4, 3), (-1, 0), W (270),
+curve, (4, 3), (-1, 1), N (0),
+curve, (4, 3), (-1, -1), S (180)], 
+Visits: 9034, 
+Wins: 627206.8144136862
+
+curve, (4, 3), (-1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((3, 2) -> S (180))], 
+Parent: curve, (5, 2), (-1, 1), W (270), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (3, 2), (0, -1), S (180)], 
+Visits: 7417, 
+Wins: 515143.8134113773
+
+straight, (3, 2), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((3, 1) -> S (180))], 
+Parent: curve, (4, 3), (-1, -1), S (180), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90)], 
+Visits: 1933, 
+Wins: 134259.43684214988
+
+straight, (0, -1), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, 1) -> S (180)), BranchPoint @ ((0, -2) -> S (180))], 
+Parent: straight, (3, 2), (0, -1), S (180), 
+Children: [straight, (0, -2), (0, -1), S (180),
+curve, (0, -2), (-1, -1), W (270),
+curve, (0, -2), (1, -1), E (90)], 
+Visits: 644, 
+Wins: 44729.99344352863
+
+straight, (0, -2), (0, -1), S (180) 
+pieces left: ['straight', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, 1) -> S (180)), BranchPoint @ ((0, -3) -> S (180))], 
+Parent: straight, (0, -1), (0, -1), S (180), 
+Children: [straight, (0, -3), (0, -1), S (180),
+curve, (0, -3), (-1, -1), W (270),
+curve, (0, -3), (1, -1), E (90)], 
+Visits: 215, 
+Wins: 14933.149985029202
+
+straight, (0, -3), (0, -1), S (180) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, 1) -> S (180)), BranchPoint @ ((0, -4) -> S (180))], 
+Parent: straight, (0, -2), (0, -1), S (180), 
+Children: [straight, (0, -4), (0, -1), S (180),
+curve, (0, -4), (-1, -1), W (270),
+curve, (0, -4), (1, -1), E (90)], 
+Visits: 72, 
+Wins: 5000.8688321958125
+
+straight, (0, -4), (0, -1), S (180) 
+pieces left: ['curve', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, 1) -> S (180)), BranchPoint @ ((0, -5) -> S (180))], 
+Parent: straight, (0, -3), (0, -1), S (180), 
+Children: [straight, (0, -5), (0, -1), S (180),
+curve, (0, -5), (-1, -1), W (270),
+curve, (0, -5), (1, -1), E (90)], 
+Visits: 24, 
+Wins: 1666.956277398605
+
+straight, (0, -5), (0, -1), S (180) 
+pieces left: ['curve', 'straight', 'straight'], 
+[BranchPoint @ ((3, 1) -> S (180)), BranchPoint @ ((0, -6) -> S (180))], 
+Parent: straight, (0, -4), (0, -1), S (180), 
+Children: [straight, (0, -6), (0, -1), S (180),
+curve, (0, -6), (-1, -1), W (270),
+curve, (0, -6), (1, -1), E (90)], 
+Visits: 8, 
+Wins: 555.6520924662015
+
+straight, (0, -6), (0, -1), S (180) 
+pieces left: ['curve', 'straight'], 
+[BranchPoint @ ((3, 1) -> S (180)), BranchPoint @ ((0, -7) -> S (180))], 
+Parent: straight, (0, -5), (0, -1), S (180), 
+Children: [straight, (0, -7), (0, -1), S (180),
+curve, (0, -7), (-1, -1), W (270),
+curve, (0, -7), (1, -1), E (90)], 
+Visits: 3, 
+Wins: 208.36953467482556
+
+straight, (0, -7), (0, -1), S (180) 
+pieces left: ['curve'], 
+[BranchPoint @ ((3, 1) -> S (180)), BranchPoint @ ((0, -8) -> S (180))], 
+Parent: straight, (0, -6), (0, -1), S (180), 
+Children: [], 
+Visits: 1, 
+Wins: 69.45651155827518
+
+67.37207867984415 5.203114 19 3949 
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, 1), (-1, 0), W (270)
+	curve, (0, 0), (-1, 1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> E (90)), BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((0, 0) -> S (180))], 
+Parent: no piece, 
+Children: [straight, (0, 1), (1, 0), E (90),
+curve, (0, 1), (1, -1), S (180),
+curve, (0, 1), (1, 1), N (0),
+split JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 1), (1, 0), E (90)
+	curve, (0, 1), (1, -1), S (180),
+split JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 1), (1, 0), E (90)
+	curve, (0, 1), (1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 1), (1, 0), E (90)
+	curve, (0, 2), (1, -1), E (90),
+curve JUNCTION @ (0, 1) rotation: S (180) 
+	straight, (1, 1), (0, -1), S (180)
+	curve, (0, 1), (1, -1), S (180),
+curve JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (1, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), N (0),
+straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90)], 
+Visits: 9953, 
+Wins: 684149.1264716756
+
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> E (90)), BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((0, -1) -> E (90)), BranchPoint @ ((-1, -1) -> W (270))], 
+Parent: curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, 1), (-1, 0), W (270)
+	curve, (0, 0), (-1, 1), W (270), 
+Children: [straight, (0, 1), (1, 0), E (90),
+curve, (0, 1), (1, -1), S (180),
+curve, (0, 1), (1, 1), N (0),
+split JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 1), (1, 0), E (90)
+	curve, (0, 1), (1, -1), S (180),
+split JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 1), (1, 0), E (90)
+	curve, (0, 1), (1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 1), (1, 0), E (90)
+	curve, (0, 2), (1, -1), E (90),
+curve JUNCTION @ (0, 1) rotation: S (180) 
+	straight, (1, 1), (0, -1), S (180)
+	curve, (0, 1), (1, -1), S (180),
+curve JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (1, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), N (0),
+straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (0, -1), (1, 0), E (90),
+curve, (0, -1), (1, -1), S (180),
+curve, (0, -1), (1, 1), N (0),
+split JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, -1), (1, -1), S (180),
+split JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, -1), (1, 1), N (0),
+straight JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, -2), (1, 1), E (90),
+curve JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (1, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: N (0) 
+	straight, (1, -1), (0, 1), N (0)
+	curve, (0, -1), (1, 1), N (0),
+straight, (-1, -1), (-1, 0), W (270),
+curve, (-1, -1), (-1, 1), N (0),
+curve, (-1, -1), (-1, -1), S (180),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), N (0),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, -1), S (180),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, -1), W (270),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -2), (-1, 1), W (270),
+curve JUNCTION @ (-1, -1) rotation: N (0) 
+	straight, (-2, -1), (0, 1), N (0)
+	curve, (-1, -1), (-1, 1), N (0),
+curve JUNCTION @ (-1, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-1, -1), (-1, -1), S (180)], 
+Visits: 9814, 
+Wins: 677097.1272350413
+
+curve, (0, -1), (1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> E (90)), BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((-1, -1) -> W (270)), BranchPoint @ ((1, 0) -> N (0))], 
+Parent: curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270), 
+Children: [straight, (0, 1), (1, 0), E (90),
+curve, (0, 1), (1, -1), S (180),
+curve, (0, 1), (1, 1), N (0),
+split JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 1), (1, 0), E (90)
+	curve, (0, 1), (1, -1), S (180),
+split JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 1), (1, 0), E (90)
+	curve, (0, 1), (1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 1), (1, 0), E (90)
+	curve, (0, 2), (1, -1), E (90),
+curve JUNCTION @ (0, 1) rotation: S (180) 
+	straight, (1, 1), (0, -1), S (180)
+	curve, (0, 1), (1, -1), S (180),
+curve JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (1, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), N (0),
+straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (-1, -1), (-1, 0), W (270),
+curve, (-1, -1), (-1, 1), N (0),
+curve, (-1, -1), (-1, -1), S (180),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), N (0),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, -1), S (180),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, -1), W (270),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -2), (-1, 1), W (270),
+curve JUNCTION @ (-1, -1) rotation: N (0) 
+	straight, (-2, -1), (0, 1), N (0)
+	curve, (-1, -1), (-1, 1), N (0),
+curve JUNCTION @ (-1, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-1, -1), (-1, -1), S (180),
+straight, (1, 0), (0, 1), N (0),
+curve, (1, 0), (1, 1), E (90),
+curve, (1, 0), (-1, 1), W (270),
+split JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (1, 0), (0, 1), N (0)
+	curve, (1, 0), (1, 1), E (90),
+split JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (1, 0), (0, 1), N (0)
+	curve, (1, 0), (-1, 1), W (270),
+straight JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (1, 0), (0, 1), N (0)
+	curve, (2, 0), (-1, 1), N (0),
+curve JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 0), (1, 1), E (90),
+curve JUNCTION @ (1, 0) rotation: W (270) 
+	straight, (1, 1), (-1, 0), W (270)
+	curve, (1, 0), (-1, 1), W (270)], 
+Visits: 9736, 
+Wins: 672980.3267437782
+
+curve JUNCTION @ (1, 0) rotation: W (270) 
+	straight, (1, 1), (-1, 0), W (270)
+	curve, (1, 0), (-1, 1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((-1, -1) -> W (270)), BranchPoint @ ((1, 1) -> E (90))], 
+Parent: curve, (0, -1), (1, 1), N (0), 
+Children: [straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (-1, -1), (-1, 0), W (270),
+curve, (-1, -1), (-1, 1), N (0),
+curve, (-1, -1), (-1, -1), S (180),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), N (0),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, -1), S (180),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, -1), W (270),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -2), (-1, 1), W (270),
+curve JUNCTION @ (-1, -1) rotation: N (0) 
+	straight, (-2, -1), (0, 1), N (0)
+	curve, (-1, -1), (-1, 1), N (0),
+curve JUNCTION @ (-1, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-1, -1), (-1, -1), S (180),
+straight, (1, 1), (1, 0), E (90),
+curve, (1, 1), (1, -1), S (180),
+curve, (1, 1), (1, 1), N (0),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, -1), S (180),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, 1), N (0),
+straight JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 2), (1, -1), E (90),
+curve JUNCTION @ (1, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (1, 1), (1, -1), S (180),
+curve JUNCTION @ (1, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0)], 
+Visits: 9631, 
+Wins: 666687.5363683384
+
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, -1) -> W (270)), BranchPoint @ ((1, 1) -> E (90)), BranchPoint @ ((-2, 1) -> N (0)), BranchPoint @ ((-2, 0) -> S (180))], 
+Parent: curve JUNCTION @ (1, 0) rotation: W (270) 
+	straight, (1, 1), (-1, 0), W (270)
+	curve, (1, 0), (-1, 1), W (270), 
+Children: [straight, (-1, -1), (-1, 0), W (270),
+curve, (-1, -1), (-1, 1), N (0),
+curve, (-1, -1), (-1, -1), S (180),
+straight, (1, 1), (1, 0), E (90),
+curve, (1, 1), (1, -1), S (180),
+curve, (1, 1), (1, 1), N (0),
+straight, (-2, 1), (0, 1), N (0),
+curve, (-2, 1), (1, 1), E (90),
+curve, (-2, 1), (-1, 1), W (270),
+straight, (-2, 0), (0, -1), S (180),
+curve, (-2, 0), (-1, -1), W (270),
+curve, (-2, 0), (1, -1), E (90)], 
+Visits: 9538, 
+Wins: 660819.8404851564
+
+curve, (-1, -1), (-1, 1), N (0) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((1, 1) -> E (90)), BranchPoint @ ((-2, 1) -> N (0))], 
+Parent: curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180), 
+Children: [straight, (1, 1), (1, 0), E (90),
+curve, (1, 1), (1, -1), S (180),
+curve, (1, 1), (1, 1), N (0),
+straight, (-2, 1), (0, 1), N (0),
+curve, (-2, 1), (1, 1), E (90),
+curve, (-2, 1), (-1, 1), W (270)], 
+Visits: 9516, 
+Wins: 659407.9609536128
+
+curve, (1, 1), (1, -1), S (180) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, 1) -> N (0)), BranchPoint @ ((2, 0) -> S (180))], 
+Parent: curve, (-1, -1), (-1, 1), N (0), 
+Children: [straight, (-2, 1), (0, 1), N (0),
+curve, (-2, 1), (1, 1), E (90),
+curve, (-2, 1), (-1, 1), W (270),
+straight, (2, 0), (0, -1), S (180),
+curve, (2, 0), (-1, -1), W (270),
+curve, (2, 0), (1, -1), E (90)], 
+Visits: 9229, 
+Wins: 639994.3830426869
+
+curve, (-2, 1), (1, 1), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, 0) -> S (180)), BranchPoint @ ((-1, 2) -> E (90))], 
+Parent: curve, (1, 1), (1, -1), S (180), 
+Children: [straight, (2, 0), (0, -1), S (180),
+curve, (2, 0), (-1, -1), W (270),
+curve, (2, 0), (1, -1), E (90),
+straight, (-1, 2), (1, 0), E (90),
+curve, (-1, 2), (1, 1), N (0)], 
+Visits: 9147, 
+Wins: 634453.3272297123
+
+curve, (2, 0), (1, -1), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, 2) -> E (90)), BranchPoint @ ((3, -1) -> E (90))], 
+Parent: curve, (-2, 1), (1, 1), E (90), 
+Children: [straight, (-1, 2), (1, 0), E (90),
+curve, (-1, 2), (1, 1), N (0),
+straight, (3, -1), (1, 0), E (90),
+curve, (3, -1), (1, -1), S (180),
+curve, (3, -1), (1, 1), N (0)], 
+Visits: 8924, 
+Wins: 619197.9349255662
+
+curve, (-1, 2), (1, 1), N (0) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, -1) -> E (90)), BranchPoint @ ((0, 3) -> N (0))], 
+Parent: curve, (2, 0), (1, -1), E (90), 
+Children: [straight, (3, -1), (1, 0), E (90),
+curve, (3, -1), (1, -1), S (180),
+curve, (3, -1), (1, 1), N (0),
+straight, (0, 3), (0, 1), N (0),
+curve, (0, 3), (1, 1), E (90),
+curve, (0, 3), (-1, 1), W (270)], 
+Visits: 8695, 
+Wins: 603477.9499181391
+
+curve, (0, 3), (-1, 1), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, -1) -> E (90)), BranchPoint @ ((-1, 4) -> W (270))], 
+Parent: curve, (-1, 2), (1, 1), N (0), 
+Children: [straight, (3, -1), (1, 0), E (90),
+curve, (3, -1), (1, -1), S (180),
+curve, (3, -1), (1, 1), N (0),
+straight, (-1, 4), (-1, 0), W (270),
+curve, (-1, 4), (-1, 1), N (0),
+curve, (-1, 4), (-1, -1), S (180)], 
+Visits: 7591, 
+Wins: 527031.0065289158
+
+curve, (-1, 4), (-1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, -1) -> E (90)), BranchPoint @ ((-2, 3) -> S (180))], 
+Parent: curve, (0, 3), (-1, 1), W (270), 
+Children: [straight, (3, -1), (1, 0), E (90),
+straight, (-2, 3), (0, -1), S (180)], 
+Visits: 6679, 
+Wins: 463893.9875711599
+
+straight, (-2, 3), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, -1) -> E (90)), BranchPoint @ ((-2, 2) -> S (180))], 
+Parent: curve, (-1, 4), (-1, -1), S (180), 
+Children: [straight, (3, -1), (1, 0), E (90)], 
+Visits: 3423, 
+Wins: 237749.63906396675
+
+straight, (3, -1), (1, 0), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, 2) -> S (180)), BranchPoint @ ((4, -1) -> E (90))], 
+Parent: straight, (-2, 3), (0, -1), S (180), 
+Children: [straight, (4, -1), (1, 0), E (90)], 
+Visits: 3422, 
+Wins: 237680.18255240849
+
+straight, (4, -1), (1, 0), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, 2) -> S (180)), BranchPoint @ ((5, -1) -> E (90))], 
+Parent: straight, (3, -1), (1, 0), E (90), 
+Children: [straight, (5, -1), (1, 0), E (90)], 
+Visits: 3421, 
+Wins: 237610.72604085022
+
+straight, (5, -1), (1, 0), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, 2) -> S (180)), BranchPoint @ ((6, -1) -> E (90))], 
+Parent: straight, (4, -1), (1, 0), E (90), 
+Children: [straight, (6, -1), (1, 0), E (90)], 
+Visits: 3420, 
+Wins: 237541.26952929195
+
+straight, (6, -1), (1, 0), E (90) 
+pieces left: ['straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, 2) -> S (180)), BranchPoint @ ((7, -1) -> E (90))], 
+Parent: straight, (5, -1), (1, 0), E (90), 
+Children: [straight, (7, -1), (1, 0), E (90)], 
+Visits: 3419, 
+Wins: 237471.8130177337
+
+straight, (7, -1), (1, 0), E (90) 
+pieces left: ['straight', 'straight'], 
+[BranchPoint @ ((-2, 2) -> S (180)), BranchPoint @ ((8, -1) -> E (90))], 
+Parent: straight, (6, -1), (1, 0), E (90), 
+Children: [straight, (8, -1), (1, 0), E (90)], 
+Visits: 3418, 
+Wins: 237402.35650617542
+
+straight, (8, -1), (1, 0), E (90) 
+pieces left: ['straight'], 
+[BranchPoint @ ((-2, 2) -> S (180)), BranchPoint @ ((9, -1) -> E (90))], 
+Parent: straight, (7, -1), (1, 0), E (90), 
+Children: [straight, (9, -1), (1, 0), E (90)], 
+Visits: 3417, 
+Wins: 237332.89999461715
+
+straight, (9, -1), (1, 0), E (90) 
+pieces left: [], 
+[BranchPoint @ ((-2, 2) -> S (180)), BranchPoint @ ((10, -1) -> E (90))], 
+Parent: straight, (8, -1), (1, 0), E (90), 
+Children: [], 
+Visits: 3416, 
+Wins: 237263.4434830589
+
+69.45651155827518 6.792265 20 5606 
+curve, (0, 0), (-1, 1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((0, 0) -> S (180))], 
+Parent: no piece, 
+Children: [straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90)], 
+Visits: 9977, 
+Wins: 620463.9032564781
+
+curve, (0, 0), (-1, -1), W (270) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((-1, -1) -> W (270))], 
+Parent: curve, (0, 0), (-1, 1), W (270), 
+Children: [straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (-1, -1), (-1, 0), W (270),
+curve, (-1, -1), (-1, 1), N (0),
+curve, (-1, -1), (-1, -1), S (180),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), N (0),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, -1), S (180),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, -1), W (270),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -2), (-1, 1), W (270),
+curve JUNCTION @ (-1, -1) rotation: N (0) 
+	straight, (-2, -1), (0, 1), N (0)
+	curve, (-1, -1), (-1, 1), N (0),
+curve JUNCTION @ (-1, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-1, -1), (-1, -1), S (180)], 
+Visits: 9932, 
+Wins: 618181.0894104538
+
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-1, -1) -> W (270)), BranchPoint @ ((-2, 1) -> N (0)), BranchPoint @ ((-2, 0) -> S (180))], 
+Parent: curve, (0, 0), (-1, -1), W (270), 
+Children: [straight, (-1, -1), (-1, 0), W (270),
+curve, (-1, -1), (-1, 1), N (0),
+curve, (-1, -1), (-1, -1), S (180),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), N (0),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, -1), S (180),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, -1), W (270),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -2), (-1, 1), W (270),
+curve JUNCTION @ (-1, -1) rotation: N (0) 
+	straight, (-2, -1), (0, 1), N (0)
+	curve, (-1, -1), (-1, 1), N (0),
+curve JUNCTION @ (-1, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-1, -1), (-1, -1), S (180),
+straight, (-2, 1), (0, 1), N (0),
+curve, (-2, 1), (1, 1), E (90),
+curve, (-2, 1), (-1, 1), W (270),
+split JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-2, 1), (1, 1), E (90),
+split JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-2, 1), (-1, 1), W (270),
+straight JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-3, 1), (1, 1), N (0),
+curve JUNCTION @ (-2, 1) rotation: E (90) 
+	straight, (-2, 2), (1, 0), E (90)
+	curve, (-2, 1), (1, 1), E (90),
+curve JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 2), (-1, 0), W (270)
+	curve, (-2, 1), (-1, 1), W (270),
+straight, (-2, 0), (0, -1), S (180),
+curve, (-2, 0), (-1, -1), W (270),
+curve, (-2, 0), (1, -1), E (90),
+split JUNCTION @ (-2, 0) rotation: S (180) 
+	straight, (-2, 0), (0, -1), S (180)
+	curve, (-2, 0), (-1, -1), W (270),
+split JUNCTION @ (-2, 0) rotation: S (180) 
+	straight, (-2, 0), (0, -1), S (180)
+	curve, (-2, 0), (1, -1), E (90),
+straight JUNCTION @ (-2, 0) rotation: S (180) 
+	straight, (-2, 0), (0, -1), S (180)
+	curve, (-3, 0), (1, -1), S (180),
+straight JUNCTION @ (-2, 0) rotation: S (180) 
+	straight, (-2, 0), (0, -1), S (180)
+	curve, (-1, 0), (-1, -1), S (180),
+curve JUNCTION @ (-2, 0) rotation: W (270) 
+	straight, (-2, -1), (-1, 0), W (270)
+	curve, (-2, 0), (-1, -1), W (270),
+curve JUNCTION @ (-2, 0) rotation: E (90) 
+	straight, (-2, -1), (1, 0), E (90)
+	curve, (-2, 0), (1, -1), E (90)], 
+Visits: 9887, 
+Wins: 615833.6244454739
+
+split JUNCTION @ (-2, 0) rotation: S (180) 
+	straight, (-2, 0), (0, -1), S (180)
+	curve, (-2, 0), (1, -1), E (90) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((-2, 1) -> N (0)), BranchPoint @ ((-2, -1) -> S (180))], 
+Parent: curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180), 
+Children: [straight, (-2, 1), (0, 1), N (0),
+curve, (-2, 1), (1, 1), E (90),
+curve, (-2, 1), (-1, 1), W (270),
+split JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-2, 1), (1, 1), E (90),
+split JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-2, 1), (-1, 1), W (270),
+straight JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-3, 1), (1, 1), N (0),
+curve JUNCTION @ (-2, 1) rotation: E (90) 
+	straight, (-2, 2), (1, 0), E (90)
+	curve, (-2, 1), (1, 1), E (90),
+curve JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 2), (-1, 0), W (270)
+	curve, (-2, 1), (-1, 1), W (270),
+straight, (-2, -1), (0, -1), S (180),
+curve, (-2, -1), (-1, -1), W (270),
+curve, (-2, -1), (1, -1), E (90),
+split JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-2, -1), (-1, -1), W (270),
+split JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-2, -1), (1, -1), E (90),
+straight JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-3, -1), (1, -1), S (180),
+curve JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -2), (-1, 0), W (270)
+	curve, (-2, -1), (-1, -1), W (270),
+curve JUNCTION @ (-2, -1) rotation: E (90) 
+	straight, (-2, -2), (1, 0), E (90)
+	curve, (-2, -1), (1, -1), E (90)], 
+Visits: 6831, 
+Wins: 432453.2591071001
+
+straight JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-3, 1), (1, 1), N (0) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((-2, -1) -> S (180)), BranchPoint @ ((-2, 2) -> N (0)), BranchPoint @ ((-3, 1) -> W (270.0))], 
+Parent: split JUNCTION @ (-2, 0) rotation: S (180) 
+	straight, (-2, 0), (0, -1), S (180)
+	curve, (-2, 0), (1, -1), E (90), 
+Children: [straight, (-2, -1), (0, -1), S (180),
+curve, (-2, -1), (-1, -1), W (270),
+curve, (-2, -1), (1, -1), E (90),
+split JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-2, -1), (-1, -1), W (270),
+split JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-2, -1), (1, -1), E (90),
+straight JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-3, -1), (1, -1), S (180),
+curve JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -2), (-1, 0), W (270)
+	curve, (-2, -1), (-1, -1), W (270),
+curve JUNCTION @ (-2, -1) rotation: E (90) 
+	straight, (-2, -2), (1, 0), E (90)
+	curve, (-2, -1), (1, -1), E (90),
+straight, (-2, 2), (0, 1), N (0),
+curve, (-2, 2), (1, 1), E (90),
+curve, (-2, 2), (-1, 1), W (270),
+split JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-2, 2), (1, 1), E (90),
+split JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-2, 2), (-1, 1), W (270),
+straight JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-1, 2), (-1, 1), N (0),
+straight JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-3, 2), (1, 1), N (0),
+curve JUNCTION @ (-2, 2) rotation: E (90) 
+	straight, (-2, 3), (1, 0), E (90)
+	curve, (-2, 2), (1, 1), E (90),
+curve JUNCTION @ (-2, 2) rotation: W (270) 
+	straight, (-2, 3), (-1, 0), W (270)
+	curve, (-2, 2), (-1, 1), W (270),
+straight, (-3, 1), (-1, 0), W (270.0),
+curve, (-3, 1), (-1, 1), N (0.0),
+curve, (-3, 1), (-1, -1), S (180.0),
+split JUNCTION @ (-3, 1) rotation: W (270.0) 
+	straight, (-3, 1), (-1, 0), W (270.0)
+	curve, (-3, 1), (-1, 1), N (0.0),
+split JUNCTION @ (-3, 1) rotation: W (270.0) 
+	straight, (-3, 1), (-1, 0), W (270.0)
+	curve, (-3, 1), (-1, -1), S (180.0),
+straight JUNCTION @ (-3, 1) rotation: W (270.0) 
+	straight, (-3, 1), (-1, 0), W (270.0)
+	curve, (-3, 2), (-1, -1), W (270.0),
+straight JUNCTION @ (-3, 1) rotation: W (270.0) 
+	straight, (-3, 1), (-1, 0), W (270.0)
+	curve, (-3, 0), (-1, 1), W (270.0),
+curve JUNCTION @ (-3, 1) rotation: N (0.0) 
+	straight, (-4, 1), (0, 1), N (0.0)
+	curve, (-3, 1), (-1, 1), N (0.0),
+curve JUNCTION @ (-3, 1) rotation: S (180.0) 
+	straight, (-4, 1), (0, -1), S (180.0)
+	curve, (-3, 1), (-1, -1), S (180.0)], 
+Visits: 4050, 
+Wins: 265189.7497883773
+
+curve, (-3, 1), (-1, 1), N (0.0) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((-2, -1) -> S (180)), BranchPoint @ ((-2, 2) -> N (0)), BranchPoint @ ((-4, 2) -> N (0.0))], 
+Parent: straight JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-3, 1), (1, 1), N (0), 
+Children: [straight, (-2, -1), (0, -1), S (180),
+curve, (-2, -1), (-1, -1), W (270),
+curve, (-2, -1), (1, -1), E (90),
+split JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-2, -1), (-1, -1), W (270),
+split JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-2, -1), (1, -1), E (90),
+straight JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-3, -1), (1, -1), S (180),
+curve JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -2), (-1, 0), W (270)
+	curve, (-2, -1), (-1, -1), W (270),
+curve JUNCTION @ (-2, -1) rotation: E (90) 
+	straight, (-2, -2), (1, 0), E (90)
+	curve, (-2, -1), (1, -1), E (90),
+straight, (-2, 2), (0, 1), N (0),
+curve, (-2, 2), (1, 1), E (90),
+curve, (-2, 2), (-1, 1), W (270),
+split JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-2, 2), (1, 1), E (90),
+split JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-2, 2), (-1, 1), W (270),
+straight JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-1, 2), (-1, 1), N (0),
+straight JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-3, 2), (1, 1), N (0),
+curve JUNCTION @ (-2, 2) rotation: E (90) 
+	straight, (-2, 3), (1, 0), E (90)
+	curve, (-2, 2), (1, 1), E (90),
+curve JUNCTION @ (-2, 2) rotation: W (270) 
+	straight, (-2, 3), (-1, 0), W (270)
+	curve, (-2, 2), (-1, 1), W (270),
+straight, (-4, 2), (0, 1), N (0.0),
+curve, (-4, 2), (1, 1), E (90.0),
+curve, (-4, 2), (-1, 1), W (270.0),
+split JUNCTION @ (-4, 2) rotation: N (0.0) 
+	straight, (-4, 2), (0, 1), N (0.0)
+	curve, (-4, 2), (1, 1), E (90.0),
+split JUNCTION @ (-4, 2) rotation: N (0.0) 
+	straight, (-4, 2), (0, 1), N (0.0)
+	curve, (-4, 2), (-1, 1), W (270.0),
+straight JUNCTION @ (-4, 2) rotation: N (0.0) 
+	straight, (-4, 2), (0, 1), N (0.0)
+	curve, (-3, 2), (-1, 1), N (0.0),
+straight JUNCTION @ (-4, 2) rotation: N (0.0) 
+	straight, (-4, 2), (0, 1), N (0.0)
+	curve, (-5, 2), (1, 1), N (0.0),
+curve JUNCTION @ (-4, 2) rotation: E (90.0) 
+	straight, (-4, 3), (1, 0), E (90.0)
+	curve, (-4, 2), (1, 1), E (90.0),
+curve JUNCTION @ (-4, 2) rotation: W (270.0) 
+	straight, (-4, 3), (-1, 0), W (270.0)
+	curve, (-4, 2), (-1, 1), W (270.0)], 
+Visits: 3330, 
+Wins: 221800.04840516415
+
+curve JUNCTION @ (-2, 2) rotation: W (270) 
+	straight, (-2, 3), (-1, 0), W (270)
+	curve, (-2, 2), (-1, 1), W (270) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -1) -> S (180)), BranchPoint @ ((-4, 2) -> N (0.0)), BranchPoint @ ((-2, 3) -> E (90)), BranchPoint @ ((-3, 3) -> W (270))], 
+Parent: curve, (-3, 1), (-1, 1), N (0.0), 
+Children: [straight, (-2, -1), (0, -1), S (180),
+curve, (-2, -1), (-1, -1), W (270),
+curve, (-2, -1), (1, -1), E (90),
+straight, (-4, 2), (0, 1), N (0.0),
+curve, (-4, 2), (1, 1), E (90.0),
+curve, (-4, 2), (-1, 1), W (270.0),
+straight, (-2, 3), (1, 0), E (90),
+curve, (-2, 3), (1, -1), S (180),
+curve, (-2, 3), (1, 1), N (0),
+straight, (-3, 3), (-1, 0), W (270),
+curve, (-3, 3), (-1, 1), N (0),
+curve, (-3, 3), (-1, -1), S (180)], 
+Visits: 3224, 
+Wins: 215368.28956917426
+
+curve, (-3, 3), (-1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -1) -> S (180)), BranchPoint @ ((-2, 3) -> E (90))], 
+Parent: curve JUNCTION @ (-2, 2) rotation: W (270) 
+	straight, (-2, 3), (-1, 0), W (270)
+	curve, (-2, 2), (-1, 1), W (270), 
+Children: [straight, (-2, -1), (0, -1), S (180),
+curve, (-2, -1), (-1, -1), W (270),
+curve, (-2, -1), (1, -1), E (90),
+straight, (-2, 3), (1, 0), E (90),
+curve, (-2, 3), (1, -1), S (180),
+curve, (-2, 3), (1, 1), N (0)], 
+Visits: 3206, 
+Wins: 214273.7901045382
+
+curve, (-2, 3), (1, 1), N (0) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -1) -> S (180)), BranchPoint @ ((-1, 4) -> N (0))], 
+Parent: curve, (-3, 3), (-1, -1), S (180), 
+Children: [straight, (-2, -1), (0, -1), S (180),
+curve, (-2, -1), (-1, -1), W (270),
+curve, (-2, -1), (1, -1), E (90),
+straight, (-1, 4), (0, 1), N (0),
+curve, (-1, 4), (1, 1), E (90),
+curve, (-1, 4), (-1, 1), W (270)], 
+Visits: 2676, 
+Wins: 178952.62492994955
+
+straight, (-2, -1), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, 4) -> N (0)), BranchPoint @ ((-2, -2) -> S (180))], 
+Parent: curve, (-2, 3), (1, 1), N (0), 
+Children: [straight, (-1, 4), (0, 1), N (0),
+curve, (-1, 4), (1, 1), E (90),
+curve, (-1, 4), (-1, 1), W (270),
+straight, (-2, -2), (0, -1), S (180),
+curve, (-2, -2), (-1, -1), W (270),
+curve, (-2, -2), (1, -1), E (90)], 
+Visits: 446, 
+Wins: 29825.437488323943
+
+straight, (-1, 4), (0, 1), N (0) 
+pieces left: ['straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -2) -> S (180)), BranchPoint @ ((-1, 5) -> N (0))], 
+Parent: straight, (-2, -1), (0, -1), S (180), 
+Children: [straight, (-2, -2), (0, -1), S (180),
+curve, (-2, -2), (-1, -1), W (270),
+curve, (-2, -2), (1, -1), E (90),
+straight, (-1, 5), (0, 1), N (0),
+curve, (-1, 5), (1, 1), E (90),
+curve, (-1, 5), (-1, 1), W (270)], 
+Visits: 75, 
+Wins: 5015.48836687064
+
+straight, (-2, -2), (0, -1), S (180) 
+pieces left: ['straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, 5) -> N (0)), BranchPoint @ ((-2, -3) -> S (180))], 
+Parent: straight, (-1, 4), (0, 1), N (0), 
+Children: [straight, (-1, 5), (0, 1), N (0),
+curve, (-1, 5), (1, 1), E (90),
+curve, (-1, 5), (-1, 1), W (270),
+straight, (-2, -3), (0, -1), S (180),
+curve, (-2, -3), (-1, -1), W (270),
+curve, (-2, -3), (1, -1), E (90)], 
+Visits: 13, 
+Wins: 869.3513169242441
+
+straight, (-1, 5), (0, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -3) -> S (180)), BranchPoint @ ((-1, 6) -> N (0))], 
+Parent: straight, (-2, -2), (0, -1), S (180), 
+Children: [straight, (-2, -3), (0, -1), S (180),
+curve, (-2, -3), (-1, -1), W (270),
+curve, (-2, -3), (1, -1), E (90),
+straight, (-1, 6), (0, 1), N (0),
+curve, (-1, 6), (1, 1), E (90),
+curve, (-1, 6), (-1, 1), W (270)], 
+Visits: 2, 
+Wins: 133.7463564498837
+
+curve, (-2, -3), (-1, -1), W (270) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, 6) -> N (0)), BranchPoint @ ((-3, -4) -> W (270))], 
+Parent: straight, (-1, 5), (0, 1), N (0), 
+Children: [], 
+Visits: 1, 
+Wins: 66.87317822494185
+
+53.57322384505699 33.910396 14 29762 
+straight JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (-1, 0), (1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((-1, 0) -> W (270)), BranchPoint @ ((0, 0) -> S (180))], 
+Parent: no piece, 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (1, 1), (-1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (-1, 0), (-1, 0), W (270),
+curve, (-1, 0), (-1, 1), N (0),
+curve, (-1, 0), (-1, -1), S (180),
+split JUNCTION @ (-1, 0) rotation: W (270) 
+	straight, (-1, 0), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), N (0),
+split JUNCTION @ (-1, 0) rotation: W (270) 
+	straight, (-1, 0), (-1, 0), W (270)
+	curve, (-1, 0), (-1, -1), S (180),
+straight JUNCTION @ (-1, 0) rotation: W (270) 
+	straight, (-1, 0), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), W (270),
+straight JUNCTION @ (-1, 0) rotation: W (270) 
+	straight, (-1, 0), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), W (270),
+curve JUNCTION @ (-1, 0) rotation: N (0) 
+	straight, (-2, 0), (0, 1), N (0)
+	curve, (-1, 0), (-1, 1), N (0),
+curve JUNCTION @ (-1, 0) rotation: S (180) 
+	straight, (-2, 0), (0, -1), S (180)
+	curve, (-1, 0), (-1, -1), S (180),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90)], 
+Visits: 9719, 
+Wins: 629934.8691374054
+
+curve, (-1, 0), (-1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((-2, 1) -> N (0))], 
+Parent: straight JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (-1, 0), (1, 1), N (0), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (1, 1), (-1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90),
+straight, (-2, 1), (0, 1), N (0),
+curve, (-2, 1), (1, 1), E (90),
+curve, (-2, 1), (-1, 1), W (270),
+split JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-2, 1), (1, 1), E (90),
+split JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-2, 1), (-1, 1), W (270),
+straight JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+straight JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-3, 1), (1, 1), N (0),
+curve JUNCTION @ (-2, 1) rotation: E (90) 
+	straight, (-2, 2), (1, 0), E (90)
+	curve, (-2, 1), (1, 1), E (90),
+curve JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 2), (-1, 0), W (270)
+	curve, (-2, 1), (-1, 1), W (270)], 
+Visits: 9618, 
+Wins: 624887.8988150122
+
+curve, (0, 1), (-1, 1), W (270) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((-2, 1) -> N (0)), BranchPoint @ ((-1, 2) -> W (270))], 
+Parent: curve, (-1, 0), (-1, 1), N (0), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90),
+straight, (-2, 1), (0, 1), N (0),
+curve, (-2, 1), (1, 1), E (90),
+curve, (-2, 1), (-1, 1), W (270),
+split JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-2, 1), (1, 1), E (90),
+split JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-2, 1), (-1, 1), W (270),
+straight JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+straight JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-3, 1), (1, 1), N (0),
+curve JUNCTION @ (-2, 1) rotation: E (90) 
+	straight, (-2, 2), (1, 0), E (90)
+	curve, (-2, 1), (1, 1), E (90),
+curve JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 2), (-1, 0), W (270)
+	curve, (-2, 1), (-1, 1), W (270),
+straight, (-1, 2), (-1, 0), W (270),
+curve, (-1, 2), (-1, 1), N (0),
+curve, (-1, 2), (-1, -1), S (180),
+split JUNCTION @ (-1, 2) rotation: W (270) 
+	straight, (-1, 2), (-1, 0), W (270)
+	curve, (-1, 2), (-1, 1), N (0),
+split JUNCTION @ (-1, 2) rotation: W (270) 
+	straight, (-1, 2), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), S (180),
+straight JUNCTION @ (-1, 2) rotation: W (270) 
+	straight, (-1, 2), (-1, 0), W (270)
+	curve, (-1, 3), (-1, -1), W (270),
+straight JUNCTION @ (-1, 2) rotation: W (270) 
+	straight, (-1, 2), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), W (270),
+curve JUNCTION @ (-1, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-1, 2), (-1, 1), N (0),
+curve JUNCTION @ (-1, 2) rotation: S (180) 
+	straight, (-2, 2), (0, -1), S (180)
+	curve, (-1, 2), (-1, -1), S (180)], 
+Visits: 9545, 
+Wins: 621119.271300654
+
+curve JUNCTION @ (-1, 2) rotation: S (180) 
+	straight, (-2, 2), (0, -1), S (180)
+	curve, (-1, 2), (-1, -1), S (180) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((-2, 2) -> N (0))], 
+Parent: curve, (0, 1), (-1, 1), W (270), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90),
+straight, (-2, 2), (0, 1), N (0),
+curve, (-2, 2), (1, 1), E (90),
+curve, (-2, 2), (-1, 1), W (270),
+split JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-2, 2), (1, 1), E (90),
+split JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-2, 2), (-1, 1), W (270),
+straight JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-3, 2), (1, 1), N (0),
+curve JUNCTION @ (-2, 2) rotation: E (90) 
+	straight, (-2, 3), (1, 0), E (90)
+	curve, (-2, 2), (1, 1), E (90),
+curve JUNCTION @ (-2, 2) rotation: W (270) 
+	straight, (-2, 3), (-1, 0), W (270)
+	curve, (-2, 2), (-1, 1), W (270)], 
+Visits: 6798, 
+Wins: 456185.7850090366
+
+split JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-2, 2), (1, 1), E (90) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((-2, 3) -> N (0)), BranchPoint @ ((-1, 3) -> E (90))], 
+Parent: curve JUNCTION @ (-1, 2) rotation: S (180) 
+	straight, (-2, 2), (0, -1), S (180)
+	curve, (-1, 2), (-1, -1), S (180), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90),
+straight, (-2, 3), (0, 1), N (0),
+curve, (-2, 3), (1, 1), E (90),
+curve, (-2, 3), (-1, 1), W (270),
+split JUNCTION @ (-2, 3) rotation: N (0) 
+	straight, (-2, 3), (0, 1), N (0)
+	curve, (-2, 3), (1, 1), E (90),
+split JUNCTION @ (-2, 3) rotation: N (0) 
+	straight, (-2, 3), (0, 1), N (0)
+	curve, (-2, 3), (-1, 1), W (270),
+straight JUNCTION @ (-2, 3) rotation: N (0) 
+	straight, (-2, 3), (0, 1), N (0)
+	curve, (-3, 3), (1, 1), N (0),
+curve JUNCTION @ (-2, 3) rotation: E (90) 
+	straight, (-2, 4), (1, 0), E (90)
+	curve, (-2, 3), (1, 1), E (90),
+curve JUNCTION @ (-2, 3) rotation: W (270) 
+	straight, (-2, 4), (-1, 0), W (270)
+	curve, (-2, 3), (-1, 1), W (270),
+straight, (-1, 3), (1, 0), E (90),
+curve, (-1, 3), (1, -1), S (180),
+curve, (-1, 3), (1, 1), N (0),
+split JUNCTION @ (-1, 3) rotation: E (90) 
+	straight, (-1, 3), (1, 0), E (90)
+	curve, (-1, 3), (1, -1), S (180),
+split JUNCTION @ (-1, 3) rotation: E (90) 
+	straight, (-1, 3), (1, 0), E (90)
+	curve, (-1, 3), (1, 1), N (0),
+straight JUNCTION @ (-1, 3) rotation: E (90) 
+	straight, (-1, 3), (1, 0), E (90)
+	curve, (-1, 4), (1, -1), E (90),
+curve JUNCTION @ (-1, 3) rotation: S (180) 
+	straight, (0, 3), (0, -1), S (180)
+	curve, (-1, 3), (1, -1), S (180),
+curve JUNCTION @ (-1, 3) rotation: N (0) 
+	straight, (0, 3), (0, 1), N (0)
+	curve, (-1, 3), (1, 1), N (0)], 
+Visits: 4450, 
+Wins: 314794.18302054034
+
+curve JUNCTION @ (-1, 3) rotation: S (180) 
+	straight, (0, 3), (0, -1), S (180)
+	curve, (-1, 3), (1, -1), S (180) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((-2, 3) -> N (0)), BranchPoint @ ((0, 3) -> N (0)), BranchPoint @ ((0, 2) -> S (180))], 
+Parent: split JUNCTION @ (-2, 2) rotation: N (0) 
+	straight, (-2, 2), (0, 1), N (0)
+	curve, (-2, 2), (1, 1), E (90), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+straight, (-2, 3), (0, 1), N (0),
+curve, (-2, 3), (1, 1), E (90),
+curve, (-2, 3), (-1, 1), W (270),
+straight, (0, 3), (0, 1), N (0),
+curve, (0, 3), (1, 1), E (90),
+curve, (0, 3), (-1, 1), W (270),
+curve, (0, 2), (1, -1), E (90)], 
+Visits: 4265, 
+Wins: 303655.9783822594
+
+curve, (-2, 3), (1, 1), E (90) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((0, 3) -> N (0)), BranchPoint @ ((0, 2) -> S (180)), BranchPoint @ ((-1, 4) -> E (90))], 
+Parent: curve JUNCTION @ (-1, 3) rotation: S (180) 
+	straight, (0, 3), (0, -1), S (180)
+	curve, (-1, 3), (1, -1), S (180), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+straight, (0, 3), (0, 1), N (0),
+curve, (0, 3), (1, 1), E (90),
+curve, (0, 3), (-1, 1), W (270),
+curve, (0, 2), (1, -1), E (90),
+straight, (-1, 4), (1, 0), E (90),
+curve, (-1, 4), (1, -1), S (180),
+curve, (-1, 4), (1, 1), N (0)], 
+Visits: 4238, 
+Wins: 302011.9025701859
+
+curve, (0, 3), (-1, 1), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((0, 2) -> S (180))], 
+Parent: curve, (-2, 3), (1, 1), E (90), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+curve, (0, 2), (1, -1), E (90)], 
+Visits: 4223, 
+Wins: 301078.5854431846
+
+curve, (0, 2), (1, -1), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((1, 1) -> E (90))], 
+Parent: curve, (0, 3), (-1, 1), W (270), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+straight, (1, 1), (1, 0), E (90),
+curve, (1, 1), (1, -1), S (180),
+curve, (1, 1), (1, 1), N (0)], 
+Visits: 4174, 
+Wins: 297798.0966482297
+
+straight, (1, 1), (1, 0), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((2, 1) -> E (90))], 
+Parent: curve, (0, 2), (1, -1), E (90), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+straight, (2, 1), (1, 0), E (90),
+curve, (2, 1), (1, -1), S (180),
+curve, (2, 1), (1, 1), N (0)], 
+Visits: 2382, 
+Wins: 175703.6324318092
+
+straight, (2, 1), (1, 0), E (90) 
+pieces left: ['straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((3, 1) -> E (90))], 
+Parent: straight, (1, 1), (1, 0), E (90), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+straight, (3, 1), (1, 0), E (90),
+curve, (3, 1), (1, -1), S (180),
+curve, (3, 1), (1, 1), N (0)], 
+Visits: 2042, 
+Wins: 152550.95208483582
+
+straight, (3, 1), (1, 0), E (90) 
+pieces left: ['straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((4, 1) -> E (90))], 
+Parent: straight, (2, 1), (1, 0), E (90), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+straight, (4, 1), (1, 0), E (90),
+curve, (4, 1), (1, -1), S (180),
+curve, (4, 1), (1, 1), N (0)], 
+Visits: 1933, 
+Wins: 145124.26578366806
+
+curve, (4, 1), (1, -1), S (180) 
+pieces left: ['straight', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((5, 0) -> S (180))], 
+Parent: straight, (3, 1), (1, 0), E (90), 
+Children: [straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+straight, (5, 0), (0, -1), S (180),
+curve, (5, 0), (-1, -1), W (270),
+curve, (5, 0), (1, -1), E (90)], 
+Visits: 1895, 
+Wins: 142525.36660885016
+
+curve, (0, 0), (1, -1), E (90) 
+pieces left: ['straight', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((5, 0) -> S (180)), BranchPoint @ ((1, -1) -> E (90))], 
+Parent: curve, (4, 1), (1, -1), S (180), 
+Children: [straight, (5, 0), (0, -1), S (180),
+curve, (5, 0), (-1, -1), W (270),
+curve, (5, 0), (1, -1), E (90),
+straight, (1, -1), (1, 0), E (90),
+curve, (1, -1), (1, -1), S (180),
+curve, (1, -1), (1, 1), N (0)], 
+Visits: 1882, 
+Wins: 141631.63485228873
+
+curve, (5, 0), (-1, -1), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((1, -1) -> E (90)), BranchPoint @ ((4, -1) -> W (270))], 
+Parent: curve, (0, 0), (1, -1), E (90), 
+Children: [straight, (1, -1), (1, 0), E (90),
+straight, (4, -1), (-1, 0), W (270)], 
+Visits: 1874, 
+Wins: 141074.93293369995
+
+straight, (1, -1), (1, 0), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((4, -1) -> W (270)), BranchPoint @ ((2, -1) -> E (90))], 
+Parent: curve, (5, 0), (-1, -1), W (270), 
+Children: [straight, (4, -1), (-1, 0), W (270),
+straight, (2, -1), (1, 0), E (90)], 
+Visits: 1870, 
+Wins: 140787.09600819228
+
+straight, (4, -1), (-1, 0), W (270) 
+pieces left: ['straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -1) -> E (90)), BranchPoint @ ((3, -1) -> W (270))], 
+Parent: straight, (1, -1), (1, 0), E (90), 
+Children: [straight, (2, -1), (1, 0), E (90),
+straight, (3, -1), (-1, 0), W (270)], 
+Visits: 935, 
+Wins: 70395.21467076073
+
+straight, (2, -1), (1, 0), E (90) 
+pieces left: ['straight', 'straight'], 
+[], 
+Parent: straight, (4, -1), (-1, 0), W (270), 
+Children: [], 
+Visits: 467, 
+Wins: 35161.62771969183
+
+75.29256471026142 31.848846 18 29251 
+straight JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (1, 0), (-1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((1, 0) -> E (90)), BranchPoint @ ((0, 0) -> S (180))], 
+Parent: no piece, 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (1, 1), (-1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (1, 0), (1, 0), E (90),
+curve, (1, 0), (1, -1), S (180),
+curve, (1, 0), (1, 1), N (0),
+split JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 0), (1, -1), S (180),
+split JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 0), (1, 1), N (0),
+straight JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, -1), (1, 1), E (90),
+straight JUNCTION @ (1, 0) rotation: E (90) 
+	straight, (1, 0), (1, 0), E (90)
+	curve, (1, 1), (1, -1), E (90),
+curve JUNCTION @ (1, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (1, 0), (1, -1), S (180),
+curve JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (2, 0), (0, 1), N (0)
+	curve, (1, 0), (1, 1), N (0),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90)], 
+Visits: 9970, 
+Wins: 761597.8973378538
+
+curve JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (2, 0), (0, 1), N (0)
+	curve, (1, 0), (1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((2, 0) -> S (180)), BranchPoint @ ((2, 1) -> N (0))], 
+Parent: straight JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (1, 0), (-1, 1), N (0), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (1, 1), (-1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90),
+straight, (2, 0), (0, -1), S (180),
+curve, (2, 0), (-1, -1), W (270),
+curve, (2, 0), (1, -1), E (90),
+split JUNCTION @ (2, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (2, 0), (-1, -1), W (270),
+split JUNCTION @ (2, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (2, 0), (1, -1), E (90),
+straight JUNCTION @ (2, 0) rotation: S (180) 
+	straight, (2, 0), (0, -1), S (180)
+	curve, (3, 0), (-1, -1), S (180),
+curve JUNCTION @ (2, 0) rotation: W (270) 
+	straight, (2, -1), (-1, 0), W (270)
+	curve, (2, 0), (-1, -1), W (270),
+curve JUNCTION @ (2, 0) rotation: E (90) 
+	straight, (2, -1), (1, 0), E (90)
+	curve, (2, 0), (1, -1), E (90),
+straight, (2, 1), (0, 1), N (0),
+curve, (2, 1), (1, 1), E (90),
+curve, (2, 1), (-1, 1), W (270),
+split JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (2, 1), (1, 1), E (90),
+split JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (2, 1), (-1, 1), W (270),
+straight JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (3, 1), (-1, 1), N (0),
+straight JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0),
+curve JUNCTION @ (2, 1) rotation: E (90) 
+	straight, (2, 2), (1, 0), E (90)
+	curve, (2, 1), (1, 1), E (90),
+curve JUNCTION @ (2, 1) rotation: W (270) 
+	straight, (2, 2), (-1, 0), W (270)
+	curve, (2, 1), (-1, 1), W (270)], 
+Visits: 9914, 
+Wins: 758766.2850902801
+
+curve, (2, 0), (-1, -1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, 0) -> S (180)), BranchPoint @ ((2, 1) -> N (0)), BranchPoint @ ((1, -1) -> W (270))], 
+Parent: curve JUNCTION @ (1, 0) rotation: N (0) 
+	straight, (2, 0), (0, 1), N (0)
+	curve, (1, 0), (1, 1), N (0), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (1, 1), (-1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90),
+straight, (2, 1), (0, 1), N (0),
+curve, (2, 1), (1, 1), E (90),
+curve, (2, 1), (-1, 1), W (270),
+split JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (2, 1), (1, 1), E (90),
+split JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (2, 1), (-1, 1), W (270),
+straight JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (3, 1), (-1, 1), N (0),
+straight JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0),
+curve JUNCTION @ (2, 1) rotation: E (90) 
+	straight, (2, 2), (1, 0), E (90)
+	curve, (2, 1), (1, 1), E (90),
+curve JUNCTION @ (2, 1) rotation: W (270) 
+	straight, (2, 2), (-1, 0), W (270)
+	curve, (2, 1), (-1, 1), W (270),
+straight, (1, -1), (-1, 0), W (270),
+curve, (1, -1), (-1, 1), N (0),
+curve, (1, -1), (-1, -1), S (180),
+split JUNCTION @ (1, -1) rotation: W (270) 
+	straight, (1, -1), (-1, 0), W (270)
+	curve, (1, -1), (-1, 1), N (0),
+split JUNCTION @ (1, -1) rotation: W (270) 
+	straight, (1, -1), (-1, 0), W (270)
+	curve, (1, -1), (-1, -1), S (180),
+straight JUNCTION @ (1, -1) rotation: W (270) 
+	straight, (1, -1), (-1, 0), W (270)
+	curve, (1, -2), (-1, 1), W (270),
+curve JUNCTION @ (1, -1) rotation: N (0) 
+	straight, (0, -1), (0, 1), N (0)
+	curve, (1, -1), (-1, 1), N (0),
+curve JUNCTION @ (1, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (1, -1), (-1, -1), S (180)], 
+Visits: 9835, 
+Wins: 754680.5111121602
+
+curve JUNCTION @ (1, -1) rotation: N (0) 
+	straight, (0, -1), (0, 1), N (0)
+	curve, (1, -1), (-1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((2, 1) -> N (0)), BranchPoint @ ((0, -1) -> S (180))], 
+Parent: curve, (2, 0), (-1, -1), W (270), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (1, 1), (-1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (2, 1), (0, 1), N (0),
+curve, (2, 1), (1, 1), E (90),
+curve, (2, 1), (-1, 1), W (270),
+split JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (2, 1), (1, 1), E (90),
+split JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (2, 1), (-1, 1), W (270),
+straight JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (3, 1), (-1, 1), N (0),
+straight JUNCTION @ (2, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0),
+curve JUNCTION @ (2, 1) rotation: E (90) 
+	straight, (2, 2), (1, 0), E (90)
+	curve, (2, 1), (1, 1), E (90),
+curve JUNCTION @ (2, 1) rotation: W (270) 
+	straight, (2, 2), (-1, 0), W (270)
+	curve, (2, 1), (-1, 1), W (270),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (-1, -1), (1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90)], 
+Visits: 9682, 
+Wins: 745417.7588237302
+
+curve, (2, 1), (-1, 1), W (270) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((1, 2) -> W (270))], 
+Parent: curve JUNCTION @ (1, -1) rotation: N (0) 
+	straight, (0, -1), (0, 1), N (0)
+	curve, (1, -1), (-1, 1), N (0), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (1, 1), (-1, 1), N (0),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (-1, -1), (1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90),
+straight, (1, 2), (-1, 0), W (270),
+curve, (1, 2), (-1, 1), N (0),
+curve, (1, 2), (-1, -1), S (180),
+split JUNCTION @ (1, 2) rotation: W (270) 
+	straight, (1, 2), (-1, 0), W (270)
+	curve, (1, 2), (-1, 1), N (0),
+split JUNCTION @ (1, 2) rotation: W (270) 
+	straight, (1, 2), (-1, 0), W (270)
+	curve, (1, 2), (-1, -1), S (180),
+straight JUNCTION @ (1, 2) rotation: W (270) 
+	straight, (1, 2), (-1, 0), W (270)
+	curve, (1, 3), (-1, -1), W (270),
+straight JUNCTION @ (1, 2) rotation: W (270) 
+	straight, (1, 2), (-1, 0), W (270)
+	curve, (1, 1), (-1, 1), W (270),
+curve JUNCTION @ (1, 2) rotation: N (0) 
+	straight, (0, 2), (0, 1), N (0)
+	curve, (1, 2), (-1, 1), N (0),
+curve JUNCTION @ (1, 2) rotation: S (180) 
+	straight, (0, 2), (0, -1), S (180)
+	curve, (1, 2), (-1, -1), S (180)], 
+Visits: 9493, 
+Wins: 733540.5427275362
+
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((0, 2) -> N (0))], 
+Parent: curve, (2, 1), (-1, 1), W (270), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (0, 2), (0, 1), N (0),
+curve, (0, 2), (1, 1), E (90),
+curve, (0, 2), (-1, 1), W (270)], 
+Visits: 9408, 
+Wins: 727955.654152084
+
+curve, (0, 2), (1, 1), E (90) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((1, 3) -> E (90))], 
+Parent: split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (1, 3), (1, 0), E (90),
+curve, (1, 3), (1, -1), S (180),
+curve, (1, 3), (1, 1), N (0)], 
+Visits: 9351, 
+Wins: 724131.4610876295
+
+curve, (1, 3), (1, 1), N (0) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, 4) -> N (0))], 
+Parent: curve, (0, 2), (1, 1), E (90), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, 4), (0, 1), N (0),
+curve, (2, 4), (1, 1), E (90),
+curve, (2, 4), (-1, 1), W (270)], 
+Visits: 9229, 
+Wins: 715817.5375212004
+
+curve, (2, 4), (-1, 1), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((1, 5) -> W (270))], 
+Parent: curve, (1, 3), (1, 1), N (0), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (1, 5), (-1, 0), W (270),
+curve, (1, 5), (-1, 1), N (0),
+curve, (1, 5), (-1, -1), S (180)], 
+Visits: 9015, 
+Wins: 701089.2610807185
+
+straight, (1, 5), (-1, 0), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((0, 5) -> W (270))], 
+Parent: curve, (2, 4), (-1, 1), W (270), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (0, 5), (-1, 0), W (270),
+curve, (0, 5), (-1, 1), N (0),
+curve, (0, 5), (-1, -1), S (180)], 
+Visits: 8949, 
+Wins: 696542.5896512072
+
+straight, (0, 5), (-1, 0), W (270) 
+pieces left: ['straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((-1, 5) -> W (270))], 
+Parent: straight, (1, 5), (-1, 0), W (270), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (-1, 5), (-1, 0), W (270),
+curve, (-1, 5), (-1, 1), N (0),
+curve, (-1, 5), (-1, -1), S (180)], 
+Visits: 8908, 
+Wins: 693703.9425993552
+
+curve, (0, -1), (-1, -1), W (270) 
+pieces left: ['straight', 'straight', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, 5) -> W (270)), BranchPoint @ ((-1, -2) -> W (270))], 
+Parent: straight, (0, 5), (-1, 0), W (270), 
+Children: [straight, (-1, 5), (-1, 0), W (270),
+curve, (-1, 5), (-1, 1), N (0),
+curve, (-1, 5), (-1, -1), S (180),
+straight, (-1, -2), (-1, 0), W (270),
+curve, (-1, -2), (-1, 1), N (0),
+curve, (-1, -2), (-1, -1), S (180)], 
+Visits: 8880, 
+Wins: 691751.587400838
+
+curve, (-1, -2), (-1, 1), N (0) 
+pieces left: ['straight', 'straight', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, 5) -> W (270)), BranchPoint @ ((-2, -1) -> N (0))], 
+Parent: curve, (0, -1), (-1, -1), W (270), 
+Children: [straight, (-1, 5), (-1, 0), W (270),
+curve, (-1, 5), (-1, 1), N (0),
+curve, (-1, 5), (-1, -1), S (180),
+straight, (-2, -1), (0, 1), N (0),
+curve, (-2, -1), (1, 1), E (90),
+curve, (-2, -1), (-1, 1), W (270)], 
+Visits: 8868, 
+Wins: 690909.6444898068
+
+curve, (-1, 5), (-1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -1) -> N (0)), BranchPoint @ ((-2, 4) -> S (180))], 
+Parent: curve, (-1, -2), (-1, 1), N (0), 
+Children: [straight, (-2, -1), (0, 1), N (0),
+straight, (-2, 4), (0, -1), S (180)], 
+Visits: 8861, 
+Wins: 690415.7554196386
+
+straight, (-2, 4), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -1) -> N (0)), BranchPoint @ ((-2, 3) -> S (180))], 
+Parent: curve, (-1, 5), (-1, -1), S (180), 
+Children: [straight, (-2, -1), (0, 1), N (0),
+straight, (-2, 3), (0, -1), S (180)], 
+Visits: 8848, 
+Wins: 689452.2647046429
+
+straight, (-2, 3), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -1) -> N (0)), BranchPoint @ ((-2, 2) -> S (180))], 
+Parent: straight, (-2, 4), (0, -1), S (180), 
+Children: [straight, (-2, -1), (0, 1), N (0),
+straight, (-2, 2), (0, -1), S (180)], 
+Visits: 8842, 
+Wins: 689008.2627572957
+
+straight, (-2, 2), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -1) -> N (0)), BranchPoint @ ((-2, 1) -> S (180))], 
+Parent: straight, (-2, 3), (0, -1), S (180), 
+Children: [straight, (-2, -1), (0, 1), N (0),
+straight, (-2, 1), (0, -1), S (180)], 
+Visits: 8839, 
+Wins: 688786.2617836221
+
+straight, (-2, 1), (0, -1), S (180) 
+pieces left: ['straight', 'straight'], 
+[BranchPoint @ ((-2, -1) -> N (0)), BranchPoint @ ((-2, 0) -> S (180))], 
+Parent: straight, (-2, 2), (0, -1), S (180), 
+Children: [straight, (-2, -1), (0, 1), N (0),
+straight, (-2, 0), (0, -1), S (180)], 
+Visits: 8825, 
+Wins: 687713.5275304462
+
+straight, (-2, -1), (0, 1), N (0) 
+pieces left: ['straight'], 
+[], 
+Parent: straight, (-2, 1), (0, -1), S (180), 
+Children: [], 
+Visits: 4412, 
+Wins: 343819.46630384383
+
+77.928256188546 5.864661 19 3101 
+split JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (0, 0), (1, 1), E (90) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((1, 1) -> E (90)), BranchPoint @ ((0, 0) -> S (180))], 
+Parent: no piece, 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (1, 1), (1, 0), E (90),
+curve, (1, 1), (1, -1), S (180),
+curve, (1, 1), (1, 1), N (0),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, -1), S (180),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, 1), N (0),
+straight JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 0), (1, 1), E (90),
+straight JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 2), (1, -1), E (90),
+curve JUNCTION @ (1, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (1, 1), (1, -1), S (180),
+curve JUNCTION @ (1, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90)], 
+Visits: 9901, 
+Wins: 690583.0913325422
+
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((1, 1) -> E (90)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((1, 0) -> E (90.0))], 
+Parent: split JUNCTION @ (0, 0) rotation: N (0) 
+	straight, (0, 0), (0, 1), N (0)
+	curve, (0, 0), (1, 1), E (90), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (1, 1), (1, 0), E (90),
+curve, (1, 1), (1, -1), S (180),
+curve, (1, 1), (1, 1), N (0),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, -1), S (180),
+split JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 1), (1, 1), N (0),
+straight JUNCTION @ (1, 1) rotation: E (90) 
+	straight, (1, 1), (1, 0), E (90)
+	curve, (1, 2), (1, -1), E (90),
+curve JUNCTION @ (1, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (1, 1), (1, -1), S (180),
+curve JUNCTION @ (1, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (-1, -1), (1, -1), S (180),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (1, -1), (-1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90),
+straight, (1, 0), (1, 0), E (90.0),
+curve, (1, 0), (1, -1), S (180.0),
+curve, (1, 0), (1, 1), N (0.0),
+split JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, 0), (1, -1), S (180.0),
+split JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, 0), (1, 1), N (0.0),
+straight JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, -1), (1, 1), E (90.0),
+curve JUNCTION @ (1, 0) rotation: S (180.0) 
+	straight, (2, 0), (0, -1), S (180.0)
+	curve, (1, 0), (1, -1), S (180.0),
+curve JUNCTION @ (1, 0) rotation: N (0.0) 
+	straight, (2, 0), (0, 1), N (0.0)
+	curve, (1, 0), (1, 1), N (0.0)], 
+Visits: 9757, 
+Wins: 683268.2440986471
+
+curve JUNCTION @ (1, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((1, 0) -> E (90.0)), BranchPoint @ ((2, 1) -> S (180)), BranchPoint @ ((2, 2) -> N (0))], 
+Parent: straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (1, 1), E (90),
+split JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (0, 1), (-1, 1), W (270),
+straight JUNCTION @ (0, 1) rotation: N (0) 
+	straight, (0, 1), (0, 1), N (0)
+	curve, (-1, 1), (1, 1), N (0),
+curve JUNCTION @ (0, 1) rotation: E (90) 
+	straight, (0, 2), (1, 0), E (90)
+	curve, (0, 1), (1, 1), E (90),
+curve JUNCTION @ (0, 1) rotation: W (270) 
+	straight, (0, 2), (-1, 0), W (270)
+	curve, (0, 1), (-1, 1), W (270),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (-1, -1), (1, -1), S (180),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (1, -1), (-1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90),
+straight, (1, 0), (1, 0), E (90.0),
+curve, (1, 0), (1, -1), S (180.0),
+curve, (1, 0), (1, 1), N (0.0),
+split JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, 0), (1, -1), S (180.0),
+split JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, 0), (1, 1), N (0.0),
+straight JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, -1), (1, 1), E (90.0),
+curve JUNCTION @ (1, 0) rotation: S (180.0) 
+	straight, (2, 0), (0, -1), S (180.0)
+	curve, (1, 0), (1, -1), S (180.0),
+curve JUNCTION @ (1, 0) rotation: N (0.0) 
+	straight, (2, 0), (0, 1), N (0.0)
+	curve, (1, 0), (1, 1), N (0.0),
+straight, (2, 1), (0, -1), S (180),
+curve, (2, 1), (-1, -1), W (270),
+curve, (2, 1), (1, -1), E (90),
+split JUNCTION @ (2, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (2, 1), (-1, -1), W (270),
+split JUNCTION @ (2, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (2, 1), (1, -1), E (90),
+straight JUNCTION @ (2, 1) rotation: S (180) 
+	straight, (2, 1), (0, -1), S (180)
+	curve, (3, 1), (-1, -1), S (180),
+curve JUNCTION @ (2, 1) rotation: W (270) 
+	straight, (2, 0), (-1, 0), W (270)
+	curve, (2, 1), (-1, -1), W (270),
+curve JUNCTION @ (2, 1) rotation: E (90) 
+	straight, (2, 0), (1, 0), E (90)
+	curve, (2, 1), (1, -1), E (90),
+straight, (2, 2), (0, 1), N (0),
+curve, (2, 2), (1, 1), E (90),
+curve, (2, 2), (-1, 1), W (270),
+split JUNCTION @ (2, 2) rotation: N (0) 
+	straight, (2, 2), (0, 1), N (0)
+	curve, (2, 2), (1, 1), E (90),
+split JUNCTION @ (2, 2) rotation: N (0) 
+	straight, (2, 2), (0, 1), N (0)
+	curve, (2, 2), (-1, 1), W (270),
+straight JUNCTION @ (2, 2) rotation: N (0) 
+	straight, (2, 2), (0, 1), N (0)
+	curve, (3, 2), (-1, 1), N (0),
+straight JUNCTION @ (2, 2) rotation: N (0) 
+	straight, (2, 2), (0, 1), N (0)
+	curve, (1, 2), (1, 1), N (0),
+curve JUNCTION @ (2, 2) rotation: E (90) 
+	straight, (2, 3), (1, 0), E (90)
+	curve, (2, 2), (1, 1), E (90),
+curve JUNCTION @ (2, 2) rotation: W (270) 
+	straight, (2, 3), (-1, 0), W (270)
+	curve, (2, 2), (-1, 1), W (270)], 
+Visits: 9705, 
+Wins: 680600.0219544786
+
+split JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, 0), (1, 1), N (0.0) 
+pieces left: ['curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, 2) -> N (0)), BranchPoint @ ((2, 0) -> E (90.0))], 
+Parent: curve JUNCTION @ (1, 1) rotation: N (0) 
+	straight, (2, 1), (0, 1), N (0)
+	curve, (1, 1), (1, 1), N (0), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, 2), (0, 1), N (0),
+curve, (2, 2), (1, 1), E (90),
+curve, (2, 2), (-1, 1), W (270),
+straight, (2, 0), (1, 0), E (90.0),
+curve, (2, 0), (1, -1), S (180.0),
+curve, (2, 0), (1, 1), N (0.0)], 
+Visits: 9621, 
+Wins: 675740.4346409913
+
+curve, (2, 2), (-1, 1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, 1) -> N (0)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, 0) -> E (90.0)), BranchPoint @ ((1, 3) -> W (270))], 
+Parent: split JUNCTION @ (1, 0) rotation: E (90.0) 
+	straight, (1, 0), (1, 0), E (90.0)
+	curve, (1, 0), (1, 1), N (0.0), 
+Children: [straight, (0, 1), (0, 1), N (0),
+curve, (0, 1), (1, 1), E (90),
+curve, (0, 1), (-1, 1), W (270),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, 0), (1, 0), E (90.0),
+curve, (2, 0), (1, -1), S (180.0),
+curve, (2, 0), (1, 1), N (0.0),
+straight, (1, 3), (-1, 0), W (270),
+curve, (1, 3), (-1, 1), N (0),
+curve, (1, 3), (-1, -1), S (180)], 
+Visits: 9544, 
+Wins: 670929.986408237
+
+straight, (0, 1), (0, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, 0) -> E (90.0)), BranchPoint @ ((1, 3) -> W (270)), BranchPoint @ ((0, 2) -> N (0))], 
+Parent: curve, (2, 2), (-1, 1), W (270), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, 0), (1, 0), E (90.0),
+curve, (2, 0), (1, -1), S (180.0),
+curve, (2, 0), (1, 1), N (0.0),
+straight, (1, 3), (-1, 0), W (270),
+curve, (1, 3), (-1, 1), N (0),
+curve, (1, 3), (-1, -1), S (180),
+straight, (0, 2), (0, 1), N (0),
+curve, (0, 2), (1, 1), E (90),
+curve, (0, 2), (-1, 1), W (270)], 
+Visits: 9495, 
+Wins: 667818.2096204406
+
+curve, (1, 3), (-1, -1), S (180) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((2, 0) -> E (90.0))], 
+Parent: straight, (0, 1), (0, 1), N (0), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (2, 0), (1, 0), E (90.0),
+curve, (2, 0), (1, -1), S (180.0),
+curve, (2, 0), (1, 1), N (0.0)], 
+Visits: 9449, 
+Wins: 664741.0638083025
+
+curve, (2, 0), (1, 1), N (0.0) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((3, 1) -> N (0.0))], 
+Parent: curve, (1, 3), (-1, -1), S (180), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (3, 1), (0, 1), N (0.0),
+curve, (3, 1), (1, 1), E (90.0)], 
+Visits: 9411, 
+Wins: 662142.9779585463
+
+curve, (0, -1), (-1, -1), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, 1) -> N (0.0)), BranchPoint @ ((-1, -2) -> W (270))], 
+Parent: curve, (2, 0), (1, 1), N (0.0), 
+Children: [straight, (3, 1), (0, 1), N (0.0),
+curve, (3, 1), (1, 1), E (90.0),
+straight, (-1, -2), (-1, 0), W (270),
+curve, (-1, -2), (-1, 1), N (0),
+curve, (-1, -2), (-1, -1), S (180)], 
+Visits: 9094, 
+Wins: 639971.6968119255
+
+curve, (3, 1), (1, 1), E (90.0) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, -2) -> W (270)), BranchPoint @ ((4, 2) -> E (90.0))], 
+Parent: curve, (0, -1), (-1, -1), W (270), 
+Children: [straight, (-1, -2), (-1, 0), W (270),
+curve, (-1, -2), (-1, 1), N (0),
+curve, (-1, -2), (-1, -1), S (180),
+straight, (4, 2), (1, 0), E (90.0),
+curve, (4, 2), (1, -1), S (180.0),
+curve, (4, 2), (1, 1), N (0.0)], 
+Visits: 7690, 
+Wins: 541376.8250161292
+
+curve, (4, 2), (1, -1), S (180.0) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, -2) -> W (270)), BranchPoint @ ((5, 1) -> S (180.0))], 
+Parent: curve, (3, 1), (1, 1), E (90.0), 
+Children: [straight, (-1, -2), (-1, 0), W (270),
+curve, (-1, -2), (-1, 1), N (0),
+curve, (-1, -2), (-1, -1), S (180),
+straight, (5, 1), (0, -1), S (180.0),
+curve, (5, 1), (-1, -1), W (270.0),
+curve, (5, 1), (1, -1), E (90.0)], 
+Visits: 5151, 
+Wins: 362853.2807877213
+
+curve, (5, 1), (-1, -1), W (270.0) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-1, -2) -> W (270)), BranchPoint @ ((4, 0) -> W (270.0))], 
+Parent: curve, (4, 2), (1, -1), S (180.0), 
+Children: [straight, (-1, -2), (-1, 0), W (270),
+curve, (-1, -2), (-1, 1), N (0),
+curve, (-1, -2), (-1, -1), S (180),
+straight, (4, 0), (-1, 0), W (270.0),
+curve, (4, 0), (-1, -1), S (180.0)], 
+Visits: 2439, 
+Wins: 171934.0631768378
+
+curve, (-1, -2), (-1, 1), N (0) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((4, 0) -> W (270.0)), BranchPoint @ ((-2, -1) -> N (0))], 
+Parent: curve, (5, 1), (-1, -1), W (270.0), 
+Children: [straight, (4, 0), (-1, 0), W (270.0),
+straight, (-2, -1), (0, 1), N (0)], 
+Visits: 794, 
+Wins: 55996.31830958127
+
+straight, (4, 0), (-1, 0), W (270.0) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-2, -1) -> N (0)), BranchPoint @ ((3, 0) -> W (270.0))], 
+Parent: curve, (-1, -2), (-1, 1), N (0), 
+Children: [straight, (-2, -1), (0, 1), N (0)], 
+Visits: 405, 
+Wins: 28563.25812073413
+
+straight, (-2, -1), (0, 1), N (0) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, 0) -> W (270.0)), BranchPoint @ ((-2, 0) -> N (0))], 
+Parent: straight, (4, 0), (-1, 0), W (270.0), 
+Children: [straight, (-2, 0), (0, 1), N (0)], 
+Visits: 404, 
+Wins: 28492.73155747306
+
+straight, (-2, 0), (0, 1), N (0) 
+pieces left: ['straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, 0) -> W (270.0)), BranchPoint @ ((-2, 1) -> N (0))], 
+Parent: straight, (-2, -1), (0, 1), N (0), 
+Children: [straight, (-2, 1), (0, 1), N (0)], 
+Visits: 403, 
+Wins: 28422.20499421199
+
+straight, (-2, 1), (0, 1), N (0) 
+pieces left: ['straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, 0) -> W (270.0)), BranchPoint @ ((-2, 2) -> N (0))], 
+Parent: straight, (-2, 0), (0, 1), N (0), 
+Children: [straight, (-2, 2), (0, 1), N (0)], 
+Visits: 402, 
+Wins: 28351.678430950917
+
+straight, (-2, 2), (0, 1), N (0) 
+pieces left: ['straight', 'straight'], 
+[BranchPoint @ ((3, 0) -> W (270.0)), BranchPoint @ ((-2, 3) -> N (0))], 
+Parent: straight, (-2, 1), (0, 1), N (0), 
+Children: [straight, (-2, 3), (0, 1), N (0)], 
+Visits: 401, 
+Wins: 28281.151867689845
+
+straight, (-2, 3), (0, 1), N (0) 
+pieces left: ['straight'], 
+[BranchPoint @ ((3, 0) -> W (270.0)), BranchPoint @ ((-2, 4) -> N (0))], 
+Parent: straight, (-2, 2), (0, 1), N (0), 
+Children: [straight, (-2, 4), (0, 1), N (0)], 
+Visits: 400, 
+Wins: 28210.625304428773
+
+straight, (-2, 4), (0, 1), N (0) 
+pieces left: [], 
+[BranchPoint @ ((3, 0) -> W (270.0)), BranchPoint @ ((-2, 5) -> N (0))], 
+Parent: straight, (-2, 3), (0, 1), N (0), 
+Children: [], 
+Visits: 399, 
+Wins: 28140.0987411677
+
+70.52656326107234 10.349175 20 13019 
+curve, (0, 0), (-1, 1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((0, 0) -> S (180))], 
+Parent: no piece, 
+Children: [straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90)], 
+Visits: 9923, 
+Wins: 645035.1078124767
+
+curve, (0, 0), (-1, -1), W (270) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((-1, -1) -> W (270))], 
+Parent: curve, (0, 0), (-1, 1), W (270), 
+Children: [straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (-1, -1), (-1, 0), W (270),
+curve, (-1, -1), (-1, 1), N (0),
+curve, (-1, -1), (-1, -1), S (180),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), N (0),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, -1), S (180),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, -1), W (270),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -2), (-1, 1), W (270),
+curve JUNCTION @ (-1, -1) rotation: N (0) 
+	straight, (-2, -1), (0, 1), N (0)
+	curve, (-1, -1), (-1, 1), N (0),
+curve JUNCTION @ (-1, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-1, -1), (-1, -1), S (180)], 
+Visits: 9787, 
+Wins: 638064.8892644879
+
+curve, (-1, -1), (-1, 1), N (0) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((-2, 0) -> N (0))], 
+Parent: curve, (0, 0), (-1, -1), W (270), 
+Children: [straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (-2, 0), (0, 1), N (0),
+curve, (-2, 0), (1, 1), E (90),
+curve, (-2, 0), (-1, 1), W (270),
+split JUNCTION @ (-2, 0) rotation: N (0) 
+	straight, (-2, 0), (0, 1), N (0)
+	curve, (-2, 0), (1, 1), E (90),
+split JUNCTION @ (-2, 0) rotation: N (0) 
+	straight, (-2, 0), (0, 1), N (0)
+	curve, (-2, 0), (-1, 1), W (270),
+straight JUNCTION @ (-2, 0) rotation: N (0) 
+	straight, (-2, 0), (0, 1), N (0)
+	curve, (-1, 0), (-1, 1), N (0),
+straight JUNCTION @ (-2, 0) rotation: N (0) 
+	straight, (-2, 0), (0, 1), N (0)
+	curve, (-3, 0), (1, 1), N (0),
+curve JUNCTION @ (-2, 0) rotation: E (90) 
+	straight, (-2, 1), (1, 0), E (90)
+	curve, (-2, 0), (1, 1), E (90),
+curve JUNCTION @ (-2, 0) rotation: W (270) 
+	straight, (-2, 1), (-1, 0), W (270)
+	curve, (-2, 0), (-1, 1), W (270)], 
+Visits: 9729, 
+Wins: 635044.5943700811
+
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-2, 1) -> W (270))], 
+Parent: curve, (-1, -1), (-1, 1), N (0), 
+Children: [straight, (-2, 1), (-1, 0), W (270),
+curve, (-2, 1), (-1, 1), N (0),
+curve, (-2, 1), (-1, -1), S (180),
+split JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 1), (-1, 0), W (270)
+	curve, (-2, 1), (-1, 1), N (0),
+split JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 1), (-1, 0), W (270)
+	curve, (-2, 1), (-1, -1), S (180),
+straight JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 1), (-1, 0), W (270)
+	curve, (-2, 2), (-1, -1), W (270),
+curve JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-3, 1), (0, 1), N (0)
+	curve, (-2, 1), (-1, 1), N (0),
+curve JUNCTION @ (-2, 1) rotation: S (180) 
+	straight, (-3, 1), (0, -1), S (180)
+	curve, (-2, 1), (-1, -1), S (180)], 
+Visits: 8254, 
+Wins: 546695.9717445034
+
+curve, (-2, 1), (-1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-3, 0) -> S (180))], 
+Parent: split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180), 
+Children: [straight, (-3, 0), (0, -1), S (180),
+curve, (-3, 0), (-1, -1), W (270),
+curve, (-3, 0), (1, -1), E (90),
+split JUNCTION @ (-3, 0) rotation: S (180) 
+	straight, (-3, 0), (0, -1), S (180)
+	curve, (-3, 0), (-1, -1), W (270),
+split JUNCTION @ (-3, 0) rotation: S (180) 
+	straight, (-3, 0), (0, -1), S (180)
+	curve, (-3, 0), (1, -1), E (90),
+straight JUNCTION @ (-3, 0) rotation: S (180) 
+	straight, (-3, 0), (0, -1), S (180)
+	curve, (-4, 0), (1, -1), S (180),
+curve JUNCTION @ (-3, 0) rotation: W (270) 
+	straight, (-3, -1), (-1, 0), W (270)
+	curve, (-3, 0), (-1, -1), W (270),
+curve JUNCTION @ (-3, 0) rotation: E (90) 
+	straight, (-3, -1), (1, 0), E (90)
+	curve, (-3, 0), (1, -1), E (90)], 
+Visits: 7726, 
+Wins: 515048.6439046148
+
+curve, (-3, 0), (1, -1), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-2, -1) -> E (90))], 
+Parent: curve, (-2, 1), (-1, -1), S (180), 
+Children: [curve, (-2, -1), (1, -1), S (180)], 
+Visits: 7173, 
+Wins: 481827.9337432863
+
+curve, (-2, -1), (1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-1, -2) -> S (180))], 
+Parent: curve, (-3, 0), (1, -1), E (90), 
+Children: [straight, (-1, -2), (0, -1), S (180),
+curve, (-1, -2), (-1, -1), W (270),
+curve, (-1, -2), (1, -1), E (90),
+split JUNCTION @ (-1, -2) rotation: S (180) 
+	straight, (-1, -2), (0, -1), S (180)
+	curve, (-1, -2), (-1, -1), W (270),
+split JUNCTION @ (-1, -2) rotation: S (180) 
+	straight, (-1, -2), (0, -1), S (180)
+	curve, (-1, -2), (1, -1), E (90),
+straight JUNCTION @ (-1, -2) rotation: S (180) 
+	straight, (-1, -2), (0, -1), S (180)
+	curve, (-2, -2), (1, -1), S (180),
+straight JUNCTION @ (-1, -2) rotation: S (180) 
+	straight, (-1, -2), (0, -1), S (180)
+	curve, (0, -2), (-1, -1), S (180),
+curve JUNCTION @ (-1, -2) rotation: W (270) 
+	straight, (-1, -3), (-1, 0), W (270)
+	curve, (-1, -2), (-1, -1), W (270),
+curve JUNCTION @ (-1, -2) rotation: E (90) 
+	straight, (-1, -3), (1, 0), E (90)
+	curve, (-1, -2), (1, -1), E (90)], 
+Visits: 7172, 
+Wins: 481767.72723172803
+
+split JUNCTION @ (-1, -2) rotation: S (180) 
+	straight, (-1, -2), (0, -1), S (180)
+	curve, (-1, -2), (-1, -1), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((-1, -3) -> S (180)), BranchPoint @ ((-2, -3) -> W (270))], 
+Parent: curve, (-2, -1), (1, -1), S (180), 
+Children: [straight, (-1, -3), (0, -1), S (180),
+curve, (-1, -3), (-1, -1), W (270),
+curve, (-1, -3), (1, -1), E (90),
+split JUNCTION @ (-1, -3) rotation: S (180) 
+	straight, (-1, -3), (0, -1), S (180)
+	curve, (-1, -3), (-1, -1), W (270),
+split JUNCTION @ (-1, -3) rotation: S (180) 
+	straight, (-1, -3), (0, -1), S (180)
+	curve, (-1, -3), (1, -1), E (90),
+straight JUNCTION @ (-1, -3) rotation: S (180) 
+	straight, (-1, -3), (0, -1), S (180)
+	curve, (0, -3), (-1, -1), S (180),
+curve JUNCTION @ (-1, -3) rotation: W (270) 
+	straight, (-1, -4), (-1, 0), W (270)
+	curve, (-1, -3), (-1, -1), W (270),
+curve JUNCTION @ (-1, -3) rotation: E (90) 
+	straight, (-1, -4), (1, 0), E (90)
+	curve, (-1, -3), (1, -1), E (90),
+straight, (-2, -3), (-1, 0), W (270),
+curve, (-2, -3), (-1, 1), N (0),
+curve, (-2, -3), (-1, -1), S (180),
+split JUNCTION @ (-2, -3) rotation: W (270) 
+	straight, (-2, -3), (-1, 0), W (270)
+	curve, (-2, -3), (-1, 1), N (0),
+split JUNCTION @ (-2, -3) rotation: W (270) 
+	straight, (-2, -3), (-1, 0), W (270)
+	curve, (-2, -3), (-1, -1), S (180),
+straight JUNCTION @ (-2, -3) rotation: W (270) 
+	straight, (-2, -3), (-1, 0), W (270)
+	curve, (-2, -2), (-1, -1), W (270),
+straight JUNCTION @ (-2, -3) rotation: W (270) 
+	straight, (-2, -3), (-1, 0), W (270)
+	curve, (-2, -4), (-1, 1), W (270),
+curve JUNCTION @ (-2, -3) rotation: N (0) 
+	straight, (-3, -3), (0, 1), N (0)
+	curve, (-2, -3), (-1, 1), N (0),
+curve JUNCTION @ (-2, -3) rotation: S (180) 
+	straight, (-3, -3), (0, -1), S (180)
+	curve, (-2, -3), (-1, -1), S (180)], 
+Visits: 6478, 
+Wins: 439843.40986701247
+
+curve, (-2, -3), (-1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((-1, -3) -> S (180)), BranchPoint @ ((-3, -4) -> S (180))], 
+Parent: split JUNCTION @ (-1, -2) rotation: S (180) 
+	straight, (-1, -2), (0, -1), S (180)
+	curve, (-1, -2), (-1, -1), W (270), 
+Children: [straight, (-1, -3), (0, -1), S (180),
+curve, (-1, -3), (-1, -1), W (270),
+curve, (-1, -3), (1, -1), E (90),
+split JUNCTION @ (-1, -3) rotation: S (180) 
+	straight, (-1, -3), (0, -1), S (180)
+	curve, (-1, -3), (-1, -1), W (270),
+split JUNCTION @ (-1, -3) rotation: S (180) 
+	straight, (-1, -3), (0, -1), S (180)
+	curve, (-1, -3), (1, -1), E (90),
+straight JUNCTION @ (-1, -3) rotation: S (180) 
+	straight, (-1, -3), (0, -1), S (180)
+	curve, (0, -3), (-1, -1), S (180),
+curve JUNCTION @ (-1, -3) rotation: W (270) 
+	straight, (-1, -4), (-1, 0), W (270)
+	curve, (-1, -3), (-1, -1), W (270),
+curve JUNCTION @ (-1, -3) rotation: E (90) 
+	straight, (-1, -4), (1, 0), E (90)
+	curve, (-1, -3), (1, -1), E (90),
+straight, (-3, -4), (0, -1), S (180),
+curve, (-3, -4), (-1, -1), W (270),
+curve, (-3, -4), (1, -1), E (90),
+split JUNCTION @ (-3, -4) rotation: S (180) 
+	straight, (-3, -4), (0, -1), S (180)
+	curve, (-3, -4), (-1, -1), W (270),
+split JUNCTION @ (-3, -4) rotation: S (180) 
+	straight, (-3, -4), (0, -1), S (180)
+	curve, (-3, -4), (1, -1), E (90),
+straight JUNCTION @ (-3, -4) rotation: S (180) 
+	straight, (-3, -4), (0, -1), S (180)
+	curve, (-4, -4), (1, -1), S (180),
+straight JUNCTION @ (-3, -4) rotation: S (180) 
+	straight, (-3, -4), (0, -1), S (180)
+	curve, (-2, -4), (-1, -1), S (180),
+curve JUNCTION @ (-3, -4) rotation: W (270) 
+	straight, (-3, -5), (-1, 0), W (270)
+	curve, (-3, -4), (-1, -1), W (270),
+curve JUNCTION @ (-3, -4) rotation: E (90) 
+	straight, (-3, -5), (1, 0), E (90)
+	curve, (-3, -4), (1, -1), E (90)], 
+Visits: 6340, 
+Wins: 431512.22950190154
+
+straight JUNCTION @ (-3, -4) rotation: S (180) 
+	straight, (-3, -4), (0, -1), S (180)
+	curve, (-2, -4), (-1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((-1, -3) -> S (180)), BranchPoint @ ((-3, -5) -> S (180)), BranchPoint @ ((-2, -4) -> E (90.0))], 
+Parent: curve, (-2, -3), (-1, -1), S (180), 
+Children: [straight, (-1, -3), (0, -1), S (180),
+curve, (-1, -3), (-1, -1), W (270),
+curve, (-1, -3), (1, -1), E (90),
+split JUNCTION @ (-1, -3) rotation: S (180) 
+	straight, (-1, -3), (0, -1), S (180)
+	curve, (-1, -3), (-1, -1), W (270),
+split JUNCTION @ (-1, -3) rotation: S (180) 
+	straight, (-1, -3), (0, -1), S (180)
+	curve, (-1, -3), (1, -1), E (90),
+straight JUNCTION @ (-1, -3) rotation: S (180) 
+	straight, (-1, -3), (0, -1), S (180)
+	curve, (0, -3), (-1, -1), S (180),
+curve JUNCTION @ (-1, -3) rotation: W (270) 
+	straight, (-1, -4), (-1, 0), W (270)
+	curve, (-1, -3), (-1, -1), W (270),
+curve JUNCTION @ (-1, -3) rotation: E (90) 
+	straight, (-1, -4), (1, 0), E (90)
+	curve, (-1, -3), (1, -1), E (90),
+straight, (-3, -5), (0, -1), S (180),
+curve, (-3, -5), (-1, -1), W (270),
+curve, (-3, -5), (1, -1), E (90),
+split JUNCTION @ (-3, -5) rotation: S (180) 
+	straight, (-3, -5), (0, -1), S (180)
+	curve, (-3, -5), (-1, -1), W (270),
+split JUNCTION @ (-3, -5) rotation: S (180) 
+	straight, (-3, -5), (0, -1), S (180)
+	curve, (-3, -5), (1, -1), E (90),
+straight JUNCTION @ (-3, -5) rotation: S (180) 
+	straight, (-3, -5), (0, -1), S (180)
+	curve, (-4, -5), (1, -1), S (180),
+straight JUNCTION @ (-3, -5) rotation: S (180) 
+	straight, (-3, -5), (0, -1), S (180)
+	curve, (-2, -5), (-1, -1), S (180),
+curve JUNCTION @ (-3, -5) rotation: W (270) 
+	straight, (-3, -6), (-1, 0), W (270)
+	curve, (-3, -5), (-1, -1), W (270),
+curve JUNCTION @ (-3, -5) rotation: E (90) 
+	straight, (-3, -6), (1, 0), E (90)
+	curve, (-3, -5), (1, -1), E (90),
+straight, (-2, -4), (1, 0), E (90.0),
+curve, (-2, -4), (1, -1), S (180.0),
+curve, (-2, -4), (1, 1), N (0.0),
+split JUNCTION @ (-2, -4) rotation: E (90.0) 
+	straight, (-2, -4), (1, 0), E (90.0)
+	curve, (-2, -4), (1, -1), S (180.0),
+split JUNCTION @ (-2, -4) rotation: E (90.0) 
+	straight, (-2, -4), (1, 0), E (90.0)
+	curve, (-2, -4), (1, 1), N (0.0),
+straight JUNCTION @ (-2, -4) rotation: E (90.0) 
+	straight, (-2, -4), (1, 0), E (90.0)
+	curve, (-2, -5), (1, 1), E (90.0),
+curve JUNCTION @ (-2, -4) rotation: S (180.0) 
+	straight, (-1, -4), (0, -1), S (180.0)
+	curve, (-2, -4), (1, -1), S (180.0),
+curve JUNCTION @ (-2, -4) rotation: N (0.0) 
+	straight, (-1, -4), (0, 1), N (0.0)
+	curve, (-2, -4), (1, 1), N (0.0)], 
+Visits: 6282, 
+Wins: 427971.3580845673
+
+curve, (-1, -3), (-1, -1), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((-3, -5) -> S (180))], 
+Parent: straight JUNCTION @ (-3, -4) rotation: S (180) 
+	straight, (-3, -4), (0, -1), S (180)
+	curve, (-2, -4), (-1, -1), S (180), 
+Children: [straight, (-3, -5), (0, -1), S (180),
+split JUNCTION @ (-3, -5) rotation: S (180) 
+	straight, (-3, -5), (0, -1), S (180)
+	curve, (-3, -5), (-1, -1), W (270),
+split JUNCTION @ (-3, -5) rotation: S (180) 
+	straight, (-3, -5), (0, -1), S (180)
+	curve, (-3, -5), (1, -1), E (90),
+straight JUNCTION @ (-3, -5) rotation: S (180) 
+	straight, (-3, -5), (0, -1), S (180)
+	curve, (-4, -5), (1, -1), S (180),
+straight JUNCTION @ (-3, -5) rotation: S (180) 
+	straight, (-3, -5), (0, -1), S (180)
+	curve, (-2, -5), (-1, -1), S (180),
+curve JUNCTION @ (-3, -5) rotation: W (270) 
+	straight, (-3, -6), (-1, 0), W (270)
+	curve, (-3, -5), (-1, -1), W (270),
+curve JUNCTION @ (-3, -5) rotation: E (90) 
+	straight, (-3, -6), (1, 0), E (90)
+	curve, (-3, -5), (1, -1), E (90)], 
+Visits: 1320, 
+Wins: 89977.59525692428
+
+straight, (-3, -5), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((-3, -6) -> S (180))], 
+Parent: curve, (-1, -3), (-1, -1), W (270), 
+Children: [straight, (-3, -6), (0, -1), S (180),
+split JUNCTION @ (-3, -6) rotation: S (180) 
+	straight, (-3, -6), (0, -1), S (180)
+	curve, (-3, -6), (-1, -1), W (270),
+split JUNCTION @ (-3, -6) rotation: S (180) 
+	straight, (-3, -6), (0, -1), S (180)
+	curve, (-3, -6), (1, -1), E (90),
+straight JUNCTION @ (-3, -6) rotation: S (180) 
+	straight, (-3, -6), (0, -1), S (180)
+	curve, (-4, -6), (1, -1), S (180),
+straight JUNCTION @ (-3, -6) rotation: S (180) 
+	straight, (-3, -6), (0, -1), S (180)
+	curve, (-2, -6), (-1, -1), S (180),
+curve JUNCTION @ (-3, -6) rotation: W (270) 
+	straight, (-3, -7), (-1, 0), W (270)
+	curve, (-3, -6), (-1, -1), W (270),
+curve JUNCTION @ (-3, -6) rotation: E (90) 
+	straight, (-3, -7), (1, 0), E (90)
+	curve, (-3, -6), (1, -1), E (90)], 
+Visits: 189, 
+Wins: 12883.155684514066
+
+straight, (-3, -6), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((-3, -7) -> S (180))], 
+Parent: straight, (-3, -5), (0, -1), S (180), 
+Children: [straight, (-3, -7), (0, -1), S (180),
+split JUNCTION @ (-3, -7) rotation: S (180) 
+	straight, (-3, -7), (0, -1), S (180)
+	curve, (-3, -7), (-1, -1), W (270),
+split JUNCTION @ (-3, -7) rotation: S (180) 
+	straight, (-3, -7), (0, -1), S (180)
+	curve, (-3, -7), (1, -1), E (90),
+straight JUNCTION @ (-3, -7) rotation: S (180) 
+	straight, (-3, -7), (0, -1), S (180)
+	curve, (-4, -7), (1, -1), S (180),
+straight JUNCTION @ (-3, -7) rotation: S (180) 
+	straight, (-3, -7), (0, -1), S (180)
+	curve, (-2, -7), (-1, -1), S (180),
+curve JUNCTION @ (-3, -7) rotation: W (270) 
+	straight, (-3, -8), (-1, 0), W (270)
+	curve, (-3, -7), (-1, -1), W (270),
+curve JUNCTION @ (-3, -7) rotation: E (90) 
+	straight, (-3, -8), (1, 0), E (90)
+	curve, (-3, -7), (1, -1), E (90)], 
+Visits: 27, 
+Wins: 1840.4508120734292
+
+straight, (-3, -7), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((-3, -8) -> S (180))], 
+Parent: straight, (-3, -6), (0, -1), S (180), 
+Children: [straight, (-3, -8), (0, -1), S (180),
+split JUNCTION @ (-3, -8) rotation: S (180) 
+	straight, (-3, -8), (0, -1), S (180)
+	curve, (-3, -8), (-1, -1), W (270),
+split JUNCTION @ (-3, -8) rotation: S (180) 
+	straight, (-3, -8), (0, -1), S (180)
+	curve, (-3, -8), (1, -1), E (90),
+straight JUNCTION @ (-3, -8) rotation: S (180) 
+	straight, (-3, -8), (0, -1), S (180)
+	curve, (-4, -8), (1, -1), S (180),
+straight JUNCTION @ (-3, -8) rotation: S (180) 
+	straight, (-3, -8), (0, -1), S (180)
+	curve, (-2, -8), (-1, -1), S (180),
+curve JUNCTION @ (-3, -8) rotation: W (270) 
+	straight, (-3, -9), (-1, 0), W (270)
+	curve, (-3, -8), (-1, -1), W (270),
+curve JUNCTION @ (-3, -8) rotation: E (90) 
+	straight, (-3, -9), (1, 0), E (90)
+	curve, (-3, -8), (1, -1), E (90)], 
+Visits: 4, 
+Wins: 272.65937956643404
+
+straight, (-3, -8), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((-3, -9) -> S (180))], 
+Parent: straight, (-3, -7), (0, -1), S (180), 
+Children: [], 
+Visits: 1, 
+Wins: 68.16484489160851
+
+60.90645014730008 21.744321 15 21077 
+curve, (0, 0), (-1, 1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((0, 0) -> S (180))], 
+Parent: no piece, 
+Children: [straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (0, 0), (0, -1), S (180),
+curve, (0, 0), (-1, -1), W (270),
+curve, (0, 0), (1, -1), E (90),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270),
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (1, -1), E (90),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (-1, 0), (1, -1), S (180),
+straight JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (1, 0), (-1, -1), S (180),
+curve JUNCTION @ (0, 0) rotation: W (270) 
+	straight, (0, -1), (-1, 0), W (270)
+	curve, (0, 0), (-1, -1), W (270),
+curve JUNCTION @ (0, 0) rotation: E (90) 
+	straight, (0, -1), (1, 0), E (90)
+	curve, (0, 0), (1, -1), E (90)], 
+Visits: 9895, 
+Wins: 681062.9059924957
+
+split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction', 'junction'], 
+[BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((-1, -1) -> W (270))], 
+Parent: curve, (0, 0), (-1, 1), W (270), 
+Children: [straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (1, -1), (-1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90),
+straight, (-1, -1), (-1, 0), W (270),
+curve, (-1, -1), (-1, 1), N (0),
+curve, (-1, -1), (-1, -1), S (180),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), N (0),
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, -1), S (180),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, -1), W (270),
+straight JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -2), (-1, 1), W (270),
+curve JUNCTION @ (-1, -1) rotation: N (0) 
+	straight, (-2, -1), (0, 1), N (0)
+	curve, (-1, -1), (-1, 1), N (0),
+curve JUNCTION @ (-1, -1) rotation: S (180) 
+	straight, (-2, -1), (0, -1), S (180)
+	curve, (-1, -1), (-1, -1), S (180)], 
+Visits: 9861, 
+Wins: 679360.2466129296
+
+split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction', 'junction'], 
+[BranchPoint @ ((-1, 1) -> W (270)), BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((-2, -1) -> W (270)), BranchPoint @ ((-2, 0) -> N (0))], 
+Parent: split JUNCTION @ (0, 0) rotation: S (180) 
+	straight, (0, 0), (0, -1), S (180)
+	curve, (0, 0), (-1, -1), W (270), 
+Children: [straight, (-1, 1), (-1, 0), W (270),
+curve, (-1, 1), (-1, 1), N (0),
+curve, (-1, 1), (-1, -1), S (180),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, 1), N (0),
+split JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 1), (-1, -1), S (180),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 2), (-1, -1), W (270),
+straight JUNCTION @ (-1, 1) rotation: W (270) 
+	straight, (-1, 1), (-1, 0), W (270)
+	curve, (-1, 0), (-1, 1), W (270),
+curve JUNCTION @ (-1, 1) rotation: N (0) 
+	straight, (-2, 1), (0, 1), N (0)
+	curve, (-1, 1), (-1, 1), N (0),
+curve JUNCTION @ (-1, 1) rotation: S (180) 
+	straight, (-2, 1), (0, -1), S (180)
+	curve, (-1, 1), (-1, -1), S (180),
+straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (1, -1), (-1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90),
+straight, (-2, -1), (-1, 0), W (270),
+curve, (-2, -1), (-1, 1), N (0),
+curve, (-2, -1), (-1, -1), S (180),
+split JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -1), (-1, 0), W (270)
+	curve, (-2, -1), (-1, 1), N (0),
+split JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -1), (-1, 0), W (270)
+	curve, (-2, -1), (-1, -1), S (180),
+straight JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -1), (-1, 0), W (270)
+	curve, (-2, -2), (-1, 1), W (270),
+curve JUNCTION @ (-2, -1) rotation: N (0) 
+	straight, (-3, -1), (0, 1), N (0)
+	curve, (-2, -1), (-1, 1), N (0),
+curve JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-3, -1), (0, -1), S (180)
+	curve, (-2, -1), (-1, -1), S (180),
+straight, (-2, 0), (0, 1), N (0),
+curve, (-2, 0), (1, 1), E (90),
+curve, (-2, 0), (-1, 1), W (270),
+split JUNCTION @ (-2, 0) rotation: N (0) 
+	straight, (-2, 0), (0, 1), N (0)
+	curve, (-2, 0), (1, 1), E (90),
+split JUNCTION @ (-2, 0) rotation: N (0) 
+	straight, (-2, 0), (0, 1), N (0)
+	curve, (-2, 0), (-1, 1), W (270),
+straight JUNCTION @ (-2, 0) rotation: N (0) 
+	straight, (-2, 0), (0, 1), N (0)
+	curve, (-1, 0), (-1, 1), N (0),
+straight JUNCTION @ (-2, 0) rotation: N (0) 
+	straight, (-2, 0), (0, 1), N (0)
+	curve, (-3, 0), (1, 1), N (0),
+curve JUNCTION @ (-2, 0) rotation: E (90) 
+	straight, (-2, 1), (1, 0), E (90)
+	curve, (-2, 0), (1, 1), E (90),
+curve JUNCTION @ (-2, 0) rotation: W (270) 
+	straight, (-2, 1), (-1, 0), W (270)
+	curve, (-2, 0), (-1, 1), W (270)], 
+Visits: 9772, 
+Wins: 674695.6581020878
+
+curve JUNCTION @ (-2, 0) rotation: E (90) 
+	straight, (-2, 1), (1, 0), E (90)
+	curve, (-2, 0), (1, 1), E (90) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'junction'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((-2, -1) -> W (270)), BranchPoint @ ((-2, 1) -> W (270))], 
+Parent: split JUNCTION @ (-1, -1) rotation: W (270) 
+	straight, (-1, -1), (-1, 0), W (270)
+	curve, (-1, -1), (-1, 1), N (0), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (-1, -1), W (270),
+split JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (0, -1), (1, -1), E (90),
+straight JUNCTION @ (0, -1) rotation: S (180) 
+	straight, (0, -1), (0, -1), S (180)
+	curve, (1, -1), (-1, -1), S (180),
+curve JUNCTION @ (0, -1) rotation: W (270) 
+	straight, (0, -2), (-1, 0), W (270)
+	curve, (0, -1), (-1, -1), W (270),
+curve JUNCTION @ (0, -1) rotation: E (90) 
+	straight, (0, -2), (1, 0), E (90)
+	curve, (0, -1), (1, -1), E (90),
+straight, (-2, -1), (-1, 0), W (270),
+curve, (-2, -1), (-1, 1), N (0),
+curve, (-2, -1), (-1, -1), S (180),
+split JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -1), (-1, 0), W (270)
+	curve, (-2, -1), (-1, 1), N (0),
+split JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -1), (-1, 0), W (270)
+	curve, (-2, -1), (-1, -1), S (180),
+straight JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -1), (-1, 0), W (270)
+	curve, (-2, -2), (-1, 1), W (270),
+curve JUNCTION @ (-2, -1) rotation: N (0) 
+	straight, (-3, -1), (0, 1), N (0)
+	curve, (-2, -1), (-1, 1), N (0),
+curve JUNCTION @ (-2, -1) rotation: S (180) 
+	straight, (-3, -1), (0, -1), S (180)
+	curve, (-2, -1), (-1, -1), S (180),
+straight, (-2, 1), (-1, 0), W (270),
+curve, (-2, 1), (-1, 1), N (0),
+curve, (-2, 1), (-1, -1), S (180),
+split JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 1), (-1, 0), W (270)
+	curve, (-2, 1), (-1, 1), N (0),
+split JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 1), (-1, 0), W (270)
+	curve, (-2, 1), (-1, -1), S (180),
+straight JUNCTION @ (-2, 1) rotation: W (270) 
+	straight, (-2, 1), (-1, 0), W (270)
+	curve, (-2, 2), (-1, -1), W (270),
+curve JUNCTION @ (-2, 1) rotation: N (0) 
+	straight, (-3, 1), (0, 1), N (0)
+	curve, (-2, 1), (-1, 1), N (0),
+curve JUNCTION @ (-2, 1) rotation: S (180) 
+	straight, (-3, 1), (0, -1), S (180)
+	curve, (-2, 1), (-1, -1), S (180)], 
+Visits: 9643, 
+Wins: 667220.1741356644
+
+split JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -1), (-1, 0), W (270)
+	curve, (-2, -1), (-1, 1), N (0) 
+pieces left: ['curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((-2, 1) -> W (270)), BranchPoint @ ((-3, -1) -> W (270)), BranchPoint @ ((-3, 0) -> N (0))], 
+Parent: curve JUNCTION @ (-2, 0) rotation: E (90) 
+	straight, (-2, 1), (1, 0), E (90)
+	curve, (-2, 0), (1, 1), E (90), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (-2, 1), (-1, 0), W (270),
+curve, (-2, 1), (-1, 1), N (0),
+curve, (-2, 1), (-1, -1), S (180),
+straight, (-3, -1), (-1, 0), W (270),
+curve, (-3, -1), (-1, 1), N (0),
+curve, (-3, -1), (-1, -1), S (180),
+straight, (-3, 0), (0, 1), N (0),
+curve, (-3, 0), (1, 1), E (90),
+curve, (-3, 0), (-1, 1), W (270)], 
+Visits: 9583, 
+Wins: 663591.112927094
+
+curve, (-3, 0), (1, 1), E (90) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((0, -1) -> S (180)), BranchPoint @ ((-3, -1) -> W (270))], 
+Parent: split JUNCTION @ (-2, -1) rotation: W (270) 
+	straight, (-2, -1), (-1, 0), W (270)
+	curve, (-2, -1), (-1, 1), N (0), 
+Children: [straight, (0, -1), (0, -1), S (180),
+curve, (0, -1), (-1, -1), W (270),
+curve, (0, -1), (1, -1), E (90),
+straight, (-3, -1), (-1, 0), W (270),
+curve, (-3, -1), (-1, 1), N (0),
+curve, (-3, -1), (-1, -1), S (180)], 
+Visits: 9565, 
+Wins: 662472.1416423441
+
+straight, (0, -1), (0, -1), S (180) 
+pieces left: ['curve', 'curve', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-3, -1) -> W (270)), BranchPoint @ ((0, -2) -> S (180))], 
+Parent: curve, (-3, 0), (1, 1), E (90), 
+Children: [straight, (-3, -1), (-1, 0), W (270),
+curve, (-3, -1), (-1, 1), N (0),
+curve, (-3, -1), (-1, -1), S (180),
+straight, (0, -2), (0, -1), S (180),
+curve, (0, -2), (-1, -1), W (270),
+curve, (0, -2), (1, -1), E (90)], 
+Visits: 9476, 
+Wins: 656516.0630200021
+
+curve, (0, -2), (1, -1), E (90) 
+pieces left: ['curve', 'straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-3, -1) -> W (270)), BranchPoint @ ((1, -3) -> E (90))], 
+Parent: straight, (0, -1), (0, -1), S (180), 
+Children: [straight, (-3, -1), (-1, 0), W (270),
+curve, (-3, -1), (-1, 1), N (0),
+curve, (-3, -1), (-1, -1), S (180),
+straight, (1, -3), (1, 0), E (90),
+curve, (1, -3), (1, -1), S (180),
+curve, (1, -3), (1, 1), N (0)], 
+Visits: 9365, 
+Wins: 649001.4781744548
+
+curve, (1, -3), (1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-3, -1) -> W (270)), BranchPoint @ ((2, -4) -> S (180))], 
+Parent: curve, (0, -2), (1, -1), E (90), 
+Children: [straight, (-3, -1), (-1, 0), W (270),
+curve, (-3, -1), (-1, 1), N (0),
+curve, (-3, -1), (-1, -1), S (180),
+straight, (2, -4), (0, -1), S (180),
+curve, (2, -4), (-1, -1), W (270),
+curve, (2, -4), (1, -1), E (90)], 
+Visits: 9191, 
+Wins: 637168.6056007207
+
+curve, (2, -4), (1, -1), E (90) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-3, -1) -> W (270)), BranchPoint @ ((3, -5) -> E (90))], 
+Parent: curve, (1, -3), (1, -1), S (180), 
+Children: [straight, (-3, -1), (-1, 0), W (270),
+curve, (-3, -1), (-1, 1), N (0),
+curve, (-3, -1), (-1, -1), S (180),
+straight, (3, -5), (1, 0), E (90),
+curve, (3, -5), (1, -1), S (180),
+curve, (3, -5), (1, 1), N (0)], 
+Visits: 8559, 
+Wins: 593813.9517914181
+
+curve, (-3, -1), (-1, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((3, -5) -> E (90)), BranchPoint @ ((-4, -2) -> S (180))], 
+Parent: curve, (2, -4), (1, -1), E (90), 
+Children: [straight, (3, -5), (1, 0), E (90),
+curve, (3, -5), (1, -1), S (180),
+curve, (3, -5), (1, 1), N (0),
+straight, (-4, -2), (0, -1), S (180),
+curve, (-4, -2), (-1, -1), W (270),
+curve, (-4, -2), (1, -1), E (90)], 
+Visits: 8225, 
+Wins: 570859.1152734733
+
+curve, (3, -5), (1, 1), N (0) 
+pieces left: ['straight', 'straight', 'straight', 'curve', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-4, -2) -> S (180)), BranchPoint @ ((4, -4) -> N (0))], 
+Parent: curve, (-3, -1), (-1, -1), S (180), 
+Children: [straight, (-4, -2), (0, -1), S (180),
+curve, (-4, -2), (-1, -1), W (270),
+curve, (-4, -2), (1, -1), E (90),
+straight, (4, -4), (0, 1), N (0),
+curve, (4, -4), (1, 1), E (90),
+curve, (4, -4), (-1, 1), W (270)], 
+Visits: 7517, 
+Wins: 521901.81764501776
+
+curve, (4, -4), (-1, 1), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-4, -2) -> S (180)), BranchPoint @ ((3, -3) -> W (270))], 
+Parent: curve, (3, -5), (1, 1), N (0), 
+Children: [straight, (-4, -2), (0, -1), S (180),
+straight, (3, -3), (-1, 0), W (270)], 
+Visits: 6654, 
+Wins: 462156.0615005727
+
+straight, (3, -3), (-1, 0), W (270) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((-4, -2) -> S (180)), BranchPoint @ ((2, -3) -> W (270))], 
+Parent: curve, (4, -4), (-1, 1), W (270), 
+Children: [straight, (-4, -2), (0, -1), S (180)], 
+Visits: 3431, 
+Wins: 238305.29115643288
+
+straight, (-4, -2), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -3) -> W (270)), BranchPoint @ ((-4, -3) -> S (180))], 
+Parent: straight, (3, -3), (-1, 0), W (270), 
+Children: [straight, (-4, -3), (0, -1), S (180)], 
+Visits: 3430, 
+Wins: 238235.83464487462
+
+straight, (-4, -3), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -3) -> W (270)), BranchPoint @ ((-4, -4) -> S (180))], 
+Parent: straight, (-4, -2), (0, -1), S (180), 
+Children: [straight, (-4, -4), (0, -1), S (180)], 
+Visits: 3429, 
+Wins: 238166.37813331635
+
+straight, (-4, -4), (0, -1), S (180) 
+pieces left: ['straight', 'straight', 'straight'], 
+[BranchPoint @ ((2, -3) -> W (270)), BranchPoint @ ((-4, -5) -> S (180))], 
+Parent: straight, (-4, -3), (0, -1), S (180), 
+Children: [straight, (-4, -5), (0, -1), S (180)], 
+Visits: 3428, 
+Wins: 238096.92162175808
+
+straight, (-4, -5), (0, -1), S (180) 
+pieces left: ['straight', 'straight'], 
+[BranchPoint @ ((2, -3) -> W (270)), BranchPoint @ ((-4, -6) -> S (180))], 
+Parent: straight, (-4, -4), (0, -1), S (180), 
+Children: [straight, (-4, -6), (0, -1), S (180)], 
+Visits: 3427, 
+Wins: 238027.46511019982
+
+straight, (-4, -6), (0, -1), S (180) 
+pieces left: ['straight'], 
+[BranchPoint @ ((2, -3) -> W (270)), BranchPoint @ ((-4, -7) -> S (180))], 
+Parent: straight, (-4, -5), (0, -1), S (180), 
+Children: [straight, (-4, -7), (0, -1), S (180)], 
+Visits: 3426, 
+Wins: 237958.00859864155
+
+straight, (-4, -7), (0, -1), S (180) 
+pieces left: [], 
+[BranchPoint @ ((2, -3) -> W (270)), BranchPoint @ ((-4, -8) -> S (180))], 
+Parent: straight, (-4, -6), (0, -1), S (180), 
+Children: [], 
+Visits: 3425, 
+Wins: 237888.55208708328
+
+69.45651155827518 6.995622 20 6142 

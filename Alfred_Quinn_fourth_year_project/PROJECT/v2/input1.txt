@@ -1,0 +1,8 @@
+1,LongRight,1,Start1,5,360
+2,LongRight,1,Start2,5,360
+3,LongRight,1,Start3,5,360
+4,LongRight,1,Start4,5,360
+5,LongRight,1,Start5,5,360
+6,LongRight,1,Start6,5,360
+7,LongRight,1,Start7,5,360
+8,LongRight,1,Start8,5,360
