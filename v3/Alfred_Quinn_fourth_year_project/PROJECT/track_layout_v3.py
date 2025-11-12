@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import matplotlib.cbook as cbook
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Circle
-from track_display_utilities import *
+from .track_display_utilities import * 
 
 
 # constants
@@ -1196,9 +1196,9 @@ def main(pieces):
         just_pieces.append(piece.piece)
 
 
-    print_track(just_pieces)
+    #print_track(just_pieces)
     print(mcts.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
-    show_track(just_pieces)
+    #show_track(just_pieces)
     
 def print_track(track):
     for p in track:
