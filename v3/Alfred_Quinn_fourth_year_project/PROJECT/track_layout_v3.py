@@ -1180,7 +1180,8 @@ class MCTS:
 
 
 def main(pieces):
-
+    print("Starting MCTS with pieces: ")
+    print_track(pieces)
     # simple main program to act as a driver for the MCTS class
     # takes a list of pieces which are defined below
     # empty list will crash bc of the show_track function

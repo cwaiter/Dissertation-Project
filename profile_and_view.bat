@@ -13,9 +13,7 @@ IF "%PYTHON_MODULE%"=="" (
     SET "PYTHON_MODULE=v3.Alfred_Quinn_fourth_year_project.PROJECT.track_layout_v3"
 )
 
-FOR %%FilePath IN ("%DAT_FILE_PATH%") DO (
-    SET "DAT_FOLDER=%%~dpFilePath"
-)
+SET "DAT_FOLDER=%~dp1"
 
 IF NOT EXIST "%DAT_FOLDER%" (
     mkdir "%DAT_FOLDER%"
@@ -23,4 +21,4 @@ IF NOT EXIST "%DAT_FOLDER%" (
 
 python -m cProfile -o "%DAT_FILE_PATH%" -m "%PYTHON_MODULE%"
 
-python -m snakeviz "%DAT_FILE_PATH%"
+start /B python -m snakeviz "%DAT_FILE_PATH%"
