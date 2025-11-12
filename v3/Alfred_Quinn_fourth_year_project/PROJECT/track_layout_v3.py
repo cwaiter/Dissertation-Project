@@ -1197,9 +1197,9 @@ def main(pieces):
         just_pieces.append(piece.piece)
 
 
-    #print_track(just_pieces)
+    print_track(just_pieces)
     print(mcts.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
-    #show_track(just_pieces)
+    show_track(just_pieces)
     
 def print_track(track):
     for p in track:
@@ -1236,24 +1236,24 @@ def print_track(track):
 pieces2 = [
     JUNCTION,
     JUNCTION,
-    # JUNCTION,
-    # JUNCTION,
-    # CURVE,
-    # CURVE,
-    # CURVE,
-    # CURVE,
-    # CURVE,
-    # CURVE,
+    JUNCTION,
+    JUNCTION,
+    CURVE,
+    CURVE,
+    CURVE,
+    CURVE,
+    CURVE,
+    CURVE,
     CURVE,
     CURVE,
     STRAIGHT,
     STRAIGHT,
-    # STRAIGHT,
-    # STRAIGHT,
-    # STRAIGHT,
-    # STRAIGHT,
-    # STRAIGHT,
-    # STRAIGHT,
+    STRAIGHT,
+    STRAIGHT,
+    STRAIGHT,
+    STRAIGHT,
+    STRAIGHT,
+    STRAIGHT,
 ]
 
 piece_choices = [STRAIGHT, CURVE]

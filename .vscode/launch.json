@@ -8,9 +8,9 @@
             "name": "Python: Run track_layout_v3.py",
             "type": "debugpy",
             "request": "launch",
-            "program": "${cwd}/v3/Alfred_Quinn_fourth_year_project/PROJECT/track_layout_v3.py",
+            "module": "v3.Alfred_Quinn_fourth_year_project.PROJECT.track_layout_v3",
             "console": "integratedTerminal",
-            "preLaunchTask": "Install dependencies"
+            "cwd": "${workspaceFolder}"
         }
     ]
 }
