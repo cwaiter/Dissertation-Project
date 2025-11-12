@@ -1,0 +1,5 @@
+I noticed that track_display_utilities.py:63(orientation) was taking 22.99% of the compute timem for a 20 line function.
+It was being called 156,437,180 times with 4 junctions and 8 straights and curves.
+It takes in 3 points as touples of floats: p, q and, r. It then returns 0 if they are colinear, 1 if clockwise points and, 2 if counterclockwise
+This uses the determinant method
+Tried to use np.cross, but this was much slower. Need to try and reduce the number of calls
