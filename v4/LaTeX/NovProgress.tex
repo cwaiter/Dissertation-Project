@@ -60,8 +60,8 @@
 \setstretch{1.0} % 1.0 line spacing.  
 \clearpage
 \tableofcontents
-%\listoffigures   % Uncomment for a list of figures.
-%\listoftables    % Uncomment for a list of tables.
+\listoffigures   % Uncomment for a list of figures.
+\listoftables    % Uncomment for a list of tables.
 \clearpage
 
 %--------------------------------
@@ -74,10 +74,18 @@
 \textbf{The page count of 12 is exclusive of bibliography and appendices.}
 \section{Aims and Objectives}
 approximately one page
+
+\begin{itemize}
+\item Optimise the existing MCTS algorithm
+\item Improve the evaluation metrics used within the MCTS algorithm to ensure generated tracks are of higher quality
+\item Integrate the generated tracks into the existing simulation, so that it can be used with the route planning project
+\end{itemize}
 \clearpage
 
 \section{Summary of Related Work}
-approximately 5 pages
+approximately 5 pages \\
+Existing MCTS algorithim for generating model railway tracks \cite{quinn2024dissertation}.\\
+Journal paper on recent advancements in MCTS algorithims \cite{swiechowski2021mcts_review}. This is perticularly useful for optimisations to the existing algorithim.
 \clearpage
 
 \section{Project Specification}
@@ -95,7 +103,11 @@ and Evaluation including proposed technologies to be used (approximately 2 pages
 \subsection{Methodology}
 \subsection{Design}
 \subsection{Implementation and Technology ideas}
+As this is a continuation of an existing project, the existing codebase will be used as a starting point. The code is written in python, 
+and makes use of a number of libraries including numpy for numerical operations and matplotlib for visualisation. These libraries will continue to be used in the updated project.
 \subsection{Testing and Evaluation plans}
+Using python's inbuilt performance profiler, cProfile, to identify bottlenecks in the existing code. This will then be used as a guide for optimisations.\\
+Completing a user survey to evaluate the quality of generated tracks before and after metric improvements.
 \clearpage
 
 

@@ -157,7 +157,7 @@ def show_track(track):
     ax.set_xlim(-6 - 0.1, 6 + 0.1)
     ax.set_ylim(-6 - 0.1, 6 + 0.1)
     
-    plt.show() 
+    plt.show(block=True) 
 
 
 def checkOverlap(new_piece, current_track):
