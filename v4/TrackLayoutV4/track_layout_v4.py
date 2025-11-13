@@ -582,6 +582,41 @@ def pointLookUp(point, track):
     return None
 
 #### --------------------------------------------------------------------------------------------------------------
+    
+def print_track(track: list[str]):
+    for p in track:
+        print(p)
+
+
+    ### this is a list of available pieces to choose from 
+    ### - so far only STRAIGHT and CURVE have been implemented (as constants)
+
+def test_expand(pieces):
+
+    mcts = MCTS(pieces)
+    print(mcts.root)
+    mcts.expand(mcts.root)
+
+    node = random.choice(mcts.root.children)
+
+    print(node)
+    print("created children: ")
+
+    mcts.expand(node)
+
+    for child in node.children:
+        print(child)
+        show_track(mcts.getTrackSoFar(child) + [child.piece])
+
+
+def test_simulate(pieces):
+    mcts = MCTS(pieces)
+    print(mcts.root)
+    mcts.expand(mcts.root)
+
+    node = mcts.root.children[0]
+    print("score: ", mcts.simulate(node, show=True))
+
 
 def main():
     pieces = [
@@ -626,116 +661,6 @@ def main():
     print_track(just_pieces)
     print(mcts.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
     show_track(just_pieces)
-    
-def print_track(track: list[str]):
-    for p in track:
-        print(p)
 
-
-    ### this is a list of available pieces to choose from 
-    ### - so far only STRAIGHT and CURVE have been implemented (as constants)
-    ### feel free to change it
-    
-# pieces = [
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     CURVE,
-#     CURVE,
-#     CURVE,
-#     CURVE,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     CURVE,
-#     CURVE,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     CURVE,
-#     CURVE,
-# ]
-
-# pieces2 = [
-#     JUNCTION,
-#     JUNCTION,
-#     JUNCTION,
-#     JUNCTION,
-#     CURVE,
-#     CURVE,
-#     CURVE,
-#     CURVE,
-#     CURVE,
-#     CURVE,
-#     CURVE,
-#     CURVE,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-#     STRAIGHT,
-# ]
-
-# piece_choices = [STRAIGHT, CURVE]
-
-# n_no = 20
-# s_no = random.randint(4, n_no-4)
-# c_no = n_no - s_no
-
-# random_pieces = ([STRAIGHT] * s_no) + ([CURVE] * c_no)
-
-#main(pieces2)
-
-def test_expand(pieces):
-
-    mcts = MCTS(pieces)
-    print(mcts.root)
-    mcts.expand(mcts.root)
-
-    node = random.choice(mcts.root.children)
-
-    print(node)
-    print("created children: ")
-
-    mcts.expand(node)
-
-    for child in node.children:
-        print(child)
-        show_track(mcts.getTrackSoFar(child) + [child.piece])
-
-
-def test_simulate(pieces):
-    mcts = MCTS(pieces)
-    print(mcts.root)
-    mcts.expand(mcts.root)
-
-    node = mcts.root.children[0]
-    print("score: ", mcts.simulate(node, show=True))
-
-
-#test_expand(pieces2)
-
-#test_simulate(pieces2)
-
-#main(pieces2)
-
-#print(random_pieces.count(STRAIGHT), " STRAIGHT")
-#print(random_pieces.count(CURVE), " CURVE")
-
-
-# run main program
-#main(pieces2)
-
-# draw some graphs of evaluation data 
-# compare with different c values
-
-# 1) initial analysis of goal scores
-# 20 check number of nodes created against theoretical nodes for game tree
 if __name__ == "__main__":
     main()

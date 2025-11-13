@@ -9,12 +9,12 @@ from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.MCTSNode import MCTSNode
 
 class MCTS:
-    def __init__(self, pieces, Cval=math.sqrt(2), trackMultiplier=49, branchMultiplier=0, loopMultipler=0):
+    def __init__(self, pieces: list[str], Cval=math.sqrt(2), trackMultiplier=49, branchMultiplier=0, loopMultiplier=0):
         self.pieces = pieces
         self.Cval = Cval
         self.Tmult = trackMultiplier
         self.Bmult = branchMultiplier
-        self.Lmult = loopMultipler
+        self.Lmult = loopMultiplier
         self.max_length = 0
         self.root = MCTSNode(pieces, None)
         self.best_track = []
@@ -452,7 +452,7 @@ class MCTS:
         self.finished_tracks = []
 
     def get_max_length(self):
-        from TrackLayoutV4.track_display import JUNCTION, STRAIGHT, CURVE
+        from TrackLayoutV4.track_layout_v4 import JUNCTION, STRAIGHT, CURVE
         
         if self.max_length == 0:
             for piece in self.pieces:

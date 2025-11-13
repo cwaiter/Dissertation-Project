@@ -1,6 +1,6 @@
 # MCTS class and MCTS node taken from Aditya Singh Rana project and adapted
 class MCTSNode:
-    def __init__(self, pieces_left, piece, branchPoints=None, parent=None):
+    def __init__(self, pieces_left: list[str], piece, branchPoints=None, parent=None):
         self.piece = piece
         self.pieces_left = pieces_left
         self.branchPoints = branchPoints
