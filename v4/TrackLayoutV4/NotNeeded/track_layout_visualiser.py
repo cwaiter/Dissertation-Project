@@ -1,4 +1,4 @@
-from track_layout_v3 import MCTS, JUNCTION, CURVE, STRAIGHT, SPLIT, draw_curve, draw_dividers, draw_straight, TrackPiece, Junction
+from TrackLayoutV4.track_layout_v4 import MCTS, JUNCTION, CURVE, STRAIGHT, SPLIT, draw_curve, draw_dividers, draw_straight, TrackPiece, Junction
 from track_display_utilities import translate, add, calc_distance, doIntersect, manhattan_dist
 from datetime import datetime
 import matplotlib.pyplot as plt

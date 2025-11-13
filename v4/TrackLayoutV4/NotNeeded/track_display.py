@@ -300,7 +300,7 @@ def generate_next_piece(prev_piece, type):
 
 
 class MCTSNode:
-    def __init__(self, pieces_left, piece, parent=None):
+    def __init__(self, pieces_left: list[str], piece: TrackPiece, parent: 'MCTSNode' =None):
         self.piece = piece
         self.pieces_left = pieces_left
         self.parent = parent
@@ -308,7 +308,7 @@ class MCTSNode:
         self.visits = 0
         self.wins = 0
 
-    def add_child(self, child_node):
+    def add_child(self, child_node: 'MCTSNode'):
         self.children.append(child_node)
 
     def update(self, result):
@@ -424,9 +424,9 @@ def get_starter_moves(pieces):
     return starter_moves
 
 
-test_pieces = [STRAIGHT,STRAIGHT,CURVE,CURVE]
+# test_pieces = [STRAIGHT,STRAIGHT,CURVE,CURVE]
     
-test_node = MCTSNode(test_pieces, None)
+# test_node = MCTSNode(test_pieces, None)
 
 # next_states(test_node)
 # print(test_node, "\n")
@@ -449,8 +449,8 @@ def translate(angle):
 # print(W)
 # print(translate(angle=W))
 
-(x1, y1) = (0, 1)
-(x2, y2) = (-1, -1)
+# (x1, y1) = (0, 1)
+# (x2, y2) = (-1, -1)
 
 #print(math.degrees( math.acos((x1*x2 + y1*y2) / (math.sqrt(x1*x1 + y1*y1)) * (math.sqrt(x2*x2 + y2*y2))) ))
 
@@ -1612,51 +1612,51 @@ def get_starter_moves3(pieces):
 
 
 
-pieces = [STRAIGHT,
-          STRAIGHT,
-          STRAIGHT,
-          STRAIGHT,
-          CURVE,
-          CURVE,
-          CURVE,
-          CURVE,
-          JUNCTION]
+# pieces = [STRAIGHT,
+#           STRAIGHT,
+#           STRAIGHT,
+#           STRAIGHT,
+#           CURVE,
+#           CURVE,
+#           CURVE,
+#           CURVE,
+#           JUNCTION]
 
-track = []
-track.append(TrackPiece(STRAIGHT, (0,0), UP, N))
-track.append(TrackPiece(STRAIGHT, (0,1), UP, N))
-track.append(TrackPiece(CURVE, (0,2), add(UP,RIGHT), E))
-track.append(TrackPiece(CURVE, (1,3), add(DOWN,RIGHT), S))
+# track = []
+# track.append(TrackPiece(STRAIGHT, (0,0), UP, N))
+# track.append(TrackPiece(STRAIGHT, (0,1), UP, N))
+# track.append(TrackPiece(CURVE, (0,2), add(UP,RIGHT), E))
+# track.append(TrackPiece(CURVE, (1,3), add(DOWN,RIGHT), S))
 
-track2 = []
-track2.append(TrackPiece(STRAIGHT, (0,2), UP, N))
-track2.append(TrackPiece(CURVE, (0,3), add(UP,RIGHT), E))
-track2.append(TrackPiece(CURVE, (1,4), add(DOWN,RIGHT), S))
-track2.append(TrackPiece(CURVE, (2,3), add(DOWN,LEFT), W))
-track2.append(TrackPiece(STRAIGHT, (0,0), UP, N))
+# track2 = []
+# track2.append(TrackPiece(STRAIGHT, (0,2), UP, N))
+# track2.append(TrackPiece(CURVE, (0,3), add(UP,RIGHT), E))
+# track2.append(TrackPiece(CURVE, (1,4), add(DOWN,RIGHT), S))
+# track2.append(TrackPiece(CURVE, (2,3), add(DOWN,LEFT), W))
+# track2.append(TrackPiece(STRAIGHT, (0,0), UP, N))
 
-track = track
-bpoint = BranchPoint(track[-1].getEnd(), track[-1].rotation)
+# track = track
+# bpoint = BranchPoint(track[-1].getEnd(), track[-1].rotation)
 
-c = TrackPiece(CURVE, (0,3), (1,-1), E)
-print(flip(getStartRotation(c)))
-show_track([c])
+# c = TrackPiece(CURVE, (0,3), (1,-1), E)
+# print(flip(getStartRotation(c)))
+# show_track([c])
 
-for (move, branchingPoints) in next_moves3(bpoint, pieces, track):
-    print(move)
-    print(branchingPoints)
-    show_track(track + [move])
+# for (move, branchingPoints) in next_moves3(bpoint, pieces, track):
+#     print(move)
+#     print(branchingPoints)
+#     show_track(track + [move])
 
-straight = TrackPiece(STRAIGHT, (0,0), UP, N)
-curve = TrackPiece(CURVE, (0,0), add(UP, RIGHT), E)
-junc = Junction(SPLIT, straight, curve, (0,0), N)
-junc2 = Junction(STRAIGHT, straight, TrackPiece(CURVE, (-1,0), add(UP,RIGHT), N), (0,0), N)
-junc3 = Junction(CURVE, TrackPiece(STRAIGHT, (0,1), RIGHT, E), curve, (0,0), E)
+# straight = TrackPiece(STRAIGHT, (0,0), UP, N)
+# curve = TrackPiece(CURVE, (0,0), add(UP, RIGHT), E)
+# junc = Junction(SPLIT, straight, curve, (0,0), N)
+# junc2 = Junction(STRAIGHT, straight, TrackPiece(CURVE, (-1,0), add(UP,RIGHT), N), (0,0), N)
+# junc3 = Junction(CURVE, TrackPiece(STRAIGHT, (0,1), RIGHT, E), curve, (0,0), E)
 
-straightInWay = TrackPiece(STRAIGHT, (0,1), UP, N)
-straightInWay2 = TrackPiece(STRAIGHT, (1,1), RIGHT, E)
+# straightInWay = TrackPiece(STRAIGHT, (0,1), UP, N)
+# straightInWay2 = TrackPiece(STRAIGHT, (1,1), RIGHT, E)
 
-piece = junc
+# piece = junc
 
 #print(piece)
 

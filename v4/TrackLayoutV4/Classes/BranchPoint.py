@@ -1,0 +1,19 @@
+from TrackLayoutV4.track_display_utilities import getAngleAsString
+
+class BranchPoint:
+    def __init__(self, location, rotation):
+        # create a branch point using a point and rotation
+        self.location = location
+        self.rotation = rotation
+
+    def __eq__(self, other):
+        if isinstance(other, BranchPoint):
+            return self.location == other.location and self.rotation == other.rotation
+        else: 
+            return False
+
+    def __str__(self):
+        return f"BranchPoint @ ({self.location} -> {getAngleAsString(self.rotation)} ({self.rotation}))"
+    
+    def __repr__(self):
+        return self.__str__()

@@ -3,7 +3,7 @@ import numpy as np
 import math
 import datetime
 from track_layout_visualiser import main
-from track_layout_v3 import STRAIGHT, CURVE, JUNCTION, show_track
+from TrackLayoutV4.track_layout_v4 import STRAIGHT, CURVE, JUNCTION, show_track
 
 # run track generator for x amount of times, collect results and output them to a file
 

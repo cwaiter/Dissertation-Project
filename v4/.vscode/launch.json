@@ -5,12 +5,15 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Python: Run track_layout_v3.py",
+            "name": "Python: Run track_layout_v4",
             "type": "debugpy",
             "request": "launch",
-            "module": "TrackLayoutV4.track_layout_v3",
+            "module": "TrackLayoutV4.track_layout_v4",
             "console": "integratedTerminal",
-            "cwd": "${workspaceFolder}"
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
         }
     ]
-}
+}   

@@ -10,7 +10,7 @@ IF "%DAT_FILE_PATH%"=="" (
 )
 
 IF "%PYTHON_MODULE%"=="" (
-    SET "PYTHON_MODULE=TrackLayoutV4.track_layout_v3"
+    SET "PYTHON_MODULE=TrackLayoutV4.track_layout_v4"
 )
 
 SET "DAT_FOLDER=%~dp1"
