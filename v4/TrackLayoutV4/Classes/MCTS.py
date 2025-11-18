@@ -1,5 +1,6 @@
 from collections import defaultdict
 import math
+import multiprocessing
 import random
 import networkx as nx
 
@@ -9,7 +10,7 @@ from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.MCTSNode import MCTSNode
 
 class MCTS:
-    def __init__(self, pieces: list[str], Cval=math.sqrt(2), trackMultiplier=49, branchMultiplier=0, loopMultiplier=0):
+    def __init__(self, pieces: list[str], Cval=math.sqrt(2), trackMultiplier=49, branchMultiplier=30, loopMultiplier=21):
         self.pieces = pieces
         self.Cval = Cval
         self.Tmult = trackMultiplier
@@ -22,11 +23,19 @@ class MCTS:
 
     def search(self, iterations=10000):
         for _ in range(iterations):
+            # result = multiprocessing.Array('f', 2)
+            # p1 = multiprocessing.Process(target=self.simulate, args=(node, result))
+            # p2 = multiprocessing.Process(target=self.simulate, args=(node, result))
+            # p1.start()
+            # p2.start()
+            # p1.join()
+            # p2.join()
+            # print(result[:])
             node = self.select_node(self.root)
             reward = self.simulate(node)
             self.backpropagate(node, reward)
 
-    def select_node(self, node):
+    def select_node(self, node: MCTSNode) -> MCTSNode:
 
         # apply UCB to locate the best child/node
         while node.children:
@@ -126,7 +135,7 @@ class MCTS:
                     node.children.append(new_state)
 
 
-    def simulate(self, node: MCTSNode, show=None):
+    def simulate(self, node: MCTSNode, show: bool = False):
         from TrackLayoutV4.track_layout_v4 import show_track, next_moves, print_track, JUNCTION
 
         #print("simulate")
@@ -268,11 +277,11 @@ class MCTS:
             print("pieces in track: ", len(track))
             print("tracks score: ", self.evaluate_track(track, branchPoints=branchPoints))
             show_track(track)
-
+        
         return self.evaluate_track(track, branchPoints=branchPoints)
     
 
-    def evaluate_track(self, track, branchPoints=None, verbose=None):
+    def evaluate_track(self, track, branchPoints=None, verbose: bool = False):
         from TrackLayoutV4.track_layout_v4 import JUNCTION
 
         # each track is rated 0-100

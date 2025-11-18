@@ -44,12 +44,12 @@ def removeFromPieces(pieces_left, piece):
         else:
             pieces_left.remove(piece.type)
 
-def draw_straight(piece):
+def draw_straight(piece: TrackPiece):
     # return draw codes for a straight piece
     # returns the verts and codes for a straight piece
     return [piece.location, piece.getEnd()], [Path.MOVETO, Path.LINETO]
 
-def draw_curve(piece):
+def draw_curve(piece: TrackPiece):
     #return draw codes for a curve piece
     verts = [piece.location]
     codes = [Path.MOVETO]
@@ -63,7 +63,7 @@ def draw_curve(piece):
     codes.append(Path.CURVE3)
     return verts, codes
 
-def draw_dividers(piece):
+def draw_dividers(piece: TrackPiece):
 
     # if it is a junction unpack and rerun function with values
     if isinstance(piece, Junction):
@@ -165,7 +165,7 @@ def show_track(track):
     plt.show(block=True) 
 
 
-def checkOverlap(new_piece, current_track):
+def checkOverlap(new_piece: TrackPiece, current_track: list[TrackPiece]):
 
     # if proposed piece is a junction unpack to check for individual parts
     if isinstance(new_piece, Junction):
@@ -182,7 +182,7 @@ def checkOverlap(new_piece, current_track):
     return False
 
 
-def checkClipping(new_piece, track_piece):
+def checkClipping(new_piece: TrackPiece, track_piece: TrackPiece):
 
     # if we are checking against a junction un-pack and check each part seperately
     if isinstance(track_piece, Junction):
@@ -229,7 +229,7 @@ def checkClipping(new_piece, track_piece):
     return False
 
 
-def getStartRotation(track_piece):
+def getStartRotation(track_piece: TrackPiece):
     # this function is for calculating the entry direction for a track piece
     if isinstance(track_piece, Junction):
         if track_piece.type == SPLIT or track_piece.type == STRAIGHT:
@@ -247,7 +247,7 @@ def getStartRotation(track_piece):
         return translateV(sub(midpoint, track_piece.location)) 
 
 
-def getCurveMidPoint(track_piece):
+def getCurveMidPoint(track_piece: TrackPiece):
     # must be a curve!
     if track_piece.type != CURVE or isinstance(track_piece, Junction):
         print("track piece is not a curve! - cannot get midpoint")
@@ -591,51 +591,24 @@ def print_track(track: list[str]):
     ### this is a list of available pieces to choose from 
     ### - so far only STRAIGHT and CURVE have been implemented (as constants)
 
-def test_expand(pieces):
-
-    mcts = MCTS(pieces)
-    print(mcts.root)
-    mcts.expand(mcts.root)
-
-    node = random.choice(mcts.root.children)
-
-    print(node)
-    print("created children: ")
-
-    mcts.expand(node)
-
-    for child in node.children:
-        print(child)
-        show_track(mcts.getTrackSoFar(child) + [child.piece])
-
-
-def test_simulate(pieces):
-    mcts = MCTS(pieces)
-    print(mcts.root)
-    mcts.expand(mcts.root)
-
-    node = mcts.root.children[0]
-    print("score: ", mcts.simulate(node, show=True))
-
-
 def main():
     pieces = [
         JUNCTION,
         JUNCTION,
-        # JUNCTION,
-        # JUNCTION,
+        JUNCTION,
+        JUNCTION,
         CURVE,
         CURVE,
         CURVE,
         CURVE,
-        # CURVE,
-        # CURVE,
-        # CURVE,
-        # CURVE,
-        # STRAIGHT,
-        # STRAIGHT,
-        # STRAIGHT,
-        # STRAIGHT,
+        CURVE,
+        CURVE,
+        CURVE,
+        CURVE,
+        STRAIGHT,
+        STRAIGHT,
+        STRAIGHT,
+        STRAIGHT,
         STRAIGHT,
         STRAIGHT,
         STRAIGHT,

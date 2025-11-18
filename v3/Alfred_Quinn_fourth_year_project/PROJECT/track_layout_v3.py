@@ -684,7 +684,7 @@ class MCTSNode:
 
 
 class MCTS:
-    def __init__(self, pieces, Cval=math.sqrt(2), trackMultiplier=49, branchMultiplier=0, loopMultipler=0):
+    def __init__(self, pieces, Cval=math.sqrt(2), trackMultiplier=49, branchMultiplier=30, loopMultipler=21):
         self.pieces = pieces
         self.Cval = Cval
         self.Tmult = trackMultiplier
@@ -1246,6 +1246,7 @@ pieces2 = [
     CURVE,
     CURVE,
     CURVE,
+    STRAIGHT,
     STRAIGHT,
     STRAIGHT,
     STRAIGHT,

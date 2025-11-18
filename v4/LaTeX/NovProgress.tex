@@ -60,8 +60,8 @@
 \setstretch{1.0} % 1.0 line spacing.  
 \clearpage
 \tableofcontents
-\listoffigures   % Uncomment for a list of figures.
-\listoftables    % Uncomment for a list of tables.
+% \listoffigures   % Uncomment for a list of figures.
+% \listoftables    % Uncomment for a list of tables.
 \clearpage
 
 %--------------------------------
@@ -73,28 +73,60 @@
 
 \textbf{The page count of 12 is exclusive of bibliography and appendices.}
 \section{Aims and Objectives}
-approximately one page
+{\em approximately one page}
 
-\begin{itemize}
-\item Optimise the existing MCTS algorithm
-\item Improve the evaluation metrics used within the MCTS algorithm to ensure generated tracks are of higher quality
-\item Integrate the generated tracks into the existing simulation, so that it can be used with the route planning project
-\end{itemize}
+The aim of this project is to optimise and improve upon an existing MCTS (Monte Carlo Tree Search) based track generator for model railways \cite{quinn2024dissertation}.
+There are 3 main areas for improvement that I have chosen to focus on. These are: 
+
+% \begin{itemize}
+% \item Optimise the existing MCTS algorithm
+% \item Improve the evaluation metrics used within the MCTS algorithm to ensure generated tracks are of higher quality
+% \item Integrate the generated tracks into the existing simulation, so that it can be used with the route planning project
+% \end{itemize}
+
+\subsection{Optimise the existing MCTS algorithm}
+Currently, the track generator takes 16.8s to generate a track with 4 junctions, 8 curved pieces, and 8 straights.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{images/8StraightsCurves4Junctions.png}
+\end{figure}
+
+I will improve this by using parallelisation.
+
+\subsection{Improve the evaluation metrics}
+The current metrics only considers the three following factors when evaluating a track
+
+\begin{enumerate}
+\item Track Percentage. This checks how many of the available pieces have been used, weighted to 49\% of the final score
+\item Branch Percentage. This measures how connected the track is, penalising open ends, weighted to 20\% of the final score
+\item Loop Percentage. This measures the percentage of the track that is in a loop, weighted to 31\% if the final score
+\end{enumerate}
+
+\subsection{Integrate the generated tracks into the existing simulation}
+There is a concurrent project to develop an existing train simulation. Integrating this project with the simulation is another goal for this project. 
 \clearpage
 
 \section{Summary of Related Work}
-approximately 5 pages \\
-Existing MCTS algorithim for generating model railway tracks \cite{quinn2024dissertation}.\\
-Journal paper on recent advancements in MCTS algorithims \cite{swiechowski2021mcts_review}. This is perticularly useful for optimisations to the existing algorithim.
+{\em approximately 5 pages}
+
+\begin{itemize}
+\item Discussion of how MCTS works and it's history
+\item Alfie's previous diss and how I am going to improve upon it
+\item Other details and references
+\end{itemize}
+
+Existing MCTS algorithm for generating model railway tracks \cite{quinn2024dissertation}.\\
+Journal paper on recent advancements in MCTS algorithm \cite{swiechowski2021mcts_review}. This is particularly useful for optimisations to the existing algorithm.
 \clearpage
 
 \section{Project Specification}
-approximately 2 pages
+{\em approximately 2 pages}
 \clearpage
 
 \section{Project Plan including summary of progress}
-Ideally includes some prototype development
-(approximately 2 pages)
+{\em Ideally includes some prototype development
+(approximately 2 pages)}
 \clearpage
 
 \section{Approach to Development}
