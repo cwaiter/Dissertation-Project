@@ -73,9 +73,14 @@
 
 \textbf{The page count of 12 is exclusive of bibliography and appendices.}
 \section{Aims and Objectives}
-Humanise the problem - it sucks when you run out of pieces or the loop doesn't line up, mich quicker then if you were to do it yourself
-The person doesn't know about previous work. Very generic. More on what I want to do
-{\em approximately one page}
+{\em Humanise the problem - it sucks when you run out of pieces or the loop doesn't line up, mich quicker then if you were to do it yourself
+The person doesn't know about previous work. Very generic. More on what I want to do \newline
+approximately one page}
+
+Those of us who have built model railway tracks know how challenging it can be. You get most of the way through, then you run out of pieces or the loop doesn't quite fit together. 
+If you manage to avoid those issues, the final track may not be very interesting, even though it took you all afternoon to build.
+
+The goal of this project is to let computers do what they do best, lots of boring trial and error that we can't be bothered to do ourselves. 
 
 The aim of this project is to optimise and improve upon an existing MCTS (Monte Carlo Tree Search) based track generator for model railways \cite{quinn2024dissertation}.
 There are 3 main areas for improvement that I have chosen to focus on. These are: 
@@ -88,11 +93,6 @@ There are 3 main areas for improvement that I have chosen to focus on. These are
 
 \subsection{Optimise the existing MCTS algorithm}
 Currently, the track generator takes 16.8s to generate a track with 4 junctions, 8 curved pieces, and 8 straights.
-
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=\textwidth]{images/8StraightsCurves4Junctions.png}
-\end{figure}
 
 I will improve this by using parallelisation.
 
