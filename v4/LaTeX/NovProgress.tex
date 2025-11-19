@@ -73,23 +73,16 @@
 
 \textbf{The page count of 12 is exclusive of bibliography and appendices.}
 \section{Aims and Objectives}
-{\em Humanise the problem - it sucks when you run out of pieces or the loop doesn't line up, mich quicker then if you were to do it yourself
-The person doesn't know about previous work. Very generic. More on what I want to do \newline
-approximately one page}
+% Humanise the problem - it sucks when you run out of pieces or the loop doesn't line up, mich quicker then if you were to do it yourself
+% The person doesn't know about previous work. Very generic. More on what I want to do \newline
+% approximately one page
 
 Those of us who have built model railway tracks know how challenging it can be. You get most of the way through, then you run out of pieces or the loop doesn't quite fit together. 
 If you manage to avoid those issues, the final track may not be very interesting, even though it took you all afternoon to build.
 
 The goal of this project is to let computers do what they do best, lots of boring trial and error that we can't be bothered to do ourselves. 
-
-The aim of this project is to optimise and improve upon an existing MCTS (Monte Carlo Tree Search) based track generator for model railways \cite{quinn2024dissertation}.
+This project will optimise and improve upon an existing MCTS (Monte Carlo Tree Search) based track generator for model railways \cite{Quinn2024-Dissertation}.
 There are 3 main areas for improvement that I have chosen to focus on. These are: 
-
-% \begin{itemize}
-% \item Optimise the existing MCTS algorithm
-% \item Improve the evaluation metrics used within the MCTS algorithm to ensure generated tracks are of higher quality
-% \item Integrate the generated tracks into the existing simulation, so that it can be used with the route planning project
-% \end{itemize}
 
 \subsection{Optimise the existing MCTS algorithm}
 Currently, the track generator takes 16.8s to generate a track with 4 junctions, 8 curved pieces, and 8 straights.
@@ -112,17 +105,27 @@ There is a concurrent project to develop an existing train simulation. Integrati
 \section{Summary of Related Work}
 {\em approximately 5 pages}
 
-Honest constructive analysis of previous diss. It's good that it works, but it's slow and the metrics can be improved to produce good tracks, rather than just complete
-Background and lit review
+% \begin{itemize}
+% \item Discussion of how MCTS works and it's history
+% \item Alfie's previous diss and how I am going to improve upon it
+% \item Other details and references
+% \item Honest constructive analysis of previous diss. It's good that it works, but it's slow and the metrics can be improved to produce good tracks, rather than just complete
+% \item Background and lit review
+% \end{itemize}
 
-\begin{itemize}
-\item Discussion of how MCTS works and it's history
-\item Alfie's previous diss and how I am going to improve upon it
-\item Other details and references
-\end{itemize}
+The Monte Carlo Method, which MCTS is based upon, was created by Nicholas Metropolis and Stanisław Ulam in 1949 \cite{MetropolisUlam1949-MonteCarlo}.
+The method is based fundamentally on the Law of Large Numbers. This states that the result obtained from a large number of independent random samples tends toward the mean \cite{Dekking2005-IntroStats}. 
+Take the game of solitaire for example. You have to organise the cards from a 52 card deck into piles of their suits, in descending order from top to bottom. Say you wanted to know the odds of winning a game 
+from a randomly shuffled deck. You could go through each possible permutation of cards, but that is 52! ($\approx 8.07 \times 10^{67}$) possible outcomes. This is impossible for even modern computers to process,
+never mind 1949's computers. This was the problem that faced Ulam, and he came up with the Monte Carlo Method to solve this. His insight was to use the Law of Large Numbers to gain insight into the true odds of
+winning, without having to check every permutation. You can take a random sample of cards, and play out that hand until either completion or defeat. You then repeat this say 10,000 times. Dividing the number 
+of wins by the total number of games gives you the approximate odds. Through the Law of Large Numbers, the more samples you take, the more confident you can be that the odds are close to the true value
+(33.0\% over 2,898,974 games of the most popular variant of solitaire \cite{Taparia2023-cg})
 
-Existing MCTS algorithm for generating model railway tracks \cite{quinn2024dissertation}.\\
-Journal paper on recent advancements in MCTS algorithm \cite{swiechowski2021mcts_review}. This is particularly useful for optimisations to the existing algorithm.
+The name "Monte Carlo Method" was a suggestion from Metropolis, as Ulam often mentioned his uncle frequently asked for money from relatives because he "just had to go to Monte Carlo". \cite{Metropolis1987-Beginning}. 
+
+Existing MCTS algorithm for generating model railway tracks \cite{Quinn2024-Dissertation}.\\
+Journal paper on recent advancements in MCTS algorithm \cite{Swiechowski2021-MCTSReview}. This is particularly useful for optimisations to the existing algorithm.
 \clearpage
 
 \section{Project Specification}
