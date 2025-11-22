@@ -58,3 +58,62 @@
   note         = "Accessed: 2025-11-19",
   language     = "en"
 }
+@InProceedings{Coulom2007-MCTS,
+  author="Coulom, R{\'e}mi",
+  editor="van den Herik, H. Jaap
+  and Ciancarini, Paolo
+  and Donkers, H. H. L. M. (Jeroen)",
+  title="Efficient Selectivity and Backup Operators in Monte-Carlo Tree Search",
+  booktitle="Computers and Games",
+  year="2007",
+  publisher="Springer Berlin Heidelberg",
+  address="Berlin, Heidelberg",
+  pages="72--83",
+  abstract="A Monte-Carlo evaluation consists in estimating a position by averaging the outcome of several random continuations. The method can serve as an evaluation function at the leaves of a min-max tree. This paper presents a new framework to combine tree search with Monte-Carlo evaluation, that does not separate between a min-max phase and a Monte-Carlo phase. Instead of backing-up the min-max value close to the root, and the average value at some depth, a more general backup operator is defined that progressively changes from averaging to min-max as the number of simulations grows. This approach provides a fine-grained control of the tree growth, at the level of individual simulations, and allows efficient selectivity. The resulting algorithm was implemented in a 9{\texttimes}9 Go-playing program, Crazy Stone, that won the 10th KGS computer-Go tournament.",
+  isbn="978-3-540-75538-8",
+  doi="10.1007/978-3-540-75538-8_7",
+}
+@InProceedings{Kocsis2006-BanditMonteCarlo,
+  author="Kocsis, Levente
+  and Szepesv{\'a}ri, Csaba",
+  editor="F{\"u}rnkranz, Johannes
+  and Scheffer, Tobias
+  and Spiliopoulou, Myra",
+  title="Bandit Based Monte-Carlo Planning",
+  booktitle="Machine Learning: ECML 2006",
+  year="2006",
+  publisher="Springer Berlin Heidelberg",
+  address="Berlin, Heidelberg",
+  pages="282--293",
+  abstract="For large state-space Markovian Decision Problems Monte-Carlo planning is one of the few viable approaches to find near-optimal solutions. In this paper we introduce a new algorithm, UCT, that applies bandit ideas to guide Monte-Carlo planning. In finite-horizon or discounted MDPs the algorithm is shown to be consistent and finite sample bounds are derived on the estimation error due to sampling. Experimental results show that in several domains, UCT is significantly more efficient than its alternatives.",
+  isbn="978-3-540-46056-5"
+}
+@article{Auer2002-ac,
+  title     = "Finite-time analysis of the multiarmed bandit problem",
+  author    = "Auer, Peter and Cesa-Bianchi, Nicol{\`o} and Fischer, Paul",
+  abstract  = "Reinforcement learning policies face the exploration versus
+               exploitation dilemma, i.e. the search for a balance between
+               exploring the environment to find profitable actions while
+               taking the empirically best action as often as possible. A
+               popular measure of a policy's success in addressing this dilemma
+               is the regret, that is the loss due to the fact that the
+               globally optimal policy is not followed all the times. One of
+               the simplest examples of the exploration/exploitation dilemma is
+               the multi-armed bandit problem. Lai and Robbins were the first
+               ones to show that the regret for this problem has to grow at
+               least logarithmically in the number of plays. Since then,
+               policies which asymptotically achieve this regret have been
+               devised by Lai and Robbins and many others. In this work we show
+               that the optimal logarithmic regret is also achievable uniformly
+               over time, with simple and efficient policies, and for all
+               reward distributions with bounded support.",
+  journal   = "Mach. Learn.",
+  publisher = "Springer Science and Business Media LLC",
+  volume    =  47,
+  number    = "2-3",
+  pages     = "235--256",
+  month     =  may,
+  year      =  2002,
+  copyright = "https://www.springernature.com/gp/researchers/text-and-data-mining",
+  language  = "en"
+}

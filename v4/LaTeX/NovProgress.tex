@@ -113,51 +113,108 @@ There is a concurrent project to develop an existing train simulation. Integrati
 % \item Background and lit review
 % \end{itemize}
 
+\subsection{History of Monte Carlo Tree Search}
 The Monte Carlo Method, which MCTS is based upon, was created by Nicholas Metropolis and Stanisław Ulam in 1949 \cite{MetropolisUlam1949-MonteCarlo}.
 The method is based fundamentally on the Law of Large Numbers. This states that the result obtained from a large number of independent random samples tends toward the mean \cite{Dekking2005-IntroStats}. 
 Take the game of solitaire for example. You have to organise the cards from a 52 card deck into piles of their suits, in descending order from top to bottom. Say you wanted to know the odds of winning a game 
 from a randomly shuffled deck. You could go through each possible permutation of cards, but that is 52! ($\approx 8.07 \times 10^{67}$) possible outcomes. This is impossible for even modern computers to process,
-never mind 1949's computers. This was the problem that faced Ulam, and he came up with the Monte Carlo Method to solve this. His insight was to use the Law of Large Numbers to gain insight into the true odds of
+never mind 1949's computers. This was the problem that faced Ulam, and he came up with the Monte Carlo Method to solve this. His insight was to use the Law of Large Numbers to approximate the true odds of
 winning, without having to check every permutation. You can take a random sample of cards, and play out that hand until either completion or defeat. You then repeat this say 10,000 times. Dividing the number 
 of wins by the total number of games gives you the approximate odds. Through the Law of Large Numbers, the more samples you take, the more confident you can be that the odds are close to the true value
 (33.0\% over 2,898,974 games of the most popular variant of solitaire \cite{Taparia2023-cg})
 
 The name "Monte Carlo Method" was a suggestion from Metropolis, as Ulam often mentioned his uncle frequently asked for money from relatives because he "just had to go to Monte Carlo". \cite{Metropolis1987-Beginning}. 
 
-Existing MCTS algorithm for generating model railway tracks \cite{Quinn2024-Dissertation}.\\
-Journal paper on recent advancements in MCTS algorithm \cite{Swiechowski2021-MCTSReview}. This is particularly useful for optimisations to the existing algorithm.
+R{\'e}mi Coulom proposed using the Monte Carlo Method in tree searching for improving programs that play the ancient board game go \cite{Coulom2007-MCTS}. There are 4 steps in the MCTS Algorithm: 
+
+\subsubsection{Selection}
+In this step, the algorithm starts at the root node. Then, choose child nodes until it reaches a leaf node. A leaf node is a node which has not been simulated before. There is a central issue in this step,
+how does the algorithm choose the most promising child nodes to select? If it only chooses to exploit the nodes with the highest score, then it can get stuck in branches that had promising beginnings, but ultimately
+lead to sub optimal results. On the other hand, the algorithm can choose to focus on exploring nodes on the tree that are less frequently chosen. This would then lead a large chunk or processing time being wasted
+on branches that are unlikely to be valuable.
+
+This problem of balancing exploitation and exploration was faced by Levente Kocsis and Csaba Szepesv{\'a}ri, so they came up with the UCT (Upper Confidence bounds applied to Trees) algorithm 
+\cite{Kocsis2006-BanditMonteCarlo}. This algorithm is based on the UCB1 (Upper Confidence Bound 1) algorithm developed by Peter Auer, Nicol`{o} Cesa-Bianchi, and Paul Fischer in 2002 \cite{Auer2002-ac}. 
+The UCB1 algorithm is: 
+\begin{equation}
+selected_{node} = \arg\max\left(X_{node} + \sqrt{\frac{2 \ln N}{n_{node}}}\right)
+\end{equation}
+
+Where: \\
+$X_{node}$ is the average reward of the node,\\
+$N$ is the total number of times the algorithm has run,\\
+$n_{node}$ is the total number of visits to this node\\
+Using the above, the child node with the highest UCB1 value is chosen, and the process is repeated for all successive child nodes.\\
+The UCT algorithm is very similar to UCB1, as it is just an application specific variant of UBC1 \cite{Kocsis2006-BanditMonteCarlo}. Firstly $X_{node}$ is expanded to include terms for the win to total games 
+ratio. Then $N$ is replaced with $N_{node}$, which is the number of times the parent node has been visited. Finally a multiplier, $c$ is added which balances the exploitation and exploration. In the standard
+UCT algorithm, this is $\sqrt{2}$. This is taken by factoring out the 2 from UCB1. As a result, the UCT algorithm is: 
+\begin{equation}
+selected_{node} = \arg\max\left(\frac{W_{node}}{n_{node}} + c \sqrt{\frac{\ln N_{node}}{n_{node}}}\right)
+\end{equation}
+
+\subsubsection{Expansion}
+Once the algorithm has selected a leaf node, it checks to see if this node is a terminal state. A terminal state is when there are no more states available (e.g. checkmate in chess or both players passing on their
+moves in go). If this is the case, then the algorithm skips to the backpropagation step. Typically, only one new node is added in the expansion step. Therefore this node is then used for the rollout. It is also possible to generate
+multiple new child nodes. In which case, there a few methods to handle the new nodes:
+\begin{itemize}
+    \item Perform rollouts on all newly created child nodes
+    \item Choose the most promising node with a heuristic
+    \item Choose a node at random
+\end{itemize}
+
+\subsubsection{Simulation}
+A simulation, also called a rollout, is then performed on the new node. In the most simple version of MCTS, this involves picking moves at random until the rollout reaches a terminal state.
+
+\subsubsection{Backpropagation}
+The result of the rollout is then backpropagated through the tree. This updates each ancestor node, incrementing the total number of visits and adding to the win counter if the result of the simulation was a win.
+
+The above steps are then repeated a large number of times, allowing the Law of Large Numbers to take effect, giving each node an increasingly accurate estimation of its value \cite{Dekking2005-IntroStats}. One
+major advantage of MCTS is that it is an 'anytime' algorithm, meaning it can be stopped at any time, returning the best branch that is has explored up until that point. However, stopping the algorithm before 
+sufficient number of iterations have been completed can produce suboptimal results. 
+
+\subsection{Existing MCTS model railway generator}
+% Existing MCTS algorithm for generating model railway tracks \cite{Quinn2024-Dissertation}.\\
+% Journal paper on recent advancements in MCTS algorithm \cite{Swiechowski2021-MCTSReview}. This is particularly useful for optimisations to the existing algorithm.
 \clearpage
 
 \section{Project Specification}
 {\em approximately 2 pages}
 \clearpage
 
-\section{Project Plan including summary of progress}
-Requirements for the whole project 
-{\em Ideally includes some prototype development
-(approximately 2 pages)}
-\clearpage
-
 \section{Approach to Development}
-Brief summary of proposals for Development Methodology, Design, Implementation, Testing
-and Evaluation including proposed technologies to be used (approximately 2 pages).
+{\em Brief summary of proposals for Development Methodology, Design, Implementation, Testing
+and Evaluation including proposed technologies to be used (approximately 2 pages).}
 \subsection{Methodology}
-Things used: python Where are you going to do. Replicate existing work. When are you going to do these things
+%Things used: python Where are you going to do. Replicate existing work. When are you going to do these things
+For this project, I will be using python. The main reason for this is because the previous iteration of this project that I am improving upon was written in python. If I had a clean slate to work with, I would
+still choose to undertake this project in python. It is incredibly easy to get to grips with, as well as having a large selection of libraries.
 \subsection{Design}
-Where your going to go from each stage
+%Where your going to go from each stage
 \subsection{Implementation and Technology ideas}
 As this is a continuation of an existing project, the existing codebase will be used as a starting point. The code is written in python, 
 and makes use of a number of libraries including numpy for numerical operations and matplotlib for visualisation. These libraries will continue to be used in the updated project.
 \subsection{Testing and Evaluation plans}
-Using python's inbuilt performance profiler, cProfile, to identify bottlenecks in the existing code. This will then be used as a guide for optimisations.\\
-Completing a user survey to evaluate the quality of generated tracks before and after metric improvements.
-Test scenarios - Very important
+Using python's inbuilt performance profiler, cProfile, to identify bottlenecks in the existing code. This will then be used as a guide for optimisations. I will then show that the updated version is faster at
+completing the same number of iterations as the old version.\\
+For evaluating the improvements made to the metrics, I will provide both the old and the new version with the same number of track pieces. Using the same number of iterations for both, I will then show that the
+updated version consistently produces higher quality track layouts.
+
 \clearpage
 
 \section{Project Plan including summary of progress}
-Ideally includes some prototype development
-(approximately 2 pages)
-Plan each task with rough deadlines
+{\em Ideally includes some prototype development
+(approximately 2 pages)}\\
+%Plan each task with rough deadlines
+This project can be broken up into 2 main components: 
+\begin{itemize}
+    \item Performance optimisations
+    \item Metric improvements
+\end{itemize}
+I will undertake the performance optimisations first, as this will alow me to prototype and test the metric improvements much faster. By the end of January, I plan to have greatly improved the performance of 
+the existing solution. I will be mainly focusing on parallelisation, as the existing code is reasonably efficient as is. This will allow the existing processes to be performed on multiple times concurrently, 
+allowing better tracks to be generated as more iterations can be performed in the same amount of time. 
+
+From the beginning of February, I will then work on improving the metrics to ensure that the tracks granted are of higher quality then the original. 
 \clearpage
 
 \clearpage
