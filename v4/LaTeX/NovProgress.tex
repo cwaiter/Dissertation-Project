@@ -20,18 +20,18 @@
 % Title page.
 %--------------------------------
 \begin{titlepage}
-\vspace*{5mm}
-\titletext{Optimisation and metric improvements for Monte Carlo Tree Search model railway generation}
-\vspace{10mm}
-\authortext{Connor Waiter}
-\vspace{15mm}
-\centering{\Large{\textbf{Progress Report}}}
-\vspace{40mm}
-\centredcrest
-\vspace{5mm}
-\depttext{\deptname}
-\vspace{5mm}
-\datetext{November, 2025}
+	\vspace*{5mm}
+	\titletext{Optimisation and metric improvements for Monte Carlo Tree Search model railway generation}
+	\vspace{10mm}
+	\authortext{Connor Waiter}
+	\vspace{15mm}
+	\centering{\Large{\textbf{Progress Report}}}
+	\vspace{40mm}
+	\centredcrest
+	\vspace{5mm}
+	\depttext{\deptname}
+	\vspace{5mm}
+	\datetext{November, 2025}
 \end{titlepage}
 
 %--------------------------------
@@ -77,10 +77,10 @@
 % The person doesn't know about previous work. Very generic. More on what I want to do \newline
 % approximately one page
 
-Those of us who have built model railway tracks know how challenging it can be. You get most of the way through, then you run out of pieces or the loop doesn't quite fit together. 
+Anyone who has built model railway tracks knows how challenging it can be. You get most of the way through, then you run out of pieces or the loop doesn't quite fit together. 
 If you manage to avoid those issues, the final track may not be very interesting, even though it took you all afternoon to build.
 
-The goal of this project is to let computers do what they do best, lots of boring trial and error that we can't be bothered to do ourselves. 
+The goal of this project is to let computers do what they do best, lots of boring trial and error, so we can spend more time enjoying the completed layout. 
 This project will optimise and improve upon an existing MCTS (Monte Carlo Tree Search) based track generator for model railways \cite{Quinn2024-Dissertation}.
 There are 3 main areas for improvement that I have chosen to focus on. These are: 
 
@@ -93,13 +93,16 @@ I will improve this by using parallelisation.
 The current metrics only considers the three following factors when evaluating a track
 
 \begin{enumerate}
-\item Track Percentage. This checks how many of the available pieces have been used, weighted to 49\% of the final score
-\item Branch Percentage. This measures how connected the track is, penalising open ends, weighted to 20\% of the final score
-\item Loop Percentage. This measures the percentage of the track that is in a loop, weighted to 31\% if the final score
+	\item Track Percentage. This checks how many of the available pieces have been used, weighted to 49\% of the final score
+	\item Branch Percentage. This measures how connected the track is, penalising open ends, weighted to 20\% of the final score
+	\item Loop Percentage. This measures the percentage of the track that is in a loop, weighted to 31\% if the final score
 \end{enumerate}
 
-\subsection{Integrate the generated tracks into the existing simulation}
-There is a concurrent project to develop an existing train simulation. Integrating this project with the simulation is another goal for this project. 
+While this generates complete tracks, there is little thought into what makes a track good. I will conduct research on the model railway community to find out what makes a track enjoyable to use. These findings
+will then be used to improve the metrics, leading to improved track layouts.
+
+\subsection{Integration into an existing simulation}
+There is a concurrent project to improve an existing train simulation. Integrating this project with the simulation is another goal for this project. 
 \clearpage
 
 \section{Summary of Related Work}
@@ -128,16 +131,16 @@ The name "Monte Carlo Method" was a suggestion from Metropolis, as Ulam often me
 R{\'e}mi Coulom proposed using the Monte Carlo Method in tree searching for improving programs that play the ancient board game go \cite{Coulom2007-MCTS}. There are 4 steps in the MCTS Algorithm: 
 
 \subsubsection{Selection}
-In this step, the algorithm starts at the root node. Then, choose child nodes until it reaches a leaf node. A leaf node is a node which has not been simulated before. There is a central issue in this step,
+In this step, the algorithm starts at the root node. It then chooses child nodes until it reaches a leaf node. A leaf node is a node which has not been simulated before. There is a central issue in this step,
 how does the algorithm choose the most promising child nodes to select? If it only chooses to exploit the nodes with the highest score, then it can get stuck in branches that had promising beginnings, but ultimately
-lead to sub optimal results. On the other hand, the algorithm can choose to focus on exploring nodes on the tree that are less frequently chosen. This would then lead a large chunk or processing time being wasted
-on branches that are unlikely to be valuable.
+lead to sub optimal results. On the other hand, the algorithm can choose to focus on exploring nodes on the tree that are less frequently chosen. This would then lead a large amount of processing time being 
+wasted on branches that are unlikely to be valuable.
 
 This problem of balancing exploitation and exploration was faced by Levente Kocsis and Csaba Szepesv{\'a}ri, so they came up with the UCT (Upper Confidence bounds applied to Trees) algorithm 
 \cite{Kocsis2006-BanditMonteCarlo}. This algorithm is based on the UCB1 (Upper Confidence Bound 1) algorithm developed by Peter Auer, Nicol`{o} Cesa-Bianchi, and Paul Fischer in 2002 \cite{Auer2002-ac}. 
 The UCB1 algorithm is: 
 \begin{equation}
-selected_{node} = \arg\max\left(X_{node} + \sqrt{\frac{2 \ln N}{n_{node}}}\right)
+	selected_{node} = \arg\max\left(X_{node} + \sqrt{\frac{2 \ln N}{n_{node}}}\right)
 \end{equation}
 
 Where: \\
@@ -145,25 +148,37 @@ $X_{node}$ is the average reward of the node,\\
 $N$ is the total number of times the algorithm has run,\\
 $n_{node}$ is the total number of visits to this node\\
 Using the above, the child node with the highest UCB1 value is chosen, and the process is repeated for all successive child nodes.\\
-The UCT algorithm is very similar to UCB1, as it is just an application specific variant of UBC1 \cite{Kocsis2006-BanditMonteCarlo}. Firstly $X_{node}$ is expanded to include terms for the win to total games 
-ratio. Then $N$ is replaced with $N_{node}$, which is the number of times the parent node has been visited. Finally a multiplier, $c$ is added which balances the exploitation and exploration. In the standard
+The UCT algorithm is very similar to UCB1, as it is just an application specific variant of UBC1 \cite{Kocsis2006-BanditMonteCarlo}. Firstly $X_{node}$ is expanded to include terms for the total number of wins, 
+$W_{node}$, and the total number of games, $n_{node}$. Then $N$ is replaced with $N_{parent}$, which is the number of times the parent node has been visited. Finally a multiplier, $c$ is added which balances the exploitation and exploration. In the standard
 UCT algorithm, this is $\sqrt{2}$. This is taken by factoring out the 2 from UCB1. As a result, the UCT algorithm is: 
 \begin{equation}
-selected_{node} = \arg\max\left(\frac{W_{node}}{n_{node}} + c \sqrt{\frac{\ln N_{node}}{n_{node}}}\right)
+	selected_{node} = \arg\max\left(\frac{W_{node}}{n_{node}} + c \sqrt{\frac{\ln N_{parent}}{n_{node}}}\right)
+\end{equation}
+
+The left side of the equation is the exploitation pressure. This is the term that makes the algorithm favour nodes with higher observed rewards.
+\begin{equation}
+    exploitation = \frac{W_{node}}{n_{node}}
+\end{equation}
+
+The right side is the exploration pressure. This makes the algorithm favour nodes that have been visited less often, and therefore its value is still uncertain. The numerator is the $parent$ exploitation 
+pressure, and the denominator is the $node$ exploitation pressure.
+\begin{equation}
+	exploration = \sqrt{\frac{\ln N_{parent}}{n_{node}}}
 \end{equation}
 
 \subsubsection{Expansion}
 Once the algorithm has selected a leaf node, it checks to see if this node is a terminal state. A terminal state is when there are no more states available (e.g. checkmate in chess or both players passing on their
-moves in go). If this is the case, then the algorithm skips to the backpropagation step. Typically, only one new node is added in the expansion step. Therefore this node is then used for the rollout. It is also possible to generate
-multiple new child nodes. In which case, there a few methods to handle the new nodes:
+moves in go). If this is the case, then the algorithm skips to the backpropagation step. Typically, only one new node is added in the expansion step. Therefore this node is then used for the next step. 
+It is also possible to generate multiple new child nodes. In this case, there a few methods to handle the new nodes:
 \begin{itemize}
-    \item Perform rollouts on all newly created child nodes
-    \item Choose the most promising node with a heuristic
-    \item Choose a node at random
+	\item Perform a simulation (also called a rollout) on all newly created child nodes
+	\item Choose the most promising node with a heuristic. A heuristic is an approximation of a given states expected value. It is focused on speed first, so it usually based on rules of thumb and/or some simple estimations
+	\item Choose a node at random
 \end{itemize}
 
 \subsubsection{Simulation}
-A simulation, also called a rollout, is then performed on the new node. In the most simple version of MCTS, this involves picking moves at random until the rollout reaches a terminal state.
+A rollout is then performed on the new node. In the most simple version of MCTS, this involves picking moves at random until the rollout reaches a terminal state. In more complex implementations, a heuristic can
+be used to influence the choice of moves. However, if the heuristic is too complex, it can slow down the simulation and introduce bias.
 
 \subsubsection{Backpropagation}
 The result of the rollout is then backpropagated through the tree. This updates each ancestor node, incrementing the total number of visits and adding to the win counter if the result of the simulation was a win.
@@ -173,12 +188,38 @@ major advantage of MCTS is that it is an 'anytime' algorithm, meaning it can be 
 sufficient number of iterations have been completed can produce suboptimal results. 
 
 \subsection{Existing MCTS model railway generator}
-% Existing MCTS algorithm for generating model railway tracks \cite{Quinn2024-Dissertation}.\\
+As mentioned in the Aims and Objectives section above, this is a continuation of Alfred Quinn's bachelors project from last year \cite{Quinn2024-Dissertation}. The dissertation was very informative and helped
+me greatly to understand the intricacies of MCTS and the existing generator. As a result, most of my improvements will be focused on the actual implementation of the generator itself, as opposed to the methodology
+behind it. \\
+The structure of the code was unintuitive. The majority of the logic was contained within two python files, with them reaching over 1300 and 1600 lines respectively. This made just running the generator challenging.
+Each file contained many classes within them, further adding to the complexity of debugging. There was also no use of modules, meaning the required functioned were imported directly, further complicating the codebase.
+Comments were also a common source of confusion. Some were admittedly helpful in understanding the code, but many were just commented out code that should have been removed. It was hard to tell what was just 
+vestigial code, and what was useful but temporarily removed. There was also no docstrings, or even type hints in the function signatures. This again made understanding the codebase difficult, as I sometimes had
+to trace a call 3 or 4 levels up to find out the datatype that was being passed in. \\
+Required packages were not being automatically installed when the program was built, they were just added to a "README.txt" file. I didn't see this, so had to run the generator over and over again, installing 
+each package when it failed to build. There was a "README.md" file that I did look at before beginning, but this was just the GitLab default when setting up a repository.\\
+Once I did get it running, I was immediately able to see that the code was slow. It took ~16 seconds to generate a relatively small track. The code itself was reasonably optimised, but it was entirely sequential.
+
 % Journal paper on recent advancements in MCTS algorithm \cite{Swiechowski2021-MCTSReview}. This is particularly useful for optimisations to the existing algorithm.
 \clearpage
 
 \section{Project Specification}
 {\em approximately 2 pages}
+\subsection{Functional Requirements}
+\begin{itemize}
+    \item Take in a list of track pieces that are available for track generation
+    \item Take in either a number of iterations or a time limit for the search
+    \item Perform a parallelised MCTS to return the best track with the pieces available
+    \item Display the best track to the unobserved
+    \item Allow for the generated track to be exported to the train simulation project
+    \item Robust logging for ease of debugging
+\end{itemize}
+\subsection{Non-Functional Requirements}
+\begin{itemize}
+    \item The generator should run in a reasonable amount of time, ensuring usability 
+    \item The generator should use parallelisation to increase efficiency
+    \item The generator should report some kind of progress to the user, such as the number of simulations run for example, to improve the experience for the waiting unobserved
+\end{itemize}
 \clearpage
 
 \section{Approach to Development}
@@ -187,28 +228,50 @@ and Evaluation including proposed technologies to be used (approximately 2 pages
 \subsection{Methodology}
 %Things used: python Where are you going to do. Replicate existing work. When are you going to do these things
 For this project, I will be using python. The main reason for this is because the previous iteration of this project that I am improving upon was written in python. If I had a clean slate to work with, I would
-still choose to undertake this project in python. It is incredibly easy to get to grips with, as well as having a large selection of libraries.
+still choose to undertake this project in python. I already have a large amount of experience in python. Due to its popularity, there are many guides and tutorials to help me learn anything new I might need for
+this. Its popularity also means it has a large selection of libraries.
 \subsection{Design}
 %Where your going to go from each stage
+I will be adhering to the python naming convention \cite{python-naming-convention} to ensure clean and readable code. Each class will be separated into it's own file with appropriate docstrings in the reST
+(reStructuredText) Format \cite{reST-PEP287}.
 \subsection{Implementation and Technology ideas}
-As this is a continuation of an existing project, the existing codebase will be used as a starting point. The code is written in python, 
-and makes use of a number of libraries including numpy for numerical operations and matplotlib for visualisation. These libraries will continue to be used in the updated project.
+As this is a continuation of an existing project, the existing codebase will be used as a starting point. The code is written in python, and makes use of a number of libraries including numpy for numerical 
+operations and matplotlib for visualisation. These libraries will continue to be used in the updated project.\\
+I will adopt the WU-UCT (Watch the Unobserved in UCT) parallelisation pattern \cite{liu2020watch}. This involves adding two additional terms to the UCT algorithm: $O_{node}$ and $O_{parent}$, which represent 
+the number of rollouts that have been started but not yet finished. The paper calls these unobserved samples. Since these counts can be incremented immediately when a rollout begins, the UCT algorithm can 
+operate as if the results of in-progress simulations have already been observed. When multiple workers are already performing rollouts on a node, the addition to $O_{node}$ temporarily reduces the exploration 
+pressure for that node, making it less attractive for additional workers selecting nodes to simulate. This mechanism prevents redundant exploration and enables more effective parallelization of rollouts. The 
+full WU-UCT algorithm in the notation of this paper is: 
+\begin{equation}
+	selected_{node} = \arg\max\left(\frac{W_{node}}{n_{node}} + c \sqrt{\frac{\ln (N_{parent} + O_{parent})}{n_{node} + O_{node}}}\right)
+\end{equation}
+
 \subsection{Testing and Evaluation plans}
-Using python's inbuilt performance profiler, cProfile, to identify bottlenecks in the existing code. This will then be used as a guide for optimisations. I will then show that the updated version is faster at
-completing the same number of iterations as the old version.\\
-For evaluating the improvements made to the metrics, I will provide both the old and the new version with the same number of track pieces. Using the same number of iterations for both, I will then show that the
-updated version consistently produces higher quality track layouts.
+I will use python's inbuilt performance profiler, cProfile, to identify bottlenecks in the existing code. This will then be used as a guide for optimisations. I will then run both the old and new version over
+a number of track piece combinations, comparing the time needed to complete the same number of iterations.\\
+For evaluating the improvements made to the metrics, I will provide both the old and the new version with the same number of track pieces. Using the same number of iterations for both, I will then compare the
+generated tracks. Track quality will be measured by a number of factors, some of which are: the number of available pieces used, the number of loops, the number of dead ends, and the amount of curvature in the
+track.
 
 \clearpage
 
 \section{Project Plan including summary of progress}
-{\em Ideally includes some prototype development
-(approximately 2 pages)}\\
+{\em Ideally includes some prototype development (approximately 2 pages)}\\
 %Plan each task with rough deadlines
+Currently I have started preparing the codebase for my future work. As mentioned in Section 2.2, the codebase was in need of cleaning up. So far I have: 
+\begin{itemize}
+    \item Moved all classes to their own files
+    \item Importing all functions from modules instead of directly
+    \item Begun the work of adding type hints to all functions
+    \item Added "requirements.txt", following the python standard for listing dependencies
+    \item Added "launch.json" and "tasks.json", allowing debugging though VSCode, and ensuring all dependencies are automatically installed before the generator is run
+    \item Added a .bat file to speed up profiling process
+\end{itemize}
+
 This project can be broken up into 2 main components: 
 \begin{itemize}
-    \item Performance optimisations
-    \item Metric improvements
+	\item Performance optimisations
+	\item Metric improvements
 \end{itemize}
 I will undertake the performance optimisations first, as this will alow me to prototype and test the metric improvements much faster. By the end of January, I plan to have greatly improved the performance of 
 the existing solution. I will be mainly focusing on parallelisation, as the existing code is reasonably efficient as is. This will allow the existing processes to be performed on multiple times concurrently, 
@@ -224,7 +287,7 @@ From the beginning of February, I will then work on improving the metrics to ens
 %--------------------------------
 \clearpage
 \setstretch{1.0}  % 1.0 line spacing. 
-\bibliographystyle{abbrv}
+\bibliographystyle{ieeetr}
 \nocite{*}
 \bibliography{bibliography}
 % add references to the file called bibliography.bib
