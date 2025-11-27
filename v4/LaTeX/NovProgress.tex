@@ -70,8 +70,6 @@
 \pagenumbering{arabic} % Page numbering for rest of document.
 \setstretch{1.5} % 1.5 line spacing. 
 
-
-\textbf{The page count of 12 is exclusive of bibliography and appendices.}
 \section{Aims and Objectives}
 % Humanise the problem - it sucks when you run out of pieces or the loop doesn't line up, mich quicker then if you were to do it yourself
 % The person doesn't know about previous work. Very generic. More on what I want to do \newline
@@ -81,13 +79,18 @@ Anyone who has built model railway tracks knows how challenging it can be. You g
 If you manage to avoid those issues, the final track may not be very interesting, even though it took you all afternoon to build.
 
 The goal of this project is to let computers do what they do best, lots of boring trial and error, so we can spend more time enjoying the completed layout. 
-This project will optimise and improve upon an existing MCTS (Monte Carlo Tree Search) based track generator for model railways \cite{Quinn2024-Dissertation}.
-There are 3 main areas for improvement that I have chosen to focus on. These are: 
+This project will optimise and improve upon the existing MCTS (Monte Carlo Tree Search) based track generator for model railways \cite{Quinn2024-Dissertation}.
+There are 3 main areas for improvement, and they are: 
 
 \subsection{Optimise the existing MCTS algorithm}
-Currently, the track generator takes 16.8s to generate a track with 4 junctions, 8 curved pieces, and 8 straights.
+Last year, Alfred Quinn improved a previous project and created a MCTS based track layout generator for model railways \cite{Quinn2024-Dissertation}. It takes in an list of track pieces
+that can be used in the track, and performs 10,000 iterations of MCTS. It returns the best track and visualises it to the user through a GUI.
 
-I will improve this by using parallelisation.
+Currently, the track generator takes 16.8s to generate a track with 4 junctions, 8 curved pieces, and 8 straights. This only increases as the number of available pieces increases. The speed (or lack thereof) makes
+the current generator difficult to use in practice. 
+
+The performance will be improved through parallelisation. Parallelisation is the technique of sharing portions of the processing so that they can be worked on at the same time. This can lead to large performance increases,
+making the generator much easier to use. 
 
 \subsection{Improve the evaluation metrics}
 The current metrics only considers the three following factors when evaluating a track
@@ -98,15 +101,16 @@ The current metrics only considers the three following factors when evaluating a
 	\item Loop Percentage. This measures the percentage of the track that is in a loop, weighted to 31\% if the final score
 \end{enumerate}
 
-While this generates complete tracks, there is little thought into what makes a track good. I will conduct research on the model railway community to find out what makes a track enjoyable to use. These findings
+While this generates complete tracks, there is little thought into what makes a track good. Research will be conducted on the model railway community to find out what makes a track enjoyable to use. These findings
 will then be used to improve the metrics, leading to improved track layouts.
 
 \subsection{Integration into an existing simulation}
-There is a concurrent project to improve an existing train simulation. Integrating this project with the simulation is another goal for this project. 
+There is a concurrent project to improve an existing train simulation. The simulation allows a user to control and schedule trains and add them to a track. They can also simulate the trains, allowing them to 
+autonomously navigate the track and stop at stations. Currently, there are only a set number of hard-coded tracks. Integrating this generator into the simulation will then allow the user to generate track that
+their trains can traverse. This will improve the simulation for the users.
 \clearpage
 
 \section{Summary of Related Work}
-{\em approximately 5 pages}
 
 % \begin{itemize}
 % \item Discussion of how MCTS works and it's history
@@ -119,14 +123,14 @@ There is a concurrent project to improve an existing train simulation. Integrati
 \subsection{History of Monte Carlo Tree Search}
 The Monte Carlo Method, which MCTS is based upon, was created by Nicholas Metropolis and Stanisław Ulam in 1949 \cite{MetropolisUlam1949-MonteCarlo}.
 The method is based fundamentally on the Law of Large Numbers. This states that the result obtained from a large number of independent random samples tends toward the mean \cite{Dekking2005-IntroStats}. 
-Take the game of solitaire for example. You have to organise the cards from a 52 card deck into piles of their suits, in descending order from top to bottom. Say you wanted to know the odds of winning a game 
-from a randomly shuffled deck. You could go through each possible permutation of cards, but that is 52! ($\approx 8.07 \times 10^{67}$) possible outcomes. This is impossible for even modern computers to process,
-never mind 1949's computers. This was the problem that faced Ulam, and he came up with the Monte Carlo Method to solve this. His insight was to use the Law of Large Numbers to approximate the true odds of
-winning, without having to check every permutation. You can take a random sample of cards, and play out that hand until either completion or defeat. You then repeat this say 10,000 times. Dividing the number 
-of wins by the total number of games gives you the approximate odds. Through the Law of Large Numbers, the more samples you take, the more confident you can be that the odds are close to the true value
-(33.0\% over 2,898,974 games of the most popular variant of solitaire \cite{Taparia2023-cg})
+Take the game of solitaire for example. The aim of the game is to organise the cards from a 52 card deck into piles of their suits, in descending order from top to bottom. Calculating the exact odds of winning 
+a game from a randomly shuffled deck is infeasible, as there are 52! ($\approx 8.07 \times 10^{67}$) possible outcomes. This is impossible for even modern computers to process, never mind 1949's computers. 
+This was the problem that faced Ulam, and he came up with the Monte Carlo Method to solve this. His insight was to use the Law of Large Numbers to approximate the true odds of winning, without having to check 
+every permutation. A random sample, in this case a dealt deck, is taken and then played out that hand until either completion or defeat. This is then repeated say 10,000 times. Dividing the number of wins by 
+the total number of games gives the approximate odds. Through the Law of Large Numbers, increasing the samples taken increases the confidence that the value is close to the true value. (33.0\% over 2,898,974
+games of the most popular variant of solitaire \cite{Taparia2023-cg}).
 
-The name "Monte Carlo Method" was a suggestion from Metropolis, as Ulam often mentioned his uncle frequently asked for money from relatives because he "just had to go to Monte Carlo". \cite{Metropolis1987-Beginning}. 
+The name "Monte Carlo Method" was a suggestion from Metropolis, as Ulam often mentioned his uncle frequently asked for money from relatives because he "just had to go to Monte Carlo" \cite{Metropolis1987-Beginning}. 
 
 R{\'e}mi Coulom proposed using the Monte Carlo Method in tree searching for improving programs that play the ancient board game go \cite{Coulom2007-MCTS}. There are 4 steps in the MCTS Algorithm: 
 
@@ -204,7 +208,6 @@ Once I did get it running, I was immediately able to see that the code was slow.
 \clearpage
 
 \section{Project Specification}
-{\em approximately 2 pages}
 \subsection{Functional Requirements}
 \begin{itemize}
     \item Take in a list of track pieces that are available for track generation
@@ -223,8 +226,6 @@ Once I did get it running, I was immediately able to see that the code was slow.
 \clearpage
 
 \section{Approach to Development}
-{\em Brief summary of proposals for Development Methodology, Design, Implementation, Testing
-and Evaluation including proposed technologies to be used (approximately 2 pages).}
 \subsection{Methodology}
 %Things used: python Where are you going to do. Replicate existing work. When are you going to do these things
 For this project, I will be using python. The main reason for this is because the previous iteration of this project that I am improving upon was written in python. If I had a clean slate to work with, I would
@@ -256,8 +257,6 @@ track.
 \clearpage
 
 \section{Project Plan including summary of progress}
-{\em Ideally includes some prototype development (approximately 2 pages)}\\
-%Plan each task with rough deadlines
 Currently I have started preparing the codebase for my future work. As mentioned in Section 2.2, the codebase was in need of cleaning up. So far I have: 
 \begin{itemize}
     \item Moved all classes to their own files
