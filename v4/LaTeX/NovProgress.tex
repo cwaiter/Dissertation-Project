@@ -2,7 +2,7 @@
 \documentclass[11pt,titlepage,dvipsnames,table,xcdraw]{article}
 \usepackage{strath-dissertation}
 \usepackage{setspace}
-
+\usepackage{tabularx}
 
 \usepackage{babel}
 \usepackage{lipsum} % For demonstration only.
@@ -111,15 +111,6 @@ their trains can traverse. This will improve the simulation for the users.
 \clearpage
 
 \section{Summary of Related Work}
-
-% \begin{itemize}
-% \item Discussion of how MCTS works and it's history
-% \item Alfie's previous diss and how I am going to improve upon it
-% \item Other details and references
-% \item Honest constructive analysis of previous diss. It's good that it works, but it's slow and the metrics can be improved to produce good tracks, rather than just complete
-% \item Background and lit review
-% \end{itemize}
-
 \subsection{History of Monte Carlo Tree Search}
 The Monte Carlo Method, which MCTS is based upon, was created by Nicholas Metropolis and Stanisław Ulam in 1949 \cite{MetropolisUlam1949-MonteCarlo}.
 The method is based fundamentally on the Law of Large Numbers. This states that the result obtained from a large number of independent random samples tends toward the mean \cite{Dekking2005-IntroStats}. 
@@ -175,9 +166,10 @@ Once the algorithm has selected a leaf node, it checks to see if this node is a 
 moves in go). If this is the case, then the algorithm skips to the backpropagation step. Typically, only one new node is added in the expansion step. Therefore this node is then used for the next step. 
 It is also possible to generate multiple new child nodes. In this case, there a few methods to handle the new nodes:
 \begin{itemize}
-	\item Perform a simulation (also called a rollout) on all newly created child nodes
-	\item Choose the most promising node with a heuristic. A heuristic is an approximation of a given states expected value. It is focused on speed first, so it usually based on rules of thumb and/or some simple estimations
-	\item Choose a node at random
+	\item Perform a simulation (also called a rollout) on all newly created child nodes.
+	\item Choose the most promising node with a heuristic. A heuristic is an approximation of a given states expected value. It is focused on speed first, so it usually based on rules of thumb and/or some 
+	simple estimations.
+	\item Choose a node at random.
 \end{itemize}
 
 \subsubsection{Simulation}
@@ -192,91 +184,144 @@ major advantage of MCTS is that it is an 'anytime' algorithm, meaning it can be 
 sufficient number of iterations have been completed can produce suboptimal results. 
 
 \subsection{Existing MCTS model railway generator}
-As mentioned in the Aims and Objectives section above, this is a continuation of Alfred Quinn's bachelors project from last year \cite{Quinn2024-Dissertation}. The dissertation was very informative and helped
-me greatly to understand the intricacies of MCTS and the existing generator. As a result, most of my improvements will be focused on the actual implementation of the generator itself, as opposed to the methodology
+As mentioned in the Aims and Objectives section above, this is a continuation of Alfred Quinn's bachelors project from last year \cite{Quinn2024-Dissertation}. The dissertation was very informative and helped 
+greatly to understand the intricacies of MCTS and the existing generator. As a result, most of the improvements will be focused on the actual implementation of the generator itself, as opposed to the methodology
 behind it. \\
-The structure of the code was unintuitive. The majority of the logic was contained within two python files, with them reaching over 1300 and 1600 lines respectively. This made just running the generator challenging.
+The structure of the code was unintuitive. The majority of the logic was contained within two Python files, with them reaching over 1300 and 1600 lines respectively. This made just running the generator challenging.
 Each file contained many classes within them, further adding to the complexity of debugging. There was also no use of modules, meaning the required functioned were imported directly, further complicating the codebase.
 Comments were also a common source of confusion. Some were admittedly helpful in understanding the code, but many were just commented out code that should have been removed. It was hard to tell what was just 
-vestigial code, and what was useful but temporarily removed. There was also no docstrings, or even type hints in the function signatures. This again made understanding the codebase difficult, as I sometimes had
-to trace a call 3 or 4 levels up to find out the datatype that was being passed in. \\
-Required packages were not being automatically installed when the program was built, they were just added to a "README.txt" file. I didn't see this, so had to run the generator over and over again, installing 
-each package when it failed to build. There was a "README.md" file that I did look at before beginning, but this was just the GitLab default when setting up a repository.\\
-Once I did get it running, I was immediately able to see that the code was slow. It took ~16 seconds to generate a relatively small track. The code itself was reasonably optimised, but it was entirely sequential.
+vestigial code, and what was useful but temporarily removed. There was also no docstrings, or even type hints in the function signatures. This again made understanding the codebase difficult, as it sometimes 
+required tracing a call 3 or 4 levels up to find out the datatype that was being passed in. \\
+Required packages were not being automatically installed when the program was built, they were just added to a "README.txt" file. This text file was not obvious, so the generator repeatedly failed to build. 
+There was a "README.md" file, where this should have been documented, but this was just the GitLab default when setting up a repository.\\
+Once the generator built and ran, it was immediately obvious that it was very slow. It took $\approx$16 seconds to generate a relatively small track. The code itself was reasonably optimised, but it was 
+entirely sequential, hurting performance.
+
+In summary:
+\begin{itemize}
+	\item This project is based on an existing MCTS track generator with solid methodology, however the technical implementation leaves something to be desired.
+	\item The code structure was hard to navigate, due to most of the logic being contained within only two large files, both containing many classes.
+	\item Some helpful comments were present, but most provided no value and should have been removed. Some made the code more complicated to understand.
+	\item Other than the aforementioned comments, documentation was non-existent.
+	\item There was no automatic dependency management.
+	\item Lack of performance makes the generator difficult to use.
+\end{itemize}
 
 % Journal paper on recent advancements in MCTS algorithm \cite{Swiechowski2021-MCTSReview}. This is particularly useful for optimisations to the existing algorithm.
 \clearpage
 
 \section{Project Specification}
+The new iteration of the generator will work largely the same as the current one, but will include: parallelisation, improved metrics, and a larger selection of track pieces. The code quality of the generator
+will also be improved, making future iterations of this project easier to work on.
 \subsection{Functional Requirements}
 \begin{itemize}
-    \item Take in a list of track pieces that are available for track generation
-    \item Take in either a number of iterations or a time limit for the search
-    \item Perform a parallelised MCTS to return the best track with the pieces available
-    \item Display the best track to the unobserved
-    \item Allow for the generated track to be exported to the train simulation project
-    \item Robust logging for ease of debugging
+    \item Take in a list of track pieces that are available for track generation.
+    \item Take in either a number of iterations or a time limit for the search.
+    \item Perform a parallelised MCTS to return the best track with the pieces available.
+    \item Display the best track to the user.
+    \item Allow for the generated track to be exported to the train simulation project.
+    \item Robust logging for ease of debugging.
+    \item Improved metrics to allow the generator to produce higher quality tracks.
+    \item Have more track pieces then the current iteration, based upon real model railway track pieces. 
 \end{itemize}
 \subsection{Non-Functional Requirements}
 \begin{itemize}
-    \item The generator should run in a reasonable amount of time, ensuring usability 
-    \item The generator should use parallelisation to increase efficiency
-    \item The generator should report some kind of progress to the user, such as the number of simulations run for example, to improve the experience for the waiting unobserved
+    \item The generator should run in a reasonable amount of time, ensuring usability.
+    \item The generator should use parallelisation to increase efficiency.
+    \item The generator should report some kind of progress to the user, such as the number of simulations run for example, to improve the experience for the waiting unobserved.
 \end{itemize}
 \clearpage
 
 \section{Approach to Development}
 \subsection{Methodology}
-%Things used: python Where are you going to do. Replicate existing work. When are you going to do these things
-For this project, I will be using python. The main reason for this is because the previous iteration of this project that I am improving upon was written in python. If I had a clean slate to work with, I would
-still choose to undertake this project in python. I already have a large amount of experience in python. Due to its popularity, there are many guides and tutorials to help me learn anything new I might need for
-this. Its popularity also means it has a large selection of libraries.
+%Things used: Python Where are you going to do. Replicate existing work. When are you going to do these things
+In this project, Python will be used. The main reason for this is because the previous iteration of this project was written in Python. If starting this project from scratch, Python would still be the ideal 
+choice. Due to its popularity, there are many guides and tutorials to enable learning of any additional techniques or concepts required for this project. Its popularity also means it has a large selection of 
+libraries.
 \subsection{Design}
 %Where your going to go from each stage
-I will be adhering to the python naming convention \cite{python-naming-convention} to ensure clean and readable code. Each class will be separated into it's own file with appropriate docstrings in the reST
-(reStructuredText) Format \cite{reST-PEP287}.
+All code in this project will adhere to the Python naming convention \cite{Python-naming-convention} to ensure clean and readable code. Each class will be separated into it's own file with appropriate
+docstrings in the reST (reStructuredText) Format \cite{reST-PEP287}. All functions will also have reST docstrings.
 \subsection{Implementation and Technology ideas}
-As this is a continuation of an existing project, the existing codebase will be used as a starting point. The code is written in python, and makes use of a number of libraries including numpy for numerical 
+As this is a continuation of an existing project, the existing codebase will be used as a starting point. The code is written in Python, and makes use of a number of libraries including numpy for numerical 
 operations and matplotlib for visualisation. These libraries will continue to be used in the updated project.\\
-I will adopt the WU-UCT (Watch the Unobserved in UCT) parallelisation pattern \cite{liu2020watch}. This involves adding two additional terms to the UCT algorithm: $O_{node}$ and $O_{parent}$, which represent 
-the number of rollouts that have been started but not yet finished. The paper calls these unobserved samples. Since these counts can be incremented immediately when a rollout begins, the UCT algorithm can 
-operate as if the results of in-progress simulations have already been observed. When multiple workers are already performing rollouts on a node, the addition to $O_{node}$ temporarily reduces the exploration 
-pressure for that node, making it less attractive for additional workers selecting nodes to simulate. This mechanism prevents redundant exploration and enables more effective parallelization of rollouts. The 
-full WU-UCT algorithm in the notation of this paper is: 
+To enable parallelisation, the WU-UCT (Watch the Unobserved in UCT) parallelisation pattern \cite{liu2020watch} will be adopted. This involves adding two additional terms to the UCT algorithm: $O_{node}$ and
+$O_{parent}$, which represent the number of rollouts that have been started but not yet finished. The paper calls these unobserved samples. Since these counts can be incremented immediately when a rollout 
+begins, the UCT algorithm can operate as if the results of in-progress simulations have already been observed. When multiple workers are already performing rollouts on a node, the addition to $O_{node}$
+temporarily reduces the exploration pressure for that node, making it less attractive for additional workers selecting nodes to simulate. This mechanism prevents redundant exploration and enables more effective
+parallelization of rollouts. The full WU-UCT algorithm in the notation of this paper is: 
 \begin{equation}
 	selected_{node} = \arg\max\left(\frac{W_{node}}{n_{node}} + c \sqrt{\frac{\ln (N_{parent} + O_{parent})}{n_{node} + O_{node}}}\right)
 \end{equation}
 
+As the concurrent simulation improvement project is still in its early stages, it isn't possible to confirm how the integration between the simulation and the generator will work. The goal of the integration
+will be to ensure ease of use, and to provide a seamless workflow between track generation and train simulation.
+
+How exactly the metric improvements will be implemented is still undetermined. More research still needs to be performed on the model railway community to determine exactly what makes a good track. The 
+implementation will be as modular as possible, to allow easy swapping of parameters. There is also the potential for allowing the user to change these parameters though the GUI before starting the generator.
+
 \subsection{Testing and Evaluation plans}
-I will use python's inbuilt performance profiler, cProfile, to identify bottlenecks in the existing code. This will then be used as a guide for optimisations. I will then run both the old and new version over
+I will use Python's inbuilt performance profiler, cProfile, to identify bottlenecks in the existing code. This will then be used as a guide for optimisations. I will then run both the old and new version over
 a number of track piece combinations, comparing the time needed to complete the same number of iterations.\\
 For evaluating the improvements made to the metrics, I will provide both the old and the new version with the same number of track pieces. Using the same number of iterations for both, I will then compare the
 generated tracks. Track quality will be measured by a number of factors, some of which are: the number of available pieces used, the number of loops, the number of dead ends, and the amount of curvature in the
-track.
+track. Ideally, members of the model railway community will be contacted to gain valuable first hand knowledge on how to best improve the metrics. Consequently ethics approval will be required.
 
 \clearpage
 
 \section{Project Plan including summary of progress}
 Currently I have started preparing the codebase for my future work. As mentioned in Section 2.2, the codebase was in need of cleaning up. So far I have: 
 \begin{itemize}
-    \item Moved all classes to their own files
-    \item Importing all functions from modules instead of directly
-    \item Begun the work of adding type hints to all functions
-    \item Added "requirements.txt", following the python standard for listing dependencies
-    \item Added "launch.json" and "tasks.json", allowing debugging though VSCode, and ensuring all dependencies are automatically installed before the generator is run
-    \item Added a .bat file to speed up profiling process
+    \item Moved all classes to their own files.
+    \item Importing all functions from modules instead of directly.
+    \item Begun the work of adding type hints to all functions.
+    \item Added "requirements.txt", following the Python standard for listing dependencies.
+    \item Added "launch.json" and "tasks.json", allowing debugging though VSCode, and ensuring all dependencies are automatically installed before the generator is run.
+    \item Added a .bat file to speed up profiling process.
 \end{itemize}
 
-This project can be broken up into 2 main components: 
-\begin{itemize}
-	\item Performance optimisations
-	\item Metric improvements
-\end{itemize}
-I will undertake the performance optimisations first, as this will alow me to prototype and test the metric improvements much faster. By the end of January, I plan to have greatly improved the performance of 
-the existing solution. I will be mainly focusing on parallelisation, as the existing code is reasonably efficient as is. This will allow the existing processes to be performed on multiple times concurrently, 
-allowing better tracks to be generated as more iterations can be performed in the same amount of time. 
+% This project can be broken up into 2 main components: 
+% \begin{itemize}
+% 	\item Performance optimisations.
+% 	\item Metric improvements.
+% \end{itemize}
+% I will undertake the performance optimisations first, as this will alow me to prototype and test the metric improvements much faster. By the end of January, I plan to have greatly improved the performance of 
+% the existing solution. I will be mainly focusing on parallelisation, as the existing code is reasonably efficient as is. This will allow the existing processes to be performed on multiple times concurrently, 
+% allowing better tracks to be generated as more iterations can be performed in the same amount of time. 
 
-From the beginning of February, I will then work on improving the metrics to ensure that the tracks granted are of higher quality then the original. 
+% From the beginning of February, I will then work on improving the metrics to ensure that the tracks granted are of higher quality then the original. 
+
+Below is a breakdown of each task required for this project, and their estimated completion dates.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabularx}{\textwidth}{|X|c|}
+        \hline
+        \textbf{Task} & \textbf{Estimated Completion Date} \\
+        \hline
+		\textit{Rewriting Existing Code} & \textit{15/01/2026} \\
+        \hline
+        \textit{Project Progress Presentation Day (Deadline)} & \textit{15/01/2026} \\
+        \hline        
+        \textit{Add Additional Track Pieces} & \textit{20/01/2026} \\
+        \hline        
+		\textit{Performance Improvements} & \textit{17/02/2026} \\
+        \hline
+		\textit{Metric Design} & \textit{10/03/2026} \\
+        \hline		
+        \textit{Integration With Simulation} & \textit{17/03/2026} \\
+        \hline
+        \textit{Testing} & \textit{24/03/2026} \\
+        \hline
+        \textit{Project Submission (Deadline)} & \textit{31/03/2026} \\
+        \hline
+        \textit{Project Demo Day (Deadline)} & \textit{02/04/2026} \\
+        \hline
+    \end{tabularx}
+    \caption{Project Tasks and Estimated Completion Dates}
+\end{table}
+
+
 \clearpage
 
 \clearpage
