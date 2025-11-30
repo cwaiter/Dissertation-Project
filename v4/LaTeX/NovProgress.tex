@@ -15,7 +15,7 @@
 \newcommand{\deptname}{Computer and Information Sciences}
 
 \begin{document}
-
+asd
 %--------------------------------
 % Title page.
 %--------------------------------
@@ -261,16 +261,18 @@ How exactly the metric improvements will be implemented is still undetermined. M
 implementation will be as modular as possible, to allow easy swapping of parameters. There is also the potential for allowing the user to change these parameters though the GUI before starting the generator.
 
 \subsection{Testing and Evaluation plans}
-I will use Python's inbuilt performance profiler, cProfile, to identify bottlenecks in the existing code. This will then be used as a guide for optimisations. I will then run both the old and new version over
-a number of track piece combinations, comparing the time needed to complete the same number of iterations.\\
-For evaluating the improvements made to the metrics, I will provide both the old and the new version with the same number of track pieces. Using the same number of iterations for both, I will then compare the
-generated tracks. Track quality will be measured by a number of factors, some of which are: the number of available pieces used, the number of loops, the number of dead ends, and the amount of curvature in the
-track. Ideally, members of the model railway community will be contacted to gain valuable first hand knowledge on how to best improve the metrics. Consequently ethics approval will be required.
+This project will make use of Python's inbuilt performance profiler, cProfile, to identify bottlenecks in the existing code. This will then be used as a guide for optimisation. Both the old and new 
+versions will be run over a number of track piece combinations, comparing the time needed to complete the same number of iterations.\\
+For evaluating the improvements made to the metrics, The old and the new versions will be provided with the same number of track pieces. Using the same number of iterations for both, the generated will then 
+be compared. Track quality will be measured by a number of factors, some of which are: the number of available pieces used, the number of loops, the number of dead ends, and the amount of curvature in the
+track. Existing resources aimed at beginner model railway enthusiasts will be used as a reference for what a good track should be composed of. Some examples are: National Model Railroad Association
+Beginners Guide \cite{nmra_2021}, and John Armstrong's Track Planning for Realistic Operation \cite{Armstrong1991-uh}. The old and the new versions will be given the same set of pieces and MCTS iterations,
+and the generated tracks will be compared. 
 
 \clearpage
 
 \section{Project Plan including summary of progress}
-Currently I have started preparing the codebase for my future work. As mentioned in Section 2.2, the codebase was in need of cleaning up. So far I have: 
+So far, the following progress has been made on the project: 
 \begin{itemize}
     \item Moved all classes to their own files.
     \item Importing all functions from modules instead of directly.
@@ -291,7 +293,7 @@ Currently I have started preparing the codebase for my future work. As mentioned
 
 % From the beginning of February, I will then work on improving the metrics to ensure that the tracks granted are of higher quality then the original. 
 
-Below is a breakdown of each task required for this project, and their estimated completion dates.
+Below is a breakdown of each remaining task required for this project, and their estimated completion dates.
 
 \begin{table}[h!]
     \centering
