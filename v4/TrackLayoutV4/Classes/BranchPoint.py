@@ -1,7 +1,7 @@
 from TrackLayoutV4.track_display_utilities import getAngleAsString
 
 class BranchPoint:
-    def __init__(self, location, rotation):
+    def __init__(self, location: tuple[float, float], rotation: float):
         # create a branch point using a point and rotation
         self.location = location
         self.rotation = rotation

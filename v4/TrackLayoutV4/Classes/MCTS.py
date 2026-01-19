@@ -1,10 +1,10 @@
 from collections import defaultdict
 import math
-import multiprocessing
 import random
+from typing import Sequence
 import networkx as nx
 
-import math
+from TrackLayoutV4.Classes.BranchPoint import BranchPoint
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.MCTSNode import MCTSNode
@@ -21,7 +21,7 @@ class MCTS:
         self.best_track = []
         self.finished_tracks = []
 
-    def search(self, iterations=10000):
+    def search(self, iterations=50000) -> None:
         for _ in range(iterations):
             # result = multiprocessing.Array('f', 2)
             # p1 = multiprocessing.Process(target=self.simulate, args=(node, result))
@@ -33,7 +33,7 @@ class MCTS:
             # print(result[:])
             node = self.select_node(self.root)
             reward = self.simulate(node)
-            self.backpropagate(node, reward)
+            node.backpropagate(reward)
 
     def select_node(self, node: MCTSNode) -> MCTSNode:
 
@@ -56,14 +56,14 @@ class MCTS:
             self.expand(node)
             return random.choice(node.children)
 
-    def expand(self, node: MCTSNode):
+    def expand(self, node: MCTSNode) -> None:
         from TrackLayoutV4.track_layout_v4 import next_moves, JUNCTION, STRAIGHT, CURVE, SPLIT
         #print("expand!")
 
         # grab the current track leading upto the node
         current_track = []
         if node.piece:
-            current_track = self.getTrackSoFar(node) + [node.piece]
+            current_track = node.getTrackSoFar() + [node.piece]
 
         # for the root node
         if node.branchPoints is None:
@@ -85,7 +85,6 @@ class MCTS:
                 # create a new state with updated information and append to nodes children
                 new_state = MCTSNode(new_pieces, new_move, updated_branchPoints, parent=node)
                 node.children.append(new_state)
-
         else:
             # for each branching point generate possible moves along with new branch points
             for branchingPoint in node.branchPoints:
@@ -135,15 +134,15 @@ class MCTS:
                     node.children.append(new_state)
 
 
-    def simulate(self, node: MCTSNode, show: bool = False):
+    def simulate(self, node: MCTSNode, show: bool = False) -> float:
         from TrackLayoutV4.track_layout_v4 import show_track, next_moves, print_track, JUNCTION
 
         #print("simulate")
 
         # enhance simulation policy
-        track = self.getTrackSoFar(node)
+        track: list[TrackPiece | Junction] = node.getTrackSoFar()
 
-        if (node.piece == None or node.branchPoints == None):
+        if (node.piece is None or node.branchPoints is None):
             return self.evaluate_track(track)
 
         pieces_left = node.pieces_left.copy()
@@ -162,7 +161,7 @@ class MCTS:
                 # print("no more branching points!")
                 break
             # possible_moves = [(branching_point, new_move, new_branchPoints)]
-            possible_moves = []
+            possible_moves: list[tuple[BranchPoint, TrackPiece | Junction, list[BranchPoint]]] = []
             # print("start piece generation using bp ------------------------------------------------")
             for bp in branchPoints:
                 # print("for branching point: ", bp)
@@ -194,7 +193,7 @@ class MCTS:
             # if more than half the moves are used start taking the move that minimises the distance between branch points
             if len(pieces_left) <= (len(self.root.pieces_left)/2):
 
-                moves_with_scores = []
+                moves_with_scores: list[tuple[BranchPoint, float, tuple[BranchPoint, TrackPiece | Junction, list[BranchPoint]]]] = []
 
                 for bp in branchPoints:
                     # print("branchpoint: ")
@@ -219,7 +218,7 @@ class MCTS:
 
                 if len(moves_with_scores) != 0:
                     # choose the move with the lowest score
-                    lowest_scores = []
+                    lowest_scores: list[tuple[BranchPoint, TrackPiece | Junction, list[BranchPoint]]] = []
                     # the lowest score will be the score of the first element in the array
                     lowest_score = moves_with_scores[0][1]
                     # collect all the other moves with the lowest score
@@ -262,6 +261,7 @@ class MCTS:
                 pieces_left.remove(JUNCTION)
             else:
                 pieces_left.remove(chosen_move.type)
+
             track.append(chosen_move)
 
             # remove the used branch point and add the newly created ones
@@ -281,7 +281,7 @@ class MCTS:
         return self.evaluate_track(track, branchPoints=branchPoints)
     
 
-    def evaluate_track(self, track, branchPoints=None, verbose: bool = False):
+    def evaluate_track(self, track: Sequence[TrackPiece | Junction], branchPoints=None, verbose: bool = False) -> float:
         from TrackLayoutV4.track_layout_v4 import JUNCTION
 
         # each track is rated 0-100
@@ -307,7 +307,7 @@ class MCTS:
         trackPercentage = (len(track) / total_pieces)
 
         branchPercentage = 0
-        if branchPoints != None:
+        if branchPoints is not None:
             total_branches = 2 + junc_counter
             # (inverse, less branches == higher score)
             branchPercentage = 1 - (len(branchPoints) / total_branches)
@@ -349,9 +349,6 @@ class MCTS:
 
             # loop rewards and conditions
             loop_threshold = 4
-            loop_penalty_threshold = 1
-            loop_exponent = 1.2
-            small_loop_count = 0
             loop_scores = []
 
             #calculate the length of these loops and add them to the metric
@@ -383,18 +380,12 @@ class MCTS:
             print("score : ", score)
 
         return score
-    
 
-    def backpropagate(self, node, reward):
-        while node:
-            node.update(reward)
-            node = node.parent
-
-    def ucb_select(self, node):
+    def ucb_select(self, node: MCTSNode) -> MCTSNode:
         return max(node.children, key=lambda c: self.ucb_calc(c))
 
     ## this was adapted from the 310 lecture slides
-    def ucb_calc(self, node):
+    def ucb_calc(self, node: MCTSNode) -> float:
 
         # get the root visits and define our constant
         N_val = self.root.visits
@@ -407,24 +398,8 @@ class MCTS:
             # Apply formula
             UCB = (node.wins / node.visits) + C * (math.sqrt(math.log(N_val)/int(node.visits)))
         return UCB
-    
-    def getTrackSoFar(self, node):
-        # takes the current node and collects all track 
-        # pieces up to but NOT including the current node
 
-        track = []
-        prev_node = node.parent
-
-        # iterate through parents
-        while prev_node:
-            if prev_node.piece:
-                # if node has a piece add it to the front of the track
-                track = [prev_node.piece] + track
-            prev_node = prev_node.parent
-
-        return track
-
-    def terminal_test(self, node):
+    def terminal_test(self, node: MCTSNode) -> bool:
         from TrackLayoutV4.track_layout_v4 import next_moves
 
         # if the node is terminal it is not the root node (unless there are no pieces)
@@ -433,7 +408,7 @@ class MCTS:
         elif node == self.root:
             return True
         # if there are no more branching points then node is terminal
-        if node.branchPoints == []:
+        if node.branchPoints == [] or node.branchPoints is None:
             return True
         # if all pieces are used then it is terminal
         if node.pieces_left == []:
@@ -442,7 +417,7 @@ class MCTS:
         #get list of next possible moves
         current_track = []
         if node.piece:
-            current_track = self.getTrackSoFar(node) + [node.piece]
+            current_track = node.getTrackSoFar() + [node.piece]
 
         next_possible_moves = []
         for bp in node.branchPoints:
@@ -454,13 +429,13 @@ class MCTS:
         else:
             return True
         
-    def reset_tree(self, pieces):
+    def reset_tree(self, pieces: list[str]) -> None:
         # function that resets the current mcts tree to do another search
         self.root = MCTSNode(pieces, None)
         self.best_track = []
         self.finished_tracks = []
 
-    def get_max_length(self):
+    def get_max_length(self) -> float:
         from TrackLayoutV4.track_layout_v4 import JUNCTION, STRAIGHT, CURVE
         
         if self.max_length == 0:
@@ -477,7 +452,7 @@ class MCTS:
             return self.max_length
                 
 
-    def find_best_track(self):
+    def find_best_track(self) -> list[MCTSNode]:
 
         # all this does is find the most visited node at each level
         # returns all nodes in a list from root -> leaf (root is excluded since it has no piece)
@@ -485,7 +460,7 @@ class MCTS:
         max_reward = 0
         best_node = None
         node = self.root
-        best_track = []
+        best_track: list[MCTSNode] = []
 
         while node:
 
@@ -494,14 +469,16 @@ class MCTS:
                     max_reward = child.visits
                     best_node = child
 
-            if best_node: best_track.append(best_node)
+            if best_node: 
+                best_track.append(best_node)
+
             node = best_node
             max_reward = 0
             best_node = None
                 
         return best_track
     
-    def get_number_of_nodes(self):
+    def get_number_of_nodes(self) -> int:
 
         number_of_nodes = 0
 

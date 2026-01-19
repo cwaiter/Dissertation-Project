@@ -1,22 +1,20 @@
 import math
 
-import numpy as np
-
 # translate the angle into a direction vector (of length one)
-def translate(angle):
+def translate(angle: float) -> tuple[int, int]:
     return (round(math.sin(math.radians(angle))), round(math.cos(math.radians(angle))))
 
-def translateV(point):
+def translateV(point: tuple[float, float]) -> float:
     (x, y) = point
     return math.degrees(math.atan2(x, y)) % 360
     
-def flip(angle):
+def flip(angle: float) -> float:
     return (angle + 180) % 360
 
-def isHorizontal(rotation):
+def isHorizontal(rotation: float) -> bool:
     return rotation == 90 or rotation == 270
 
-def getAngleAsString(rotation):
+def getAngleAsString(rotation: float) -> str:
     if rotation == 0 or rotation == 360:
         return 'N'
     elif rotation == 90:
@@ -29,25 +27,25 @@ def getAngleAsString(rotation):
         return ''
 
 # function for adding tuples together
-def add(t1, t2):
+def add(t1: tuple[float, float], t2: tuple[float, float]) -> tuple[float, float]:
     (x1, y1) = t1
     (x2, y2) = t2
     return (x1+x2, y1+y2)
 
 # function for subtracting tuples
-def sub(t1, t2):
+def sub(t1: tuple[float, float], t2: tuple[float, float]) -> tuple[float, float]:
     (x1, y1) = t1
     (x2, y2) = t2
     return (x1-x2, y1-y2)
 
 # function for calculating the distance between two points
-def calc_distance(t1, t2):
+def calc_distance(t1: tuple[float, float], t2: tuple[float, float]) -> float:
     (x1, y1) = t1
     (x2, y2) = t2
     return math.sqrt((x2-x1)**2 + (y2-y1)**2)
 
 # function for calculating manhattan distance between points
-def manhattan_dist(p1, p2):
+def manhattan_dist(p1: tuple[float, float], p2: tuple[float, float]) -> float:
     (x1, y1) = p1
     (x2, y2) = p2
     return abs(x1 - x2) + abs(y1 - y2)
@@ -86,7 +84,7 @@ def orientation(p: tuple[float, float], q: tuple[float, float], r: tuple[float, 
 
 # The main function that returns true if  
 # the line segment 'p1q1' and 'p2q2' intersect. 
-def doIntersect(p1,q1,p2,q2): 
+def doIntersect(p1: tuple[float, float], q1: tuple[float, float], p2: tuple[float, float], q2: tuple[float, float]) -> bool: 
       
     o1 = orientation(p1, q1, p2) 
     o2 = orientation(p1, q1, q2) 

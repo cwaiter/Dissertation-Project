@@ -1,11 +1,4 @@
-import numpy as np
-import math
-from collections import defaultdict
-import networkx as nx
-import random
-import matplotlib.cm as cm
 import matplotlib.pyplot as plt
-import matplotlib.cbook as cbook
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Circle
 
@@ -13,7 +6,7 @@ from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.BranchPoint import BranchPoint
 from TrackLayoutV4.Classes.MCTS import MCTS
-from .track_display_utilities import * 
+from TrackLayoutV4.track_display_utilities import add, doIntersect, flip, isHorizontal, sub, translate, translateV
 
 
 # constants
@@ -165,7 +158,7 @@ def show_track(track):
     plt.show(block=True) 
 
 
-def checkOverlap(new_piece: TrackPiece, current_track: list[TrackPiece]):
+def checkOverlap(new_piece: TrackPiece | Junction, current_track: list[TrackPiece | Junction]) -> bool:
 
     # if proposed piece is a junction unpack to check for individual parts
     if isinstance(new_piece, Junction):
@@ -182,7 +175,7 @@ def checkOverlap(new_piece: TrackPiece, current_track: list[TrackPiece]):
     return False
 
 
-def checkClipping(new_piece: TrackPiece, track_piece: TrackPiece):
+def checkClipping(new_piece: TrackPiece | Junction, track_piece: TrackPiece | Junction) -> bool:
 
     # if we are checking against a junction un-pack and check each part seperately
     if isinstance(track_piece, Junction):
@@ -229,7 +222,7 @@ def checkClipping(new_piece: TrackPiece, track_piece: TrackPiece):
     return False
 
 
-def getStartRotation(track_piece: TrackPiece):
+def getStartRotation(track_piece: TrackPiece | Junction) -> float:
     # this function is for calculating the entry direction for a track piece
     if isinstance(track_piece, Junction):
         if track_piece.type == SPLIT or track_piece.type == STRAIGHT:
@@ -247,24 +240,24 @@ def getStartRotation(track_piece: TrackPiece):
         return translateV(sub(midpoint, track_piece.location)) 
 
 
-def getCurveMidPoint(track_piece: TrackPiece):
+def getCurveMidPoint(track_piece: TrackPiece) -> tuple[float, float]:
     # must be a curve!
     if track_piece.type != CURVE or isinstance(track_piece, Junction):
         print("track piece is not a curve! - cannot get midpoint")
-        return False
+        pass
     return sub(track_piece.getEnd(), translate(track_piece.rotation))
 
 
 #### ------------------------------------------- next states ------------------------------------------------------------
-def next_moves(branchPoint, c_pieces_left, current_track):      # TODO -- alter to create new pieces on junctions as well
+def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], current_track: list[TrackPiece | Junction]) -> list[tuple[TrackPiece | Junction, list[BranchPoint]]]:
 
     # create a list of all possible moves accompanied with branching points (array of tuple (new_move->TrackPiece, branchpoints->[BranchPoints]))
 
     # if the node is the root (i.e. branchPoint=None & current_track=[])
-    if branchPoint is None and current_track == []:
+    if branchPoint is None or current_track == []:
         return get_starter_moves(c_pieces_left) 
     
-    new_moves = []
+    new_moves: list[tuple[TrackPiece | Junction, list[BranchPoint]]] = []
 
     # retrieve branching data
     location = branchPoint.location
@@ -421,13 +414,13 @@ def next_moves(branchPoint, c_pieces_left, current_track):      # TODO -- alter 
     return new_moves
 
 
-def get_starter_moves(pieces):
+def get_starter_moves(pieces: list[str]) -> list[tuple[TrackPiece | Junction, list[BranchPoint]]]:
     # this function is for establishing all the starter moves and branching points possible 
     # for the search algorithm. We will start with just each piece type facing north to save
     # time hard coding everything.
 
     # create a list for all elligible starting moves
-    starter_moves = []
+    starter_moves: list[tuple[TrackPiece | Junction, list[BranchPoint]]] = []
 
     # for all move types check if available then create starting pieces
     if STRAIGHT in pieces:
@@ -517,12 +510,12 @@ def get_starter_moves(pieces):
     return starter_moves
 
 
-def createBranches(new_piece, current_track):
+def createBranches(new_piece: TrackPiece | Junction, current_track: list[TrackPiece | Junction]) -> list[BranchPoint]:
     # create an array of branches based off how many ends of are free (no piece there)
     # start by getting all available ends then checking if they are free
     # by checking the point off all existing points
 
-    branchPoints = []
+    branchPoints: list[BranchPoint] = []
 
     # collect branch points from junction pieces
     if isinstance(new_piece, Junction):
@@ -557,7 +550,7 @@ def createBranches(new_piece, current_track):
     return branchPoints
 
 
-def pointLookUp(point, track):
+def pointLookUp(point: tuple[float, float], track: list[TrackPiece | Junction]) -> TrackPiece | Junction | None:
     # search every piece for a certain point
     # if you get a hit return the piece otherwise return none
     for piece in track:
@@ -583,7 +576,7 @@ def pointLookUp(point, track):
 
 #### --------------------------------------------------------------------------------------------------------------
     
-def print_track(track: list[str]):
+def print_track(track: list):
     for p in track:
         print(p)
 
