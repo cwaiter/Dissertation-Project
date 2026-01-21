@@ -29,7 +29,7 @@ DOWN  = (0, -1)
 LEFT  = (-1, 0)
 RIGHT = (+1, 0)
 
-def removeFromPieces(pieces_left, piece):
+def removeFromPieces(pieces_left: list[str], piece: TrackPiece | Junction) -> None:
     #function for removing the type from pieces left
     while pieces_left != []:
         if isinstance(piece, Junction):
@@ -37,12 +37,12 @@ def removeFromPieces(pieces_left, piece):
         else:
             pieces_left.remove(piece.type)
 
-def draw_straight(piece: TrackPiece):
+def draw_straight(piece: TrackPiece) -> tuple[list[tuple[float, float]], list[int]]:
     # return draw codes for a straight piece
     # returns the verts and codes for a straight piece
     return [piece.location, piece.getEnd()], [Path.MOVETO, Path.LINETO]
 
-def draw_curve(piece: TrackPiece):
+def draw_curve(piece: TrackPiece) -> tuple[list[tuple[float, float]], list[int]]:
     #return draw codes for a curve piece
     verts = [piece.location]
     codes = [Path.MOVETO]
@@ -56,7 +56,7 @@ def draw_curve(piece: TrackPiece):
     codes.append(Path.CURVE3)
     return verts, codes
 
-def draw_dividers(piece: TrackPiece):
+def draw_dividers(piece: TrackPiece) -> tuple[list[tuple[float, float]], list[int]]:
 
     # if it is a junction unpack and rerun function with values
     if isinstance(piece, Junction):
@@ -94,7 +94,7 @@ def draw_dividers(piece: TrackPiece):
     return verts, codes
 
 # rudimentary function for displaying a track
-def show_track(track):
+def show_track(track: list[TrackPiece | Junction]) -> None:
 
     if len(track) == 0:
         # no track to show!
@@ -613,9 +613,14 @@ def main():
     # takes a list of pieces which are defined below
     # empty list will crash bc of the show_track function
 
-    mcts = MCTS(pieces)
-    mcts.search()
-    best_track = mcts.find_best_track()
+    mcts = MCTS.build_values(pieces)
+    MCTS.search()
+    best_track = MCTS.find_best_track()
+
+    if len(best_track) == 0:
+        print("no track found!")
+        return
+
     print("best track!")
     just_pieces = []
     print("track:")

@@ -1,4 +1,5 @@
 # MCTS class and MCTS node taken from Aditya Singh Rana project and adapted
+import math
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.BranchPoint import BranchPoint
@@ -11,14 +12,13 @@ class MCTSNode:
         self.branchPoints = branchPoints
         self.parent = parent
         self.children: list["MCTSNode"] = []
-        self.visits = 0
+        self.unobservedVisits = 0
         self.wins = 0
 
     def add_child(self, child_node: "MCTSNode") -> None:
         self.children.append(child_node)
 
     def update(self, result: float) -> None:
-        self.visits += 1
         self.wins += result
 
     def getTrackSoFar(self) -> list[TrackPiece | Junction]:
@@ -43,24 +43,91 @@ class MCTSNode:
             current_node.update(reward)
             current_node = current_node.parent
 
-    def __str__(self):
-        ppiece = None
-        if self.parent is not None and self.parent.piece is not None:
-            ppiece = self.parent.piece
-        elif self.parent is not None:
-            ppiece = "no piece"
+    def is_terminal_node(self) -> bool:
+        from TrackLayoutV4.track_layout_v4 import next_moves
+        from TrackLayoutV4.Classes.MCTS import MCTS
 
-        child_pieces = "["
-        if self.children:
-            
-            for child in self.children:
-                child_pieces += str(child.piece) + ",\n"
+        # if the node is terminal it is not the root node (unless there are no pieces)
+        if self == MCTS.root and len(self.pieces_left) > 0:
+            return False
+        elif self == MCTS.root:
+            return True
+        # if there are no more branching points then node is terminal
+        if self.branchPoints == [] or self.branchPoints is None:
+            return True
+        # if all pieces are used then it is terminal
+        if self.pieces_left == []:
+            return True
 
-            child_pieces = child_pieces[:-2] + "]"
+        #get list of next possible moves
+        current_track = []
+        if self.piece:
+            current_track = self.getTrackSoFar() + [self.piece]
+        next_possible_moves = []
+        for bp in self.branchPoints:
+            next_possible_moves += next_moves(bp, self.pieces_left, current_track)
+
+        # terminal if we run out of moves or there are no possible next moves
+        if len(next_possible_moves) > 0:
+            return False
         else:
-            child_pieces += "]"
+            return True
 
-        return f"{self.piece} \npieces left: {self.pieces_left}, \n{self.branchPoints}, \nParent: {ppiece}, \nChildren: {child_pieces}, \nVisits: {self.visits}, \nWins: {self.wins}\n"
+    def is_fully_expanded(self) -> bool:
+        from TrackLayoutV4.track_layout_v4 import next_moves
+
+        # if the node is terminal it cannot be expanded
+        if self.is_terminal_node():
+            return True
+
+        # get list of next possible moves
+        current_track = []
+        if self.piece:
+            current_track = self.getTrackSoFar() + [self.piece]
+        next_possible_moves = []
+        for bp in self.branchPoints:
+            next_possible_moves += next_moves(bp, self.pieces_left, current_track)
+
+        # if number of children is equal to number of possible moves then fully expanded
+        if len(self.children) == len(next_possible_moves):
+            return True
+        else:
+            return False
+        
+    def ucb_select(self) -> "MCTSNode":
+        return max(self.children, key=lambda c: c.ucb_calc())
+
+    ## this was adapted from the 310 lecture slides
+    def ucb_calc(self) -> float:
+        from TrackLayoutV4.Classes.MCTS import MCTS
+        # get the root visits and define our constant
+        N_val = self.parent.unobservedVisits
+        C = MCTS.Cval
+
+        # If it has not been visited, set to inf, else, apply formula
+        if self.unobservedVisits == 0:
+            return math.inf
+        
+        return (self.wins / self.unobservedVisits) + C * (math.sqrt(math.log(N_val)/int(self.unobservedVisits)))
+
+    # def __str__(self):
+    #     ppiece = None
+    #     if self.parent is not None and self.parent.piece is not None:
+    #         ppiece = self.parent.piece
+    #     elif self.parent is not None:
+    #         ppiece = "no piece"
+
+    #     child_pieces = "["
+    #     if self.children:
+            
+    #         for child in self.children:
+    #             child_pieces += str(child.piece) + ",\n"
+
+    #         child_pieces = child_pieces[:-2] + "]"
+    #     else:
+    #         child_pieces += "]"
+
+    #     return f"{self.piece} \npieces left: {self.pieces_left}, \n{self.branchPoints}, \nParent: {ppiece}, \nChildren: {child_pieces}, \nVisits: {self.unobservedVisits}, \nWins: {self.wins}\n"
     
     def __repr__(self):
         return self.__str__()
