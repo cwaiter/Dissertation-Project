@@ -7,3 +7,46 @@ It was being called 156,437,180 times with 4 junctions and 8 straights and curve
 It takes in 3 points as touples of floats: p, q and, r. It then returns 0 if they are colinear, 1 if clockwise points and, 2 if counterclockwise
 This uses the determinant method
 Tried to use np.cross, but this was much slower. Need to try and reduce the number of calls
+
+Parralellisation
+Trying to decouple MCTS and MCTSNode
+
+https://docs.python.org/3/library/multiprocessing.html
+Full overview of multiprocessing, process creation, lifecycle, start methods, best practices
+
+https://docs.python.org/3/library/multiprocessing.html#multiprocessing.Process
+Details on Process objects, start/join/terminate behavior, arguments, daemon processes
+
+https://docs.python.org/3/library/multiprocessing.html#multiprocessing.Queue
+Process-safe queue implementation, blocking get/put, pickling requirements, multi-producer/consumer behavior
+
+https://docs.python.org/3/library/multiprocessing.html#the-spawn-and-forkserver-start-methods
+Explanation of spawn/fork/forkserver, platform differences, requirement for if __name__ == "__main__"
+
+https://docs.python.org/3/library/multiprocessing.html#programming-guidelines
+Recommended patterns including worker loops, sentinels, shutdown handling
+
+https://docs.python.org/3/library/multiprocessing.html#all-start-methods
+Practical examples and explanations of multiprocessing patterns
+
+https://docs.python.org/3/library/multiprocessing.html#exchanging-objects-between-processes
+Task/result queue patterns
+
+Deadlock occurred due to Python's multiprocessing Queue pipe buffer behavior.
+
+Worker processes 4 items (1 original + 3 children) and puts 4 results into result_queue
+Main process only reads 1 result via get_result(currentNode.node_id)
+3 results remain unread in the result_queue
+Main calls worker1.join() to wait for the worker to exit
+Worker finishes and tries to exit, but Python's multiprocessing internals attempt to flush/close the queue pipes
+The pipe buffer is full with the 3 unread results
+Join() blocks forever waiting for the worker process to fully terminate, which can't happen until the queue is drained
+
+Why
+Python's multiprocessing.
+Queue uses pipes under the hood. When a process exits, it needs to close these pipes cleanly. 
+But if there's unread data in the pipe buffer, the cleanup can't complete. The parent process is blocked in join() waiting for the child 
+to exit, while the child can't exit cleanly because the pipe buffer hasn't been drained.
+
+The Fix
+Always drain the result queue before calling join():

@@ -1,14 +1,16 @@
 from collections import defaultdict
 import math
-import multiprocessing
 import random
 from typing import Sequence
 import networkx as nx
+from multiprocessing import Queue
 
 from TrackLayoutV4.Classes.BranchPoint import BranchPoint
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.MCTSNode import MCTSNode
+from TrackLayoutV4.Classes.Workers.SimulationWorker import SimulationWorker
+from TrackLayoutV4.Classes.Workers.ExpansionWorker import ExpansionWorker
 
 class MCTS:
     PROCESS_COUNT = 2
@@ -32,35 +34,63 @@ class MCTS:
         MCTS.pieces = pieces
 
     @staticmethod
-    def search(iterations=50000) -> None:
-        iterations_per_process = int(iterations / MCTS.PROCESS_COUNT)
+    def search(iterations=10000) -> None:
+        expansion_worker = ExpansionWorker(MCTS.expansion)
+        simulation_worker = SimulationWorker(MCTS.simulation, [MCTS.pieces, (MCTS.Cval, MCTS.Tmult, MCTS.Bmult, MCTS.Lmult), False])
 
-        manager = multiprocessing.Manager()
-        lock = manager.Lock()
-        
-        shared_data = manager.dict()
-        shared_data['total_reward'] = 0
-        shared_data['simulations'] = 0
-        
-        node = MCTS.selection(MCTS.root)
-        
-        if node is None:
-            return
+        print(f"Before expansion: MCTS.root has {len(MCTS.root.children)} children")
+        expansion_worker.add_task(MCTS.root)
 
-        # Pass necessary data for child processes
-        root_pieces = MCTS.root.pieces_left
-        config = (MCTS.Cval, MCTS.Tmult, MCTS.Bmult, MCTS.Lmult)
+        MCTS.root = expansion_worker.get_result(MCTS.root.node_id)
+        print(f"After expansion: MCTS.root has {len(MCTS.root.children)} children")
 
-        p1 = multiprocessing.Process(target=MCTS.search_single, args=(node, iterations_per_process, root_pieces, config, shared_data, lock))
-        p2 = multiprocessing.Process(target=MCTS.search_single, args=(node, iterations_per_process, root_pieces, config, shared_data, lock))
-        p1.start()
-        p2.start()
-        p1.join()
-        p2.join()
+        for _ in range(iterations):
+            node = MCTS.selection(MCTS.root)
+
+            if node is None:
+                continue
+
+            expansion_worker.add_task(node)
+            expanded_node = expansion_worker.get_result(node.node_id)
+
+            new_child_node = MCTS.selection(expanded_node)
+
+            simulation_worker.add_task(new_child_node)
+            simulated_child_node = simulation_worker.get_result(new_child_node.node_id)
+            simulated_child_node.backpropagate()
+            MCTS.root = simulated_child_node.get_root_node()
+            print(f"Completed iteration {_+1}/{iterations}")
+
+        print(MCTS.root.wins, MCTS.root.unobservedVisits)
+        # iterations_per_process = int(iterations / MCTS.PROCESS_COUNT)
+
+        # manager = multiprocessing.Manager()
+        # lock = manager.Lock()
         
-        print(f"Total simulations: {shared_data['simulations']}, Total reward: {shared_data['total_reward']}")
-        if shared_data['total_reward'] > 0:
-            print("found a track with score: ", shared_data['total_reward'])
+        # shared_data = manager.dict()
+        # shared_data['total_reward'] = 0
+        # shared_data['simulations'] = 0
+        
+        # MCTS.expansion(MCTS.root)
+        # node = MCTS.selection(MCTS.root)
+        
+        # if node is None:
+        #     return
+
+        # # Pass necessary data for child processes
+        # root_pieces = MCTS.root.pieces_left
+        # config = (MCTS.Cval, MCTS.Tmult, MCTS.Bmult, MCTS.Lmult)
+
+        # p1 = multiprocessing.Process(target=MCTS.search_single, args=(node, iterations_per_process, root_pieces, config, shared_data, lock))
+        # p2 = multiprocessing.Process(target=MCTS.search_single, args=(node, iterations_per_process, root_pieces, config, shared_data, lock))
+        # p1.start()
+        # p2.start()
+        # p1.join()
+        # p2.join()
+        
+        # print(f"Total simulations: {shared_data['simulations']}, Total reward: {shared_data['total_reward']}")
+        # if shared_data['total_reward'] > 0:
+        #     print("found a track with score: ", shared_data['total_reward'])
 
         # for _ in range(int(iterations / 2)):
         #     node = self.select_node(self.root)
@@ -101,7 +131,7 @@ class MCTS:
         return node
 
     @staticmethod
-    def expansion(node: MCTSNode) -> None:
+    def expansion(node: MCTSNode) -> MCTSNode:
         from TrackLayoutV4.track_layout_v4 import next_moves, JUNCTION, STRAIGHT, CURVE, SPLIT
         #print("expand!")
 
@@ -111,7 +141,7 @@ class MCTS:
             current_track = node.getTrackSoFar() + [node.piece]
 
         # for the root node
-        if node.branchPoints is None:
+        if node.branchPoints is None or len(node.branchPoints) == 0:
             for new_move, new_branchPoints in next_moves(node.branchPoints, node.pieces_left, current_track):
 
                 # update the current pieces
@@ -130,7 +160,7 @@ class MCTS:
                 # create a new state with updated information and append to nodes children
                 new_state = MCTSNode(new_pieces, new_move, updated_branchPoints, parent=node)
                 node.children.append(new_state)
-            return
+            return node
         
         # for each branching point generate possible moves along with new branch points
         for branchingPoint in node.branchPoints:
@@ -178,10 +208,12 @@ class MCTS:
                 # create a new state with updated information and append to nodes children
                 new_state = MCTSNode(new_pieces, new_move, updated_branchPoints, parent=node)
                 node.children.append(new_state)
+        
+        return node
 
 
     @staticmethod
-    def simulation(node: MCTSNode, root_pieces=None, config=None, show: bool = False) -> float:
+    def simulation(node: MCTSNode, root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, show: bool = False) -> MCTSNode:
         from TrackLayoutV4.track_layout_v4 import show_track, next_moves, print_track, JUNCTION
 
         #Update the unobserved visits, as in the WU-UCT paper
@@ -193,7 +225,8 @@ class MCTS:
         track: list[TrackPiece | Junction] = node.getTrackSoFar()
 
         if (node.piece is None or node.branchPoints is None):
-            return MCTS.evaluate_track(track, root_pieces, config)
+            node.wins += MCTS.evaluate_track(track, root_pieces, config)
+            return node
 
         pieces_left = node.pieces_left.copy()
         branchPoints = node.branchPoints.copy()
@@ -328,11 +361,12 @@ class MCTS:
             print("tracks score: ", MCTS.evaluate_track(track, root_pieces, config, branchPoints))
             show_track(track)
         
-        return MCTS.evaluate_track(track, root_pieces, config, branchPoints)
+        node.wins += MCTS.evaluate_track(track, root_pieces, config, branchPoints)
+        return node
     
 
     @staticmethod
-    def evaluate_track(track: Sequence[TrackPiece | Junction], root_pieces=None, config=None, branchPoints=None, verbose: bool = False) -> float:
+    def evaluate_track(track: Sequence[TrackPiece | Junction], root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, branchPoints=None, verbose: bool = False) -> float:
         from TrackLayoutV4.track_layout_v4 import JUNCTION
 
         # each track is rated 0-100
