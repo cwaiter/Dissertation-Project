@@ -1,4 +1,5 @@
 from collections import defaultdict
+import copy
 import math
 import random
 from typing import Sequence
@@ -23,6 +24,7 @@ class MCTS:
     max_length: float = 0
     best_track: list[MCTSNode] = []
     finished_tracks: list[list[TrackPiece | Junction]] = []
+    in_flight_simulations: dict[str, MCTSNode] = {}
 
     @staticmethod
     def build_values(pieces: list[str], Cval=math.sqrt(2), trackMultiplier=49, branchMultiplier=30, loopMultiplier=21):
@@ -35,44 +37,112 @@ class MCTS:
         MCTS.root.pieces_left = pieces.copy()
 
     @staticmethod
-    def search(iterations=500) -> None:
+    def search(iterations=5000) -> None:
+        """
+        WU-UCT Algorithm Pseudocode from the paper:
+        Input: environment emulator E, root tree node sroot, maximum simulation step Tmax, maximum simulation
+        depth dmax, number of expansion workers Nexp, and number of simulation workers Nsim
+        Initialize: expansion worker pool expansion_worker, simulation worker pool simulation_worker, game-state buffer B, t ← 0, and
+        tcomplete ← 0
+        while tcomplete < Tmax do
+            Selection Step:
+            Traverse the tree top down from root node sroot following (4) until (i) its depth greater than dmax, (ii) it
+            is a leaf node, or (iii) it is a node that has not been fully expanded and random() < 0.5
+            
+            Expansion/Simulation Step:
+            if expansion is required then
+                ¯s ← shallow copy of the current node
+                Assign expansion task (t, ¯s) to pool expansion_worker // t is the task index
+            else
+                assign simulation task (t, s) to pool simulation_worker if episode not terminated
+                Call incomplete update(s); if episode terminated, call complete update(t, s, 0.0)
+            end if
+
+            if expansion_worker fully occupied then
+                Wait for a expansion task with return: (task index τ , game state s, reward r, terminal signal d, task
+                index τ ); expand the tree according to s, τ , r, and d; assign simulation task (τ, s) to pool simulation_worker
+                Call incomplete update(t, s)
+            else continue
+                if simulation_worker fully occupied then
+                Wait for a simulation task with return: (task index τ , node s, cumulative reward ¯r)
+                Call complete update(τ, s, ¯r); tcomplete ← tcomplete + 1
+            else continue
+            t ← t + 1
+        end while
+        """
         expansion_worker = ExpansionWorker(MCTS.expansion)
         simulation_worker = SimulationWorker(MCTS.simulation, [MCTS.pieces, (MCTS.Cval, MCTS.Tmult, MCTS.Bmult, MCTS.Lmult), False])
+
+        completed_simulations = 0
+        pending_simulations = 0
         
-        for _ in range(iterations):
+        for iteration in range(iterations):
+            # Selection Step
             node = MCTS.selection(MCTS.root)
 
             if node is None:
                 continue
 
-            expansion_worker.add_task(node)
-            new_child_node = expansion_worker.get_result(node.node_id)
+            # Expansion/Simulation Step
+            if not node.is_fully_expanded():
+                copied_node = copy.copy(node)
+                expansion_worker.add_task(copied_node, str(iteration))
+                
+                # Wait for expansion to complete
+                result = expansion_worker.get_result()
+                new_child_node: MCTSNode = result["node"]
+                returned_task_id = result["task_id"]
+                new_child_node.parent = node
+                node.children.append(new_child_node)
+                new_child_node.path = node.path + [node.children.index(new_child_node)]
+                
+                # Add simulation task for the newly expanded node
+                simulation_worker.add_task(new_child_node, returned_task_id)
+                new_child_node.incomplete_update()
+                pending_simulations += 1  
+            else:
+                # Node is fully expanded
+                if not node.is_terminal_node():
+                    simulation_worker.add_task(node, str(iteration))
+                    node.incomplete_update()
+                    pending_simulations += 1
+                else:
+                    node.complete_update(0.0)
+                    completed_simulations += 1
 
-            simulation_worker.add_task(new_child_node)
-            simulated_child_node = simulation_worker.get_result(new_child_node.node_id)
+            # Check for completed simulations
+            if simulation_worker.occupied:
+                result = simulation_worker.get_result()
+                simulated_node: MCTSNode = result["node"]
+                real_node = MCTS.root
+                for index in simulated_node.path:
+                    real_node = real_node.children[index]
+                real_node.complete_update(simulated_node.reward)
+                completed_simulations += 1
+                pending_simulations -= 1
 
-            simulated_child_node.backpropagate()
-            MCTS.root = simulated_child_node.get_root_node()
-            print(f"Completed iteration {_+1}/{iterations}")
+            if iteration % (iterations // 10) == 0:
+                print(f"Iteration {iteration+1}/{iterations} complete. Completed simulations: {completed_simulations}, Pending: {pending_simulations}")
 
-        print(MCTS.root.wins, MCTS.root.unobservedVisits)
+        #Process any remaining simulation results
+        print(f"Processing remaining simulations. Pending: {pending_simulations}")
+        while pending_simulations > 0:
+            result = simulation_worker.get_result()
+            simulated_node: MCTSNode = result["node"]
+            real_node = MCTS.root
+            for index in simulated_node.path:
+                real_node = real_node.children[index]
+            real_node.complete_update(simulated_node.reward)
+            completed_simulations += 1
+            pending_simulations -= 1
+            if pending_simulations % (iterations // 10) == 0 or pending_simulations < 10:
+                print(f"Processing remaining simulations: {completed_simulations}/{completed_simulations + pending_simulations}")
+
+        print("Search complete. Root rewards and visits:")
+        print(f"Rewards: {MCTS.root.reward}, Visits: {MCTS.root.visits}")
         
-        expansion_worker.terminate()
-        simulation_worker.terminate()
-
-    @staticmethod
-    def search_single(node: MCTSNode, iterations=1000, root_pieces=None, config=None, shared_data=None, lock=None) -> MCTSNode:
-        for _ in range(iterations):
-            reward = MCTS.simulation(node, root_pieces, config)
-            node.backpropagate(reward)
-            
-            # Update shared data if provided
-            if shared_data is not None and lock is not None:
-                with lock:
-                    shared_data['total_reward'] += reward
-                    shared_data['simulations'] += 1
-        
-        return node
+        expansion_worker.shutdown()
+        simulation_worker.shutdown()
 
     # The last implementation of this was wrong. Having children does not mean fully expanded. 
     # The selection must stop only at terminal or not fully expanded nodes, not just when children exist.
@@ -116,7 +186,6 @@ class MCTS:
 
         child = MCTSNode(new_pieces, new_move, updated_branchPoints, parent=node)
 
-        node.children.append(child)
         return child
 
 
@@ -133,7 +202,7 @@ class MCTS:
         track: list[TrackPiece | Junction] = node.getTrackSoFar()
 
         if (node.piece is None or node.branchPoints is None):
-            node.wins += MCTS.evaluate_track(track, root_pieces, config)
+            node.reward += MCTS.evaluate_track(track, root_pieces, config)
             return node
 
         pieces_left = node.pieces_left.copy()
@@ -269,7 +338,7 @@ class MCTS:
             print("tracks score: ", MCTS.evaluate_track(track, root_pieces, config, branchPoints))
             show_track(track)
         
-        node.wins += MCTS.evaluate_track(track, root_pieces, config, branchPoints)
+        node.reward += MCTS.evaluate_track(track, root_pieces, config, branchPoints)
         return node
     
 

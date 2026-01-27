@@ -1,4 +1,4 @@
-from multiprocessing import Process, Queue
+from multiprocessing import Process, Queue, Value
 from typing import Callable, Any
 from queue import Empty
 import traceback
@@ -15,41 +15,65 @@ class Worker(Process):
         self._action_params = parameters if parameters is not None else []
         self._action = action
         self.type = worker_type
+        self.daemon = True
+        self._occupied = Value('i', 0)  # Shared integer (0=False, 1=True)
         self.start()
+
+    @property
+    def occupied(self) -> bool:
+        """Get the occupied state from shared memory"""
+        return bool(self._occupied.value)
+    
+    @occupied.setter
+    def occupied(self, value: bool) -> None:
+        """Set the occupied state in shared memory"""
+        self._occupied.value = int(value)
 
     def run(self):
         while True:
             try:
-                item : MCTSNode = self._queue.get(timeout=1)
+                item = self._queue.get(timeout=1)
+                if item is None:
+                    print(f"{self.type} shutting down...", flush=True)
+                    break
+                task_id = item[1]
+                item = item[0]
             except Empty:
                 continue
-            except Exception as e:
-                print(f"{self.type} error getting item:")
-                print(traceback.format_exc())
+            except Exception:
+                print(f"{self.type} error getting item:", flush=True)
+                print(traceback.format_exc(), flush=True)
                 continue
-            
+
             try:
-                item = self._action(item, *self._action_params)
+                self.occupied = True
+                result = self._action(item, *self._action_params)
 
                 self._result_queue.put({
-                    "node_id": item.node_id,
-                    "node": item,
+                    "task_id": task_id,
+                    "node": result,
                 })
-            except Exception as e:
-                print(f"{self.type} error processing item:")
-                print(traceback.format_exc())
+            except Exception:
+                print(f"{self.type} error processing item:", flush=True)
+                print(traceback.format_exc(), flush=True)
     
-    def get_result(self, node_id: str) -> MCTSNode:
-        # Check if we already have this result cached
-        if node_id in self._unclaimed_results:
-            return self._unclaimed_results.pop(node_id)
-
-        # Take in results until we find the one we want, caching others
+    def get_result(self) -> tuple[MCTSNode, str]:
         while True:
-            result = self._result_queue.get(timeout=10)
-            if result["node_id"] == node_id:
-                return result["node"]
-            self._unclaimed_results[result["node_id"]] = result["node"]
+            try:
+                result = self._result_queue.get()
+                break
+            except Empty:
+                continue
+
+        self.occupied = False
+        return result
     
-    def add_task(self, node: MCTSNode) -> None:
-        self._queue.put(node)
+    def add_task(self, node: MCTSNode, task_id: str) -> None:
+        self._queue.put((node, task_id))
+    
+    def shutdown(self) -> None:
+        """Gracefully shutdown the worker process"""
+        self._queue.put(None)
+        self.join(timeout=2)
+        if self.is_alive():
+            self.terminate()
