@@ -56,6 +56,9 @@ class MCTS:
             print(f"Completed iteration {_+1}/{iterations}")
 
         print(MCTS.root.wins, MCTS.root.unobservedVisits)
+        
+        expansion_worker.terminate()
+        simulation_worker.terminate()
 
     @staticmethod
     def search_single(node: MCTSNode, iterations=1000, root_pieces=None, config=None, shared_data=None, lock=None) -> MCTSNode:
@@ -295,6 +298,9 @@ class MCTS:
                 if piece == JUNCTION:
                     junc_counter += 1
 
+        if total_pieces == 0:
+            return score
+        
         trackPercentage = (len(track) / total_pieces)
 
         branchPercentage = 0
@@ -351,8 +357,11 @@ class MCTS:
                     loop_scores.append(perimeter)
                 # include the distance from end to start to complete loop
 
-            # calculate the average loop length
-            loop_lengths = sum(loop_scores) / len(loop_scores)
+            if len(loop_scores) == 0:
+                loop_lengths = 0
+            else:
+                # calculate the average loop length
+                loop_lengths = sum(loop_scores) / len(loop_scores)
 
         loopPercentage = loop_lengths / max(1, total_length)
 

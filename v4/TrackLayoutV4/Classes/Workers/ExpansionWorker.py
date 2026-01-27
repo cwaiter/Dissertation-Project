@@ -22,10 +22,6 @@ class ExpansionWorker(Worker):
                 print(traceback.format_exc())
                 continue
             
-            if item is None:
-                print(f"{self.type} received sentinel, exiting")
-                break
-            
             try:
                 returned_item = self._action(item, *self._action_params)
 

@@ -613,7 +613,7 @@ def main():
     # takes a list of pieces which are defined below
     # empty list will crash bc of the show_track function
 
-    mcts = MCTS.build_values(pieces)
+    MCTS.build_values(pieces)
     MCTS.search()
     best_track = MCTS.find_best_track()
 
@@ -630,7 +630,7 @@ def main():
 
 
     print_track(just_pieces)
-    print(mcts.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
+    print(MCTS.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
     show_track(just_pieces)
 
 if __name__ == "__main__":

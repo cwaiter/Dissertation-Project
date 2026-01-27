@@ -28,10 +28,6 @@ class Worker(Process):
                 print(traceback.format_exc())
                 continue
             
-            if item is None:
-                print(f"{self.type} {self.name} received sentinel, exiting")
-                break
-            
             try:
                 item = self._action(item, *self._action_params)
 
