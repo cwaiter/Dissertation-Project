@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Circle
 
+from TrackLayoutV4.Classes.Action import Action
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.BranchPoint import BranchPoint
@@ -249,7 +250,7 @@ def getCurveMidPoint(track_piece: TrackPiece) -> tuple[float, float]:
 
 
 #### ------------------------------------------- next states ------------------------------------------------------------
-def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], current_track: list[TrackPiece | Junction]) -> list[tuple[TrackPiece | Junction, list[BranchPoint]]]:
+def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], current_track: list[TrackPiece | Junction]) -> list[Action]:
 
     # create a list of all possible moves accompanied with branching points (array of tuple (new_move->TrackPiece, branchpoints->[BranchPoints]))
 
@@ -257,7 +258,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
     if branchPoint is None or current_track == []:
         return get_starter_moves(c_pieces_left) 
     
-    new_moves: list[tuple[TrackPiece | Junction, list[BranchPoint]]] = []
+    new_moves: list[Action] = []
 
     # retrieve branching data
     location = branchPoint.location
@@ -275,7 +276,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         if checkOverlap(proposed_piece, current_track) is False:
             # appends (new_move->TrackPiece, branchpoints->[BranchPoints]) to new_moves
             branches = createBranches(proposed_piece, current_track)
-            new_moves.append((proposed_piece, branches))
+            new_moves.append(Action(proposed_piece, branches))
 
     # if curve piece is available add all possibilities to the list
     if CURVE in c_pieces_left:
@@ -288,7 +289,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         # check there is no overlap with existing track
         if checkOverlap(proposed_piece, current_track) is False:
             branches = createBranches(proposed_piece, current_track)
-            new_moves.append((proposed_piece, branches))
+            new_moves.append(Action(proposed_piece, branches))
 
         # for all left facing curves
         new_angle = abs((rotation - 45) % 360)
@@ -298,7 +299,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         # check there is no overlap with existing track
         if checkOverlap(proposed_piece, current_track) is False:
             branches = createBranches(proposed_piece, current_track)
-            new_moves.append((proposed_piece, branches))
+            new_moves.append(Action(proposed_piece, branches))
 
     # if junction piece is available add all possibilities to the list
     if JUNCTION in c_pieces_left:
@@ -323,7 +324,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         if checkOverlap(proposed_piece, current_track) is False:
             # when creating branches create one for the straight and curve
             branches = createBranches(proposed_piece, current_track)
-            new_moves.append((proposed_piece, branches))
+            new_moves.append(Action(proposed_piece, branches))
 
         # for all left facing split curves
         new_angle = abs((rotation - 45) % 360)
@@ -335,7 +336,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         # check there is no overlap with existing track
         if checkOverlap(proposed_piece, current_track) is False:
             branches = createBranches(proposed_piece, current_track)
-            new_moves.append((proposed_piece, branches))
+            new_moves.append(Action(proposed_piece, branches))
 
         
         # for all 'STRAIGHT' possibilities
@@ -355,7 +356,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         # check there is no overlap with existing track
         if checkOverlap(proposed_piece, current_track) is False:
             branches = createBranches(proposed_piece, current_track)
-            new_moves.append((proposed_piece, branches))
+            new_moves.append(Action(proposed_piece, branches))
 
         # for all left facing curves
         new_angle = abs((rotation + 90) % 360)
@@ -368,7 +369,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         # check there is no overlap with existing track
         if checkOverlap(proposed_piece, current_track) is False:
             branches = createBranches(proposed_piece, current_track)
-            new_moves.append((proposed_piece, branches))
+            new_moves.append(Action(proposed_piece, branches))
 
         
         # for all 'CURVE' possibilities
@@ -388,7 +389,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         # check there is no overlap with existing track
         if checkOverlap(proposed_piece, current_track) is False:
             branches = createBranches(proposed_piece, current_track)
-            new_moves.append((proposed_piece, branches))
+            new_moves.append(Action(proposed_piece, branches))
 
         # for all left facing curves
         new_angle = abs((rotation - 45) % 360)
@@ -404,7 +405,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         # check there is no overlap with existing track
         if checkOverlap(proposed_piece, current_track) is False:
             branches = createBranches(proposed_piece, current_track)
-            new_moves.append((proposed_piece, branches))
+            new_moves.append(Action(proposed_piece, branches))
 
     # print("-", len(new_moves), "new moves from", current_piece)
     # for move in new_moves:
@@ -414,13 +415,13 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
     return new_moves
 
 
-def get_starter_moves(pieces: list[str]) -> list[tuple[TrackPiece | Junction, list[BranchPoint]]]:
+def get_starter_moves(pieces: list[str]) -> list[Action]:
     # this function is for establishing all the starter moves and branching points possible 
     # for the search algorithm. We will start with just each piece type facing north to save
     # time hard coding everything.
 
     # create a list for all elligible starting moves
-    starter_moves: list[tuple[TrackPiece | Junction, list[BranchPoint]]] = []
+    starter_moves: list[Action] = []
 
     # for all move types check if available then create starting pieces
     if STRAIGHT in pieces:
@@ -429,22 +430,21 @@ def get_starter_moves(pieces: list[str]) -> list[tuple[TrackPiece | Junction, li
         branchPoints = []
         branchPoints.append(BranchPoint(start_move.getEnd(), start_move.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append((start_move, branchPoints))
-
+        starter_moves.append(Action(start_move, branchPoints))
     if CURVE in pieces:
         # for right facing curve starting at (0,0)
         start_move = TrackPiece(CURVE, (0,0), add(UP, RIGHT), E)
         branchPoints = []
         branchPoints.append(BranchPoint(start_move.getEnd(), start_move.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append((start_move, branchPoints))
+        starter_moves.append(Action(start_move, branchPoints))
 
         # for left facing curve starting at (0,0)
         start_move = TrackPiece(CURVE, (0,0), add(UP, LEFT), W)
         branchPoints = []
         branchPoints.append(BranchPoint(start_move.getEnd(), start_move.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append((start_move, branchPoints))
+        starter_moves.append(Action(start_move, branchPoints))
 
     if JUNCTION in pieces:
         # create north facing split junction with east facing curve at (0,0)
@@ -455,7 +455,7 @@ def get_starter_moves(pieces: list[str]) -> list[tuple[TrackPiece | Junction, li
         branchPoints.append(BranchPoint(proposed_straight.getEnd(), proposed_straight.rotation))
         branchPoints.append(BranchPoint(proposed_curve.getEnd(), proposed_curve.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append((start_move, branchPoints))
+        starter_moves.append(Action(start_move, branchPoints))
 
         #create north facing split junction with west facing curve at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,0), UP, N)
@@ -465,7 +465,7 @@ def get_starter_moves(pieces: list[str]) -> list[tuple[TrackPiece | Junction, li
         branchPoints.append(BranchPoint(proposed_straight.getEnd(), proposed_straight.rotation))
         branchPoints.append(BranchPoint(proposed_curve.getEnd(), proposed_curve.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append((start_move, branchPoints))
+        starter_moves.append(Action(start_move, branchPoints))
 
         # create north facing straight junction with right starting curve at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,0), UP, N)
@@ -475,7 +475,7 @@ def get_starter_moves(pieces: list[str]) -> list[tuple[TrackPiece | Junction, li
         branchPoints.append(BranchPoint(proposed_straight.getEnd(), proposed_straight.rotation))
         branchPoints.append(BranchPoint(proposed_curve.location, E))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append((start_move, branchPoints))
+        starter_moves.append(Action(start_move, branchPoints))
 
         # create north facing straight junction with left starting curve at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,0), UP, N)
@@ -485,7 +485,7 @@ def get_starter_moves(pieces: list[str]) -> list[tuple[TrackPiece | Junction, li
         branchPoints.append(BranchPoint(proposed_straight.getEnd(), proposed_straight.rotation))
         branchPoints.append(BranchPoint(proposed_curve.location, W))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append((start_move, branchPoints))
+        starter_moves.append(Action(start_move, branchPoints))
 
         # create east facing curve junction at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,1), RIGHT, E)
@@ -495,7 +495,7 @@ def get_starter_moves(pieces: list[str]) -> list[tuple[TrackPiece | Junction, li
         branchPoints.append(BranchPoint(proposed_straight.location, W))
         branchPoints.append(BranchPoint(proposed_curve.getEnd(), proposed_curve.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append((start_move, branchPoints))
+        starter_moves.append(Action(start_move, branchPoints))
 
         # create west facing curve junction at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,1), LEFT, W)
@@ -505,7 +505,7 @@ def get_starter_moves(pieces: list[str]) -> list[tuple[TrackPiece | Junction, li
         branchPoints.append(BranchPoint(proposed_straight.location, E))
         branchPoints.append(BranchPoint(proposed_curve.getEnd(), proposed_curve.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append((start_move, branchPoints))
+        starter_moves.append(Action(start_move, branchPoints))
         
     return starter_moves
 

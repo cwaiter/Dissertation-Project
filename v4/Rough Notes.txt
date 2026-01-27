@@ -50,3 +50,5 @@ to exit, while the child can't exit cleanly because the pipe buffer hasn't been 
 
 The Fix
 Always drain the result queue before calling join():
+
+In the existing code, the expansion step adds all children at once, instead of just one. This is bad because <insert sources here>

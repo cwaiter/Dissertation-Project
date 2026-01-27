@@ -32,18 +32,13 @@ class MCTS:
         MCTS.Lmult = loopMultiplier
         MCTS.root = MCTSNode(pieces, None)        
         MCTS.pieces = pieces
+        MCTS.root.pieces_left = pieces.copy()
 
     @staticmethod
-    def search(iterations=10000) -> None:
+    def search(iterations=500) -> None:
         expansion_worker = ExpansionWorker(MCTS.expansion)
         simulation_worker = SimulationWorker(MCTS.simulation, [MCTS.pieces, (MCTS.Cval, MCTS.Tmult, MCTS.Bmult, MCTS.Lmult), False])
-
-        print(f"Before expansion: MCTS.root has {len(MCTS.root.children)} children")
-        expansion_worker.add_task(MCTS.root)
-
-        MCTS.root = expansion_worker.get_result(MCTS.root.node_id)
-        print(f"After expansion: MCTS.root has {len(MCTS.root.children)} children")
-
+        
         for _ in range(iterations):
             node = MCTS.selection(MCTS.root)
 
@@ -51,61 +46,16 @@ class MCTS:
                 continue
 
             expansion_worker.add_task(node)
-            expanded_node = expansion_worker.get_result(node.node_id)
-
-            new_child_node = MCTS.selection(expanded_node)
+            new_child_node = expansion_worker.get_result(node.node_id)
 
             simulation_worker.add_task(new_child_node)
             simulated_child_node = simulation_worker.get_result(new_child_node.node_id)
+
             simulated_child_node.backpropagate()
             MCTS.root = simulated_child_node.get_root_node()
             print(f"Completed iteration {_+1}/{iterations}")
 
         print(MCTS.root.wins, MCTS.root.unobservedVisits)
-        # iterations_per_process = int(iterations / MCTS.PROCESS_COUNT)
-
-        # manager = multiprocessing.Manager()
-        # lock = manager.Lock()
-        
-        # shared_data = manager.dict()
-        # shared_data['total_reward'] = 0
-        # shared_data['simulations'] = 0
-        
-        # MCTS.expansion(MCTS.root)
-        # node = MCTS.selection(MCTS.root)
-        
-        # if node is None:
-        #     return
-
-        # # Pass necessary data for child processes
-        # root_pieces = MCTS.root.pieces_left
-        # config = (MCTS.Cval, MCTS.Tmult, MCTS.Bmult, MCTS.Lmult)
-
-        # p1 = multiprocessing.Process(target=MCTS.search_single, args=(node, iterations_per_process, root_pieces, config, shared_data, lock))
-        # p2 = multiprocessing.Process(target=MCTS.search_single, args=(node, iterations_per_process, root_pieces, config, shared_data, lock))
-        # p1.start()
-        # p2.start()
-        # p1.join()
-        # p2.join()
-        
-        # print(f"Total simulations: {shared_data['simulations']}, Total reward: {shared_data['total_reward']}")
-        # if shared_data['total_reward'] > 0:
-        #     print("found a track with score: ", shared_data['total_reward'])
-
-        # for _ in range(int(iterations / 2)):
-        #     node = self.select_node(self.root)
-        #     result = multiprocessing.Array('f', 2)
-        #     p1 = multiprocessing.Process(target=self.search_single, args=(node, result))
-        #     p2 = multiprocessing.Process(target=self.search_single, args=(node, result))
-        #     p1.start()
-        #     p2.start()
-        #     p1.join()
-        #     p2.join()
-        #     print(result[:])
-        #     if result[0] + result[1] > 0:
-        #         print("found a track with score: ", result[0] + result[1])
-            #reward = self.simulate(node)
-            #node.backpropagate(result[0] + result[1])
 
     @staticmethod
     def search_single(node: MCTSNode, iterations=1000, root_pieces=None, config=None, shared_data=None, lock=None) -> MCTSNode:
@@ -132,84 +82,39 @@ class MCTS:
 
     @staticmethod
     def expansion(node: MCTSNode) -> MCTSNode:
-        from TrackLayoutV4.track_layout_v4 import next_moves, JUNCTION, STRAIGHT, CURVE, SPLIT
-        #print("expand!")
+        from TrackLayoutV4.track_layout_v4 import next_moves, JUNCTION
+        
+        if node.is_terminal_node():
+            return node
 
-        # grab the current track leading upto the node
         current_track = []
-        if node.piece:
+        if node.piece is not None:
             current_track = node.getTrackSoFar() + [node.piece]
 
-        # for the root node
-        if node.branchPoints is None or len(node.branchPoints) == 0:
-            for new_move, new_branchPoints in next_moves(node.branchPoints, node.pieces_left, current_track):
+        if not node.untried_actions:
+            if node.branchPoints is None:
+                node.untried_actions = next_moves(None, node.pieces_left, current_track)
+            else:
+                for bps in node.branchPoints:
+                    node.untried_actions += next_moves(bps, node.pieces_left, current_track)
 
-                # update the current pieces
-                new_pieces = node.pieces_left.copy()
-                if isinstance(new_move, Junction):
-                    new_pieces.remove(JUNCTION)
-                elif new_move.type in new_pieces:
-                    new_pieces.remove(new_move.type)
+        action = node.untried_actions.pop()
 
-                # update the branch points list to remove the one we just used and add the new ones
-                updated_branchPoints = []
-                for bp in new_branchPoints:
-                    if bp not in updated_branchPoints:
-                        updated_branchPoints.append(bp)
+        new_move = action.piece
+        updated_branchPoints = []
+        if action.branchPoints:
+            updated_branchPoints = action.branchPoints.copy()
 
-                # create a new state with updated information and append to nodes children
-                new_state = MCTSNode(new_pieces, new_move, updated_branchPoints, parent=node)
-                node.children.append(new_state)
-            return node
-        
-        # for each branching point generate possible moves along with new branch points
-        for branchingPoint in node.branchPoints:
-            # for each new move create a node with updated pieces and branchpoints
-            for new_move, new_branchPoints in next_moves(branchingPoint, node.pieces_left, current_track):
+        new_pieces = node.pieces_left.copy()
+        if isinstance(new_move, Junction):
+            new_pieces.remove(JUNCTION)
+        else:
+            new_pieces.remove(new_move.type)
 
-                # update the current pieces
-                new_pieces = node.pieces_left.copy()
-                if isinstance(new_move, Junction):
-                    new_pieces.remove(JUNCTION)
-                else:
-                    new_pieces.remove(new_move.type)
+        child = MCTSNode(new_pieces, new_move, updated_branchPoints, parent=node)
 
-                # update the branch points list to add the new ones (if they arent already there) and remove the one we just used
-                updated_branchPoints = node.branchPoints.copy()
-
-                # if new piece lands on any existing branch points remove them
-                for bp in updated_branchPoints:
-                    if isinstance(new_move, Junction):
-                        if new_move.type == SPLIT:
-                            if bp.location == new_move.straight.getEnd():
-                                updated_branchPoints.remove(bp)
-                            elif bp.location == new_move.curve.getEnd():
-                                updated_branchPoints.remove(bp)
-                        elif new_move.type == STRAIGHT:
-                            if bp.location == new_move.straight.getEnd():
-                                updated_branchPoints.remove(bp)
-                            elif bp.location == new_move.curve.location:
-                                updated_branchPoints.remove(bp)
-                        elif new_move.type == CURVE:
-                            if bp.location == new_move.straight.location:
-                                updated_branchPoints.remove(bp)
-                            elif bp.location == new_move.curve.getEnd():
-                                updated_branchPoints.remove(bp)
-                    else:
-                        if bp.location == new_move.getEnd():
-                            # if newpiece end lands on a bp remove it
-                            updated_branchPoints.remove(bp)
-
-                for bp in new_branchPoints:
-                    if bp not in updated_branchPoints:
-                        updated_branchPoints.append(bp)
-                updated_branchPoints.remove(branchingPoint)
-
-                # create a new state with updated information and append to nodes children
-                new_state = MCTSNode(new_pieces, new_move, updated_branchPoints, parent=node)
-                node.children.append(new_state)
-        
-        return node
+        node.children.append(child)
+        return child
 
 
     @staticmethod
@@ -248,10 +153,10 @@ class MCTS:
             # print("start piece generation using bp ------------------------------------------------")
             for bp in branchPoints:
                 # print("for branching point: ", bp)
-                for (move, bps) in next_moves(bp, pieces_left, track):
+                for action in next_moves(bp, pieces_left, track):
                     # print(move)
                     # print(bps)
-                    possible_moves.append((bp, move, bps))
+                    possible_moves.append((bp, action.piece, action.branchPoints))
                 # print()
 
             # print("end of piece generation ----------------------------------------------\n")

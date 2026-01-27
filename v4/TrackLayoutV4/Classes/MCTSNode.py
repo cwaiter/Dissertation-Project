@@ -1,5 +1,6 @@
 # MCTS class and MCTS node taken from Aditya Singh Rana project and adapted
 import math
+from TrackLayoutV4.Classes.Action import Action
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.BranchPoint import BranchPoint
@@ -15,6 +16,7 @@ class MCTSNode:
         self.unobservedVisits = 0
         self.wins = 0
         self.node_id = str(uuid.uuid4())
+        self.untried_actions: list[Action] = []
 
         if piece is None or parent is None:
             self.level = 0
@@ -53,44 +55,32 @@ class MCTSNode:
 
     def is_terminal_node(self) -> bool:
         from TrackLayoutV4.track_layout_v4 import next_moves
-        from TrackLayoutV4.Classes.MCTS import MCTS
 
-        # if the node is terminal it is not the root node (unless there are no pieces)
-        if self == MCTS.root and len(self.pieces_left) > 0:
-            return False
-        elif self == MCTS.root:
-            return True
-        # if there are no more branching points then node is terminal
-        if self.branchPoints == [] or self.branchPoints is None:
-            return True
-        # if all pieces are used then it is terminal
-        if self.pieces_left == []:
-            return True
-
-        #get list of next possible moves
+        #Get list of next possible moves
         current_track = []
         if self.piece:
             current_track = self.getTrackSoFar() + [self.piece]
-        next_possible_moves = []
-        for bp in self.branchPoints:
-            next_possible_moves += next_moves(bp, self.pieces_left, current_track)
-
-        # terminal if we run out of moves or there are no possible next moves
-        if len(next_possible_moves) > 0:
+        
+        if self.branchPoints is None:
             return False
-        else:
+        
+        if len(self.branchPoints) == 0:
             return True
+        
+        #Check if any branch point has possible moves
+        for bp in self.branchPoints:
+            if next_moves(bp, self.pieces_left, current_track):
+                return False
+        
+        return True
 
     def is_fully_expanded(self) -> bool:
-        from TrackLayoutV4.track_layout_v4 import next_moves
-        from TrackLayoutV4.Classes.MCTS import MCTS
-
         # if the node is terminal it cannot be expanded
         if self.is_terminal_node():
             return True
-
-        #Our expansion adds all possible children at once, so if there are any children, it is fully expanded
-        if self.children != []:
+        
+        #If there are children and no untried actions, it is fully expanded
+        if self.children != [] and len(self.untried_actions) == 0:
             return True
         
         return False
