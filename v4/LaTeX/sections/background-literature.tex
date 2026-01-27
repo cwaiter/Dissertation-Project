@@ -1,12 +1,108 @@
 \section{Background Literature}\label{backg}
 
-This section should provide the grounding for your project. You will be able to refer back to this in Section \ref{process}, where you report on design decisions and methodology.
+% This section should provide the grounding for your project. You will be able to refer back to this in Section \ref{process}, where you report on design decisions and 
+% methodology.
 
-There should be a strong link to your research questions (for project types 2 and 3). There will be a strong link to the software design decisions for project type 1.
+% There should be a strong link to your research questions (for project types 2 and 3). There will be a strong link to the software design decisions for project type 1.
 
-Don't just include a paragraph for each paper you read. Synthesize it and create a story line. 
+% Don't just include a paragraph for each paper you read. Synthesize it and create a story line. 
 
-Review between 5 and 10 authoritative sources. For research based projects, some of these should be from peer-reviewed journals or conferences. 
+% Review between 5 and 10 authoritative sources. For research based projects, some of these should be from peer-reviewed journals or conferences. 
 
-This section will reference literature like this \cite{turing1950computing}. Sloppy referencing will (1) take time and effort, and (2) lose you marks if you don't do it.
+% This section will reference literature like this \cite{turing1950computing}. Sloppy referencing will (1) take time and effort, and (2) lose you marks if you don't do it.
 
+\subsection{History of Monte Carlo Tree Search}
+The Monte Carlo Method, which MCTS is based upon, was created by Nicholas Metropolis and Stanisław Ulam in 1949 \cite{MetropolisUlam1949-MonteCarlo}.
+The method is based fundamentally on the Law of Large Numbers. This states that the result obtained from a large number of independent random samples tends toward the mean \cite{Dekking2005-IntroStats}. 
+Take the game of solitaire for example. The aim of the game is to organise the cards from a 52 card deck into piles of their suits, in descending order from top to bottom. Calculating the exact odds of winning 
+a game from a randomly shuffled deck is infeasible, as there are 52! ($\approx 8.07 \times 10^{67}$) possible outcomes. This is impossible for even modern computers to process, never mind 1949's computers. 
+This was the problem that faced Ulam, and he came up with the Monte Carlo Method to solve this. His insight was to use the Law of Large Numbers to approximate the true odds of winning, without having to check 
+every permutation. A random sample, in this case a dealt deck, is taken and then played out that hand until either completion or defeat. This is then repeated say 10,000 times. Dividing the number of wins by 
+the total number of games gives the approximate odds. Through the Law of Large Numbers, increasing the samples taken increases the confidence that the value is close to the true value. (33.0\% over 2,898,974
+games of the most popular variant of solitaire \cite{Taparia2023-cg}).
+
+The name "Monte Carlo Method" was a suggestion from Metropolis, as Ulam often mentioned his uncle frequently asked for money from relatives because he "just had to go to Monte Carlo" \cite{Metropolis1987-Beginning}. 
+
+R{\'e}mi Coulom proposed using the Monte Carlo Method in tree searching for improving programs that play the ancient board game go \cite{Coulom2007-MCTS}. There are 4 steps in the MCTS Algorithm: 
+
+\subsubsection{Selection}
+In this step, the algorithm starts at the root node. It then chooses child nodes until it reaches a leaf node. A leaf node is a node which has not been simulated before. There is a central issue in this step,
+how does the algorithm choose the most promising child nodes to select? If it only chooses to exploit the nodes with the highest score, then it can get stuck in branches that had promising beginnings, but ultimately
+lead to sub optimal results. On the other hand, the algorithm can choose to focus on exploring nodes on the tree that are less frequently chosen. This would then lead a large amount of processing time being 
+wasted on branches that are unlikely to be valuable.
+
+This problem of balancing exploitation and exploration was faced by Levente Kocsis and Csaba Szepesv{\'a}ri, so they came up with the UCT (Upper Confidence bounds applied to Trees) algorithm 
+\cite{Kocsis2006-BanditMonteCarlo}. This algorithm is based on the UCB1 (Upper Confidence Bound 1) algorithm developed by Peter Auer, Nicol`{o} Cesa-Bianchi, and Paul Fischer in 2002 \cite{Auer2002-ac}. 
+The UCB1 algorithm is: 
+\begin{equation}
+	selected_{node} = \arg\max\left(X_{node} + \sqrt{\frac{2 \ln N}{n_{node}}}\right)
+\end{equation}
+
+Where: \\
+$X_{node}$ is the average reward of the node,\\
+$N$ is the total number of times the algorithm has run,\\
+$n_{node}$ is the total number of visits to this node\\
+Using the above, the child node with the highest UCB1 value is chosen, and the process is repeated for all successive child nodes.\\
+The UCT algorithm is very similar to UCB1, as it is just an application specific variant of UBC1 \cite{Kocsis2006-BanditMonteCarlo}. Firstly $X_{node}$ is expanded to include terms for the total number of wins, 
+$W_{node}$, and the total number of games, $n_{node}$. Then $N$ is replaced with $N_{parent}$, which is the number of times the parent node has been visited. Finally a multiplier, $c$ is added which balances the exploitation and exploration. In the standard
+UCT algorithm, this is $\sqrt{2}$. This is taken by factoring out the 2 from UCB1. As a result, the UCT algorithm is: 
+\begin{equation}
+	selected_{node} = \arg\max\left(\frac{W_{node}}{n_{node}} + c \sqrt{\frac{\ln N_{parent}}{n_{node}}}\right)
+\end{equation}
+
+The left side of the equation is the exploitation pressure. This is the term that makes the algorithm favour nodes with higher observed rewards.
+\begin{equation}
+    exploitation = \frac{W_{node}}{n_{node}}
+\end{equation}
+
+The right side is the exploration pressure. This makes the algorithm favour nodes that have been visited less often, and therefore its value is still uncertain. The numerator is the $parent$ exploitation 
+pressure, and the denominator is the $node$ exploitation pressure.
+\begin{equation}
+	exploration = \sqrt{\frac{\ln N_{parent}}{n_{node}}}
+\end{equation}
+
+\subsubsection{Expansion}
+Once the algorithm has selected a leaf node, it checks to see if this node is a terminal state. A terminal state is when there are no more states available (e.g. checkmate in chess or both players passing on their
+moves in go). If this is the case, then the algorithm skips to the backpropagation step. Typically, only one new node is added in the expansion step. Therefore this node is then used for the next step. 
+It is also possible to generate multiple new child nodes. In this case, there a few methods to handle the new nodes:
+\begin{itemize}
+	\item Perform a simulation (also called a rollout) on all newly created child nodes.
+	\item Choose the most promising node with a heuristic. A heuristic is an approximation of a given states expected value. It is focused on speed first, so it usually based on rules of thumb and/or some 
+	simple estimations.
+	\item Choose a node at random.
+\end{itemize}
+
+\subsubsection{Simulation}
+A rollout is then performed on the new node. In the most simple version of MCTS, this involves picking moves at random until the rollout reaches a terminal state. In more complex implementations, a heuristic can
+be used to influence the choice of moves. However, if the heuristic is too complex, it can slow down the simulation and introduce bias.
+
+\subsubsection{Backpropagation}
+The result of the rollout is then backpropagated through the tree. This updates each ancestor node, incrementing the total number of visits and adding to the win counter if the result of the simulation was a win.
+
+The above steps are then repeated a large number of times, allowing the Law of Large Numbers to take effect, giving each node an increasingly accurate estimation of its value \cite{Dekking2005-IntroStats}. One
+major advantage of MCTS is that it is an 'anytime' algorithm, meaning it can be stopped at any time, returning the best branch that is has explored up until that point. However, stopping the algorithm before 
+sufficient number of iterations have been completed can produce suboptimal results. 
+
+\subsection{Existing MCTS model railway generator}
+As mentioned in the Aims and Objectives section above, this is a continuation of Alfred Quinn's bachelors project from last year \cite{Quinn2024-Dissertation}. The dissertation was very informative and helped 
+greatly to understand the intricacies of MCTS and the existing generator. As a result, most of the improvements will be focused on the actual implementation of the generator itself, as opposed to the methodology
+behind it. \\
+The structure of the code was unintuitive. The majority of the logic was contained within two Python files, with them reaching over 1300 and 1600 lines respectively. This made just running the generator challenging.
+Each file contained many classes within them, further adding to the complexity of debugging. There was also no use of modules, meaning the required functioned were imported directly, further complicating the codebase.
+Comments were also a common source of confusion. Some were admittedly helpful in understanding the code, but many were just commented out code that should have been removed. It was hard to tell what was just 
+vestigial code, and what was useful but temporarily removed. There was also no docstrings, or even type hints in the function signatures. This again made understanding the codebase difficult, as it sometimes 
+required tracing a call 3 or 4 levels up to find out the datatype that was being passed in. \\
+Required packages were not being automatically installed when the program was built, they were just added to a "README.txt" file. This text file was not obvious, so the generator repeatedly failed to build. 
+There was a "README.md" file, where this should have been documented, but this was just the GitLab default when setting up a repository.\\
+Once the generator built and ran, it was immediately obvious that it was very slow. It took $\approx$16 seconds to generate a relatively small track. The code itself was reasonably optimised, but it was 
+entirely sequential, hurting performance.
+
+In summary:
+\begin{itemize}
+	\item This project is based on an existing MCTS track generator with solid methodology, however the technical implementation leaves something to be desired.
+	\item The code structure was hard to navigate, due to most of the logic being contained within only two large files, both containing many classes.
+	\item Some helpful comments were present, but most provided no value and should have been removed. Some made the code more complicated to understand.
+	\item Other than the aforementioned comments, documentation was non-existent.
+	\item There was no automatic dependency management.
+	\item Lack of performance makes the generator difficult to use.
+\end{itemize}
