@@ -1,10 +1,11 @@
 from collections import defaultdict
-import copy
 import math
+from platform import node
 import random
 from typing import Sequence
 import networkx as nx
 from multiprocessing import Queue
+import time
 
 from TrackLayoutV4.Classes.BranchPoint import BranchPoint
 from TrackLayoutV4.Classes.Junction import Junction
@@ -12,13 +13,14 @@ from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.MCTSNode import MCTSNode
 from TrackLayoutV4.Classes.Workers.SimulationWorker import SimulationWorker
 from TrackLayoutV4.Classes.Workers.ExpansionWorker import ExpansionWorker
+from TrackLayoutV4.Classes.Workers.WorkerPool import WorkerPool
 
 class MCTS:
     PROCESS_COUNT = 2
     Cval=math.sqrt(2)
-    Tmult=49
-    Bmult=30
-    Lmult=21
+    track_multiplier=49
+    branch_multiplier=30
+    loop_multiplier=21
     root: MCTSNode
     pieces: list[str]
     max_length: float = 0
@@ -27,17 +29,17 @@ class MCTS:
     in_flight_simulations: dict[str, MCTSNode] = {}
 
     @staticmethod
-    def build_values(pieces: list[str], Cval=math.sqrt(2), trackMultiplier=49, branchMultiplier=30, loopMultiplier=21):
+    def build_values(pieces: list[str], Cval=2, track_multiplier=39, branch_multiplier=31, loop_multiplier=30) -> None:
         MCTS.Cval = Cval
-        MCTS.Tmult = trackMultiplier
-        MCTS.Bmult = branchMultiplier
-        MCTS.Lmult = loopMultiplier
+        MCTS.track_multiplier = track_multiplier
+        MCTS.branch_multiplier = branch_multiplier
+        MCTS.loop_multiplier = loop_multiplier
         MCTS.root = MCTSNode(pieces, None)        
         MCTS.pieces = pieces
         MCTS.root.pieces_left = pieces.copy()
 
     @staticmethod
-    def search(iterations=5000) -> None:
+    def search(iterations=2000) -> None:
         """
         WU-UCT Algorithm Pseudocode from the paper:
         Input: environment emulator E, root tree node sroot, maximum simulation step Tmax, maximum simulation
@@ -70,12 +72,19 @@ class MCTS:
             t ← t + 1
         end while
         """
-        expansion_worker = ExpansionWorker(MCTS.expansion)
-        simulation_worker = SimulationWorker(MCTS.simulation, [MCTS.pieces, (MCTS.Cval, MCTS.Tmult, MCTS.Bmult, MCTS.Lmult), False])
+        # Create worker pools with multiple workers
+        num_expansion_workers = 2
+        num_simulation_workers = 5
+        
+        expansion_worker = WorkerPool(ExpansionWorker, num_expansion_workers, MCTS.expansion, None)
+        simulation_worker = WorkerPool(SimulationWorker, num_simulation_workers, MCTS.simulation, [MCTS.pieces, (MCTS.Cval, MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier), False])
 
         completed_simulations = 0
         pending_simulations = 0
-        
+        expansion_nodes_map = {}
+
+        start_time = time.time()
+
         for iteration in range(iterations):
             # Selection Step
             node = MCTS.selection(MCTS.root)
@@ -85,23 +94,9 @@ class MCTS:
 
             # Expansion/Simulation Step
             if not node.is_fully_expanded():
-                copied_node = copy.copy(node)
-                expansion_worker.add_task(copied_node, str(iteration))
-                
-                # Wait for expansion to complete
-                result = expansion_worker.get_result()
-                new_child_node: MCTSNode = result["node"]
-                returned_task_id = result["task_id"]
-                new_child_node.parent = node
-                node.children.append(new_child_node)
-                new_child_node.path = node.path + [node.children.index(new_child_node)]
-                
-                # Add simulation task for the newly expanded node
-                simulation_worker.add_task(new_child_node, returned_task_id)
-                new_child_node.incomplete_update()
-                pending_simulations += 1  
+                expansion_nodes_map[str(iteration)] = node.path
+                expansion_worker.add_task(node, str(iteration))
             else:
-                # Node is fully expanded
                 if not node.is_terminal_node():
                     simulation_worker.add_task(node, str(iteration))
                     node.incomplete_update()
@@ -110,10 +105,40 @@ class MCTS:
                     node.complete_update(0.0)
                     completed_simulations += 1
 
-            # Check for completed simulations
-            if simulation_worker.occupied:
-                result = simulation_worker.get_result()
-                simulated_node: MCTSNode = result["node"]
+            if expansion_worker.occupied:
+                result = expansion_worker.get_result()
+                expansion_result = result["result"]
+                returned_task_id = result["task_id"]
+
+                new_child_node: MCTSNode = expansion_result["child"]
+                if new_child_node is None:
+                    continue
+
+                expanded_parent: MCTSNode = expansion_result["parent"]
+
+                # Find the real parent using the stored path
+                real_parent = MCTS.root
+                parent_path = expansion_nodes_map.pop(returned_task_id)
+                for index in parent_path:
+                    real_parent = real_parent.children[index]
+
+                # Sync the parent's state
+                real_parent.untried_actions = expanded_parent.untried_actions
+                real_parent.children.append(new_child_node)
+                new_child_node.parent = real_parent
+                new_child_node.path = real_parent.path + [len(real_parent.children) - 1]
+
+                # Add simulation task for the newly expanded node
+                simulation_worker.add_task(new_child_node, returned_task_id)
+                new_child_node.incomplete_update()
+                pending_simulations += 1
+
+            # Process completed simulations without blocking
+            while True:
+                result = simulation_worker.try_get_result()
+                if result is None:
+                    break
+                simulated_node: MCTSNode = result["result"]
                 real_node = MCTS.root
                 for index in simulated_node.path:
                     real_node = real_node.children[index]
@@ -122,13 +147,17 @@ class MCTS:
                 pending_simulations -= 1
 
             if iteration % (iterations // 10) == 0:
-                print(f"Iteration {iteration+1}/{iterations} complete. Completed simulations: {completed_simulations}, Pending: {pending_simulations}")
+                current_time = time.time()
+                elapsed_time = current_time - start_time
+                fraction_complete = (iteration / iterations)
+                time_left = (elapsed_time / fraction_complete) - elapsed_time if fraction_complete > 0 else 0
+                print(f"Iteration {iteration}/{iterations} ({fraction_complete * 100}%) complete. Est time remaining: {time_left:.0f}s. Completed simulations: {completed_simulations}")
 
         #Process any remaining simulation results
         print(f"Processing remaining simulations. Pending: {pending_simulations}")
         while pending_simulations > 0:
             result = simulation_worker.get_result()
-            simulated_node: MCTSNode = result["node"]
+            simulated_node: MCTSNode = result["result"]
             real_node = MCTS.root
             for index in simulated_node.path:
                 real_node = real_node.children[index]
@@ -140,7 +169,7 @@ class MCTS:
 
         print("Search complete. Root rewards and visits:")
         print(f"Rewards: {MCTS.root.reward}, Visits: {MCTS.root.visits}")
-        
+        MCTS.root.write_tree_to_json()
         expansion_worker.shutdown()
         simulation_worker.shutdown()
 
@@ -154,11 +183,11 @@ class MCTS:
         return node
 
     @staticmethod
-    def expansion(node: MCTSNode) -> MCTSNode:
+    def expansion(node: MCTSNode) -> dict:
         from TrackLayoutV4.track_layout_v4 import next_moves, JUNCTION
         
         if node.is_terminal_node():
-            return node
+            return {"parent": node, "child": None}
 
         current_track = []
         if node.piece is not None:
@@ -185,8 +214,9 @@ class MCTS:
             new_pieces.remove(new_move.type)
 
         child = MCTSNode(new_pieces, new_move, updated_branchPoints, parent=node)
-
-        return child
+        node.children.append(child)
+        child.path = node.path + [node.children.index(child)]
+        return {"parent": node, "child": child}
 
 
     @staticmethod
@@ -439,9 +469,9 @@ class MCTS:
         if config:
             _, trackMultiplier, branchMultiplier, loopMultiplier = config
         else:
-            trackMultiplier = MCTS.Tmult
-            branchMultiplier = MCTS.Bmult
-            loopMultiplier = MCTS.Lmult
+            trackMultiplier = MCTS.track_multiplier
+            branchMultiplier = MCTS.branch_multiplier
+            loopMultiplier = MCTS.loop_multiplier
         score += trackPercentage * trackMultiplier
         score += branchPercentage * branchMultiplier
         score += loopPercentage * loopMultiplier
@@ -490,8 +520,8 @@ class MCTS:
         while node:
 
             for child in node.children:
-                if child.unobservedVisits > max_reward:
-                    max_reward = child.unobservedVisits
+                if child.visits > max_reward:
+                    max_reward = child.visits
                     best_node = child
 
             if best_node: 

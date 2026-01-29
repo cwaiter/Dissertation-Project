@@ -7,5 +7,5 @@ from TrackLayoutV4.Classes.Workers.Worker import Worker
 
 
 class SimulationWorker(Worker):
-    def __init__(self, action: Callable[[list[str], tuple[float, float, float, float], bool], MCTSNode], parameters: list = [[list[str], tuple[float, float, float, float], bool]]):
-        super().__init__(action, parameters, "Simulation")
+    def __init__(self, input_queue: Queue, output_queue: Queue, action: Callable[[list[str], tuple[float, float, float, float], bool], MCTSNode], parameters: list = [[list[str], tuple[float, float, float, float], bool]]):
+        super().__init__(input_queue, output_queue, action, parameters, "Simulation")

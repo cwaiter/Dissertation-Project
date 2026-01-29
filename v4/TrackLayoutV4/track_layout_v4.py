@@ -629,8 +629,8 @@ def main():
         just_pieces.append(piece.piece)
 
 
-    print_track(just_pieces)
-    print(MCTS.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
+    # print_track(just_pieces)
+    # print(MCTS.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
     show_track(just_pieces)
 
 if __name__ == "__main__":

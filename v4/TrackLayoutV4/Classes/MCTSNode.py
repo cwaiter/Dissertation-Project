@@ -1,5 +1,6 @@
 # MCTS class and MCTS node taken from Aditya Singh Rana project and adapted
 import math
+import json
 from TrackLayoutV4.Classes.Action import Action
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
@@ -80,8 +81,9 @@ class MCTSNode:
         if self.is_terminal_node():
             return True
         
-        #If there are children and no untried actions, it is fully expanded
-        if self.children != [] and len(self.untried_actions) == 0:
+        # A node is fully expanded if it has children AND all actions have been tried
+        # (untried_actions is empty AND we've generated actions before)
+        if len(self.children) > 0 and len(self.untried_actions) == 0:
             return True
         
         return False
@@ -110,25 +112,33 @@ class MCTSNode:
             current_node = current_node.parent
         return current_node
 
+    def node_to_dict(self) -> dict:
+        """Convert node to dict with all properties."""
+        return {
+            "node_id": self.node_id,
+            "level": self.level,
+            "piece": str(self.piece) if self.piece else None,
+            "visits": self.visits,
+            "unobserved": self.unobservedVisits,
+            "reward": self.reward,
+            "pieces_left": self.pieces_left,
+            "branch_points": str(self.branchPoints) if self.branchPoints else None,
+            "num_untried_actions": len(self.untried_actions),
+            "num_children": len(self.children),
+            "path": self.path,
+            "children": [child.node_to_dict() for child in self.children]
+        }
+
+    def write_tree_to_json(self) -> None:
+        """Write all nodes in the tree to a JSON file with hierarchical structure."""
+        root = self.get_root_node()
+        tree_data = root.node_to_dict()
+        
+        with open("tree.json", "w") as f:
+            json.dump(tree_data, f, indent=2)
+
     def __str__(self):
-        # ppiece = None
-        # if self.parent is not None and self.parent.piece is not None:
-        #     ppiece = self.parent.piece
-        # elif self.parent is not None:
-        #     ppiece = "no piece"
-
-        # child_pieces = "["
-        # if self.children:
-            
-        #     for child in self.children:
-        #         child_pieces += str(child.piece) + ",\n"
-
-        #     child_pieces = child_pieces[:-2] + "]"
-        # else:
-        #     child_pieces += "]"
-
-        # return f"Level {self.level} - {self.piece} \npieces left: {self.pieces_left}, \n{self.branchPoints}, \nParent: {ppiece}, \nChildren: {child_pieces}, \nVisits: {self.unobservedVisits}, \nWins: {self.wins}\n"
-        return f"Node ID: {self.node_id}, Level: {self.level}, Piece: {self.piece}, Visits: {self.unobservedVisits}, Reward: {self.reward}"
+        return json.dumps(self.node_to_dict(), indent=2)
     
     def __repr__(self):
         return self.__str__()
@@ -142,7 +152,8 @@ class MCTSNode:
 
     def complete_update(self, reward: float):
         """Complete update tracks the observed samples (Algorithm 3 in the WU-UCT paper)"""
-        self.unobservedVisits -= 1
+        if self.unobservedVisits > 0:
+            self.unobservedVisits -= 1
         self.visits += 1
         self.reward += reward
 
