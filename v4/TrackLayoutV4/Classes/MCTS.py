@@ -73,7 +73,7 @@ class MCTS:
         end while
         """
         # Create worker pools with multiple workers
-        num_expansion_workers = 2
+        num_expansion_workers = 5
         num_simulation_workers = 5
         
         expansion_worker = WorkerPool(ExpansionWorker, num_expansion_workers, MCTS.expansion, None)
@@ -104,47 +104,52 @@ class MCTS:
                 else:
                     node.complete_update(0.0)
                     completed_simulations += 1
+            
+            # Process completed expansions (batch process to reduce IPC overhead)
+            if expansion_worker.fully_occupied:
+                results = expansion_worker.batch_get_results()
+                
+                for result in results:
+                    expansion_result = result["result"]
+                    returned_task_id = result["task_id"]
 
-            if expansion_worker.occupied:
-                result = expansion_worker.get_result()
-                expansion_result = result["result"]
-                returned_task_id = result["task_id"]
+                    new_child_node: MCTSNode = expansion_result["child"]
+                    if new_child_node is None:
+                        continue
 
-                new_child_node: MCTSNode = expansion_result["child"]
-                if new_child_node is None:
-                    continue
+                    expanded_parent: MCTSNode = expansion_result["parent"]
 
-                expanded_parent: MCTSNode = expansion_result["parent"]
+                    # Find the real parent using the stored path
+                    real_parent = MCTS.root
+                    parent_path = expansion_nodes_map.pop(returned_task_id)
+                    for index in parent_path:
+                        real_parent = real_parent.children[index]
 
-                # Find the real parent using the stored path
-                real_parent = MCTS.root
-                parent_path = expansion_nodes_map.pop(returned_task_id)
-                for index in parent_path:
-                    real_parent = real_parent.children[index]
+                    # Sync the parent's state
+                    real_parent.untried_actions = expanded_parent.untried_actions
+                    real_parent.children.append(new_child_node)
+                    new_child_node.parent = real_parent
+                    new_child_node.path = real_parent.path + [len(real_parent.children) - 1]
 
-                # Sync the parent's state
-                real_parent.untried_actions = expanded_parent.untried_actions
-                real_parent.children.append(new_child_node)
-                new_child_node.parent = real_parent
-                new_child_node.path = real_parent.path + [len(real_parent.children) - 1]
+                    # Add simulation task for the newly expanded node
+                    simulation_worker.add_task(new_child_node, returned_task_id)
+                    new_child_node.incomplete_update()
+                    pending_simulations += 1
 
-                # Add simulation task for the newly expanded node
-                simulation_worker.add_task(new_child_node, returned_task_id)
-                new_child_node.incomplete_update()
-                pending_simulations += 1
-
-            # Process completed simulations without blocking
-            while True:
-                result = simulation_worker.try_get_result()
-                if result is None:
-                    break
-                simulated_node: MCTSNode = result["result"]
-                real_node = MCTS.root
-                for index in simulated_node.path:
-                    real_node = real_node.children[index]
-                real_node.complete_update(simulated_node.reward)
-                completed_simulations += 1
-                pending_simulations -= 1
+            # Process completed simulations (batch process to reduce IPC overhead)
+            if simulation_worker.fully_occupied:
+                results = simulation_worker.batch_get_results()
+                
+                for result in results:
+                    if result is None:
+                        break
+                    simulated_node: MCTSNode = result["result"]
+                    real_node = MCTS.root
+                    for index in simulated_node.path:
+                        real_node = real_node.children[index]
+                    real_node.complete_update(simulated_node.reward)
+                    completed_simulations += 1
+                    pending_simulations -= 1
 
             if iteration % (iterations // 10) == 0:
                 current_time = time.time()
@@ -156,12 +161,15 @@ class MCTS:
         #Process any remaining simulation results
         print(f"Processing remaining simulations. Pending: {pending_simulations}")
         while pending_simulations > 0:
-            result = simulation_worker.get_result()
-            simulated_node: MCTSNode = result["result"]
-            real_node = MCTS.root
-            for index in simulated_node.path:
-                real_node = real_node.children[index]
-            real_node.complete_update(simulated_node.reward)
+            results = simulation_worker.batch_get_results()
+            for result in results:
+                if result is None:
+                    break
+                simulated_node: MCTSNode = result["result"]
+                real_node = MCTS.root
+                for index in simulated_node.path:
+                    real_node = real_node.children[index]
+                real_node.complete_update(simulated_node.reward)
             completed_simulations += 1
             pending_simulations -= 1
             if pending_simulations % (iterations // 10) == 0 or pending_simulations < 10:
@@ -223,11 +231,6 @@ class MCTS:
     def simulation(node: MCTSNode, root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, show: bool = False) -> MCTSNode:
         from TrackLayoutV4.track_layout_v4 import show_track, next_moves, print_track, JUNCTION
 
-        #Update the unobserved visits, as in the WU-UCT paper
-        node.unobservedVisits += 1
-
-        #print("simulate")
-
         # enhance simulation policy
         track: list[TrackPiece | Junction] = node.getTrackSoFar()
 
@@ -241,44 +244,25 @@ class MCTS:
         
         track.append(current_piece)
 
-        # print("start sim")
-        # print(pieces_left)
-
         while len(pieces_left) > 0:
 
             # if there are no branching points break (its a leaf node)
             if branchPoints == []:
                 # print("no more branching points!")
                 break
-            # possible_moves = [(branching_point, new_move, new_branchPoints)]
-            possible_moves: list[tuple[BranchPoint, TrackPiece | Junction, list[BranchPoint]]] = []
-            # print("start piece generation using bp ------------------------------------------------")
-            for bp in branchPoints:
-                # print("for branching point: ", bp)
-                for action in next_moves(bp, pieces_left, track):
-                    # print(move)
-                    # print(bps)
-                    possible_moves.append((bp, action.piece, action.branchPoints))
-                # print()
 
-            # print("end of piece generation ----------------------------------------------\n")
+            possible_moves: list[tuple[BranchPoint, TrackPiece | Junction, list[BranchPoint]]] = []
+            
+            for bp in branchPoints:
+                for action in next_moves(bp, pieces_left, track):
+                    possible_moves.append((bp, action.piece, action.branchPoints))
 
             # if there are no more possible moves then return
             if possible_moves == []:
-                # print("no more possible moves!")
                 break
 
             # choose a random move from set of created moves
             (branchingPoint, chosen_move, new_branchPoints) = random.choice(possible_moves)
-
-            # some calculations 
-            # for i in range(len(possible_moves)):
-            #     print("move: ")
-            #     print(possible_moves[i])
-            #     print("every other move")
-            #     for bp, move, newbp in possible_moves[0:i] + possible_moves[i+1:len(possible_moves)]:
-            #         print(move)
-            #     print()
 
             # if more than half the moves are used start taking the move that minimises the distance between branch points
             if len(pieces_left) <= (len(node.parent.pieces_left)/2):
@@ -286,25 +270,24 @@ class MCTS:
                 moves_with_scores: list[tuple[BranchPoint, float, tuple[BranchPoint, TrackPiece | Junction, list[BranchPoint]]]] = []
 
                 for bp in branchPoints:
-                    # print("branchpoint: ")
-                    # print(bp)
-                    # print("possible moves: ")
                     for moveBp, move, moveNewBps in possible_moves:
                         # if the move isn't branching off current branch point
-                        if moveBp != bp:
+                        if moveBp == bp:
+                            continue
 
-                            # calculate the manhatten distance from the ends created
-                            for end in moveNewBps:
-                                score = math.dist(bp.location, end.location)
+                        # calculate the manhatten distance from the ends created
+                        for end in moveNewBps:
+                            score = math.dist(bp.location, end.location)
 
-                                if len(moves_with_scores) == 0:
-                                    moves_with_scores.append((bp, score, (moveBp, move, moveNewBps)))
-                                else:
-                                    for i in range(len(moves_with_scores)):
-                                        # if the score is < than the score in the list insert it
-                                        if score < moves_with_scores[i][1]:
-                                            moves_with_scores.insert(i, (bp, score, (moveBp, move, moveNewBps)))
-                                            break
+                            if len(moves_with_scores) == 0:
+                                moves_with_scores.append((bp, score, (moveBp, move, moveNewBps)))
+                                continue
+
+                            for i in range(len(moves_with_scores)):
+                                # if the score is < than the score in the list insert it
+                                if score < moves_with_scores[i][1]:
+                                    moves_with_scores.insert(i, (bp, score, (moveBp, move, moveNewBps)))
+                                    break
 
                 if len(moves_with_scores) != 0:
                     # choose the move with the lowest score
@@ -338,14 +321,6 @@ class MCTS:
                     print((branchingPoint, chosen_move, new_branchPoints))
                     print()
 
-                
-                
-
-            # print("chosen: ")
-            # print("branchPoint: ", branchingPoint)
-            # print(chosen_move)
-            # print("new branchpoints: ", new_branchPoints)
-
             # remove the chosen move type from the list of pieces and add it to the track
             if isinstance(chosen_move, Junction):
                 pieces_left.remove(JUNCTION)
@@ -357,8 +332,6 @@ class MCTS:
             # remove the used branch point and add the newly created ones
             branchPoints.remove(branchingPoint)
             branchPoints += new_branchPoints
-            # print("new number of branchpoints: ", len(branchPoints))
-            # print("pieces left: ", pieces_left, "\n")
 
         if show:
             print_track(track)
@@ -371,7 +344,6 @@ class MCTS:
         node.reward += MCTS.evaluate_track(track, root_pieces, config, branchPoints)
         return node
     
-
     @staticmethod
     def evaluate_track(track: Sequence[TrackPiece | Junction], root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, branchPoints=None, verbose: bool = False) -> float:
         from TrackLayoutV4.track_layout_v4 import JUNCTION

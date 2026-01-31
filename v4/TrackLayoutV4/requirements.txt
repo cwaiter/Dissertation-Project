@@ -2,3 +2,4 @@ NetworkX
 matplotlib
 numpy
 snakeviz
+yappi

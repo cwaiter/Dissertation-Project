@@ -38,9 +38,27 @@ class WorkerPool:
         self.active_count -= 1
         return result
     
+    def batch_get_results(self, max_results: int = None) -> list:
+        results = []
+        limit = max_results if max_results is not None else self.active_count
+        
+        for _ in range(limit):
+            if self.active_count == 0:
+                break
+            result = self.output_queue.get()
+            results.append(result)
+            self.active_count -= 1
+        
+        return results
+    
     @property
-    def occupied(self) -> bool:
-        return self.active_count > 0
+    def fully_occupied(self) -> bool:
+        return self.active_count == self.num_workers
+    
+    @property
+    def has_results(self) -> bool:
+        """Check if there are results available without blocking."""
+        return not self.output_queue.empty()
     
     def shutdown(self) -> None:
         for _ in range(self.num_workers):

@@ -1,13 +1,15 @@
+import cProfile
 import matplotlib.pyplot as plt
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Circle
+import yappi
 
 from TrackLayoutV4.Classes.Action import Action
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.BranchPoint import BranchPoint
 from TrackLayoutV4.Classes.MCTS import MCTS
-from TrackLayoutV4.track_display_utilities import add, doIntersect, flip, isHorizontal, sub, translate, translateV
+from TrackLayoutV4.track_display_utilities import add, do_bounding_boxes_intersect, doIntersect, flip, isHorizontal, sub, translate, translateV
 
 
 # constants
@@ -191,6 +193,9 @@ def checkClipping(new_piece: TrackPiece | Junction, track_piece: TrackPiece | Ju
     p1, q1 = new_piece.location, new_piece.getEnd()
     # collect the points for the track piece (start, end)
     p2, q2 = track_piece.location, track_piece.getEnd()
+
+    if not do_bounding_boxes_intersect(new_piece.get_bounding_box(), track_piece.get_bounding_box()):
+        return False  # Can't intersect
 
     # if the track intersects check for a valid connection
     if doIntersect(p1, q1, p2, q2):
@@ -585,6 +590,8 @@ def print_track(track: list):
     ### - so far only STRAIGHT and CURVE have been implemented (as constants)
 
 def main():
+    # profiler = cProfile.Profile()
+    # profiler.enable()
     pieces = [
         JUNCTION,
         JUNCTION,
@@ -625,10 +632,12 @@ def main():
     just_pieces = []
     print("track:")
     for piece in best_track:
-        print(piece)
+        #print(piece)
         just_pieces.append(piece.piece)
 
-
+    # profiler.disable()
+    # prof_path = f'TrackLayoutV4/ProfilerResults/Modified/WithBatchingResults-1000Iter.prof'
+    # profiler.dump_stats(prof_path)
     # print_track(just_pieces)
     # print(MCTS.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
     show_track(just_pieces)

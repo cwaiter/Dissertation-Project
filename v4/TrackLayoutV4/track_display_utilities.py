@@ -110,3 +110,7 @@ def doIntersect(p1: tuple[float, float], q1: tuple[float, float], p2: tuple[floa
         return True
     # If none of the cases 
     return False
+
+def do_bounding_boxes_intersect(bounding_box1, bounding_box2) -> bool:
+    """Fast AABB intersection check"""
+    return not (bounding_box1[2] < bounding_box2[0] or bounding_box1[0] > bounding_box2[2] or bounding_box1[3] < bounding_box2[1] or bounding_box1[1] > bounding_box2[3])

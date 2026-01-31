@@ -9,6 +9,7 @@ class TrackPiece:
         self.location = location
         self.length = length
         self.rotation = rotation
+        self._cached_bounding_box = None
 
     def getEnd(self) -> tuple[float, float]:
         # quick function to locate the end point of a track piece
@@ -18,6 +19,16 @@ class TrackPiece:
         raise NotImplementedError(
             f"{self.__class__.__name__} must implement draw()"
         )
+
+    def get_bounding_box(self) -> tuple[float, float, float, float]:
+        """Cache bounding boxes on TrackPiece objects"""
+        if self._cached_bounding_box is None:
+            p1, p2 = self.location, self.getEnd()
+            self._cached_bounding_box = (
+                min(p1[0], p2[0]), min(p1[1], p2[1]),
+                max(p1[0], p2[0]), max(p1[1], p2[1])
+            )
+        return self._cached_bounding_box
 
     def __eq__(self, other):
         if not isinstance(other, TrackPiece):
