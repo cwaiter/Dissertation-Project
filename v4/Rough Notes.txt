@@ -93,3 +93,17 @@ is_terminal_node: 1.84s -> 2.34s
 next_moves: 1.78s -> 2.20s
 The batching optimization reduced IPC blocking time by 31.5 seconds. 
 The main thread now spends far less time waiting on individual Queue.get() calls.
+
+Next up. Pickling is taking up a good 10s.
+Reduce info sent and use shared memory
+Not pickling the children gave a massive speed up
+When it was pickling a node, it was also pickling the entire rest of the tree. 
+Removing children has reduced computation time by 84%
+
+Now that I can actually run more iterations, it is clear MCTSNode.py(is_terminal_node) scales horribly
+1.9646 -> 38.4911 +36.5265s (+1859.2%) for only a 1000% increase in iterations
+7470 -> 219170 calls, 29.34x increase in calls
+
+Caching gave a 93% reduction in time checking terminal nodes: 1.9646 -> 0.1266 -1.8380s ( -93.6%)
+This also helps next_moves (-1.8434s ( -95.0%)) and checkOverlap/checkClipping -1.3153s ( -95.1%)
+Now the UCT calculation is slower: 0.1891 -> 5.5308 +5.3416s (+2824.5%)

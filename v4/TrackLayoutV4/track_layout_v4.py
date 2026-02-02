@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Circle
 import yappi
+import os
 
 from TrackLayoutV4.Classes.Action import Action
 from TrackLayoutV4.Classes.Junction import Junction
@@ -589,9 +590,11 @@ def print_track(track: list):
     ### this is a list of available pieces to choose from 
     ### - so far only STRAIGHT and CURVE have been implemented (as constants)
 
-def main():
-    # profiler = cProfile.Profile()
-    # profiler.enable()
+def main(profiler_file_name: str | None, iterations: int) -> None:
+    if profiler_file_name:
+        profiler = cProfile.Profile()
+        profiler.enable()
+        
     pieces = [
         JUNCTION,
         JUNCTION,
@@ -621,7 +624,7 @@ def main():
     # empty list will crash bc of the show_track function
 
     MCTS.build_values(pieces)
-    MCTS.search()
+    MCTS.search(iterations)
     best_track = MCTS.find_best_track()
 
     if len(best_track) == 0:
@@ -635,12 +638,20 @@ def main():
         #print(piece)
         just_pieces.append(piece.piece)
 
-    # profiler.disable()
-    # prof_path = f'TrackLayoutV4/ProfilerResults/Modified/WithBatchingResults-1000Iter.prof'
-    # profiler.dump_stats(prof_path)
+    if profiler_file_name:
+        profiler.disable()
+        prof_base_path = f'TrackLayoutV4/ProfilerResults/Modified/'
+        
+        # Count existing .prof files and create numbered filename, so we don't overwrite
+        prof_files = [f for f in os.listdir(prof_base_path) if f.endswith('.prof')]
+        count = len(prof_files)
+        prof_filename = f'{count+1}-{profiler_file_name}-{iterations}Iterations.prof'
+        prof_path = os.path.join(prof_base_path, prof_filename)
+        
+        profiler.dump_stats(prof_path)
     # print_track(just_pieces)
     # print(MCTS.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
     show_track(just_pieces)
 
 if __name__ == "__main__":
-    main()
+    main("Test", 1000)

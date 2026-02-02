@@ -39,7 +39,7 @@ class MCTS:
         MCTS.root.pieces_left = pieces.copy()
 
     @staticmethod
-    def search(iterations=2000) -> None:
+    def search(iterations=10000) -> None:
         """
         WU-UCT Algorithm Pseudocode from the paper:
         Input: environment emulator E, root tree node sroot, maximum simulation step Tmax, maximum simulation
@@ -73,8 +73,8 @@ class MCTS:
         end while
         """
         # Create worker pools with multiple workers
-        num_expansion_workers = 5
-        num_simulation_workers = 5
+        num_expansion_workers = 10
+        num_simulation_workers = 10
         
         expansion_worker = WorkerPool(ExpansionWorker, num_expansion_workers, MCTS.expansion, None)
         simulation_worker = WorkerPool(SimulationWorker, num_simulation_workers, MCTS.simulation, [MCTS.pieces, (MCTS.Cval, MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier), False])
@@ -265,7 +265,7 @@ class MCTS:
             (branchingPoint, chosen_move, new_branchPoints) = random.choice(possible_moves)
 
             # if more than half the moves are used start taking the move that minimises the distance between branch points
-            if len(pieces_left) <= (len(node.parent.pieces_left)/2):
+            if node.parent and len(pieces_left) <= (len(node.parent.pieces_left)/2):
 
                 moves_with_scores: list[tuple[BranchPoint, float, tuple[BranchPoint, TrackPiece | Junction, list[BranchPoint]]]] = []
 

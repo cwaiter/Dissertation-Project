@@ -17,8 +17,9 @@ class MCTSNode:
         self.visits = 0
         self.unobservedVisits = 0
         self.reward = 0.0
-        self.node_id = str(uuid.uuid4())
         self.untried_actions: list[Action] = []
+        self._is_terminal = None
+        self._ucb_cache = None
 
         if piece is None or parent is None:
             self.level = 0
@@ -28,10 +29,6 @@ class MCTSNode:
 
     def add_child(self, child_node: "MCTSNode") -> None:
         self.children.append(child_node)
-
-    def update(self, result: float) -> None:
-        self.reward += result
-        self.visits += 1
 
     def getTrackSoFar(self) -> list[TrackPiece | Junction]:
         # takes the current node and collects all track 
@@ -48,15 +45,12 @@ class MCTSNode:
             prev_node = prev_node.parent
 
         return track
-    
-    def backpropagate(self, reward: float) -> None:
-        current_node = self.parent
-        while current_node:
-            current_node.update(reward)
-            current_node = current_node.parent
 
     def is_terminal_node(self) -> bool:
         from TrackLayoutV4.track_layout_v4 import next_moves
+
+        if self._is_terminal is not None:
+            return self._is_terminal
 
         #Get list of next possible moves
         current_track = []
@@ -64,16 +58,20 @@ class MCTSNode:
             current_track = self.getTrackSoFar() + [self.piece]
         
         if self.branchPoints is None:
+            self._is_terminal = False
             return False
         
         if len(self.branchPoints) == 0:
+            self._is_terminal = True
             return True
         
         #Check if any branch point has possible moves
         for bp in self.branchPoints:
             if next_moves(bp, self.pieces_left, current_track):
+                self._is_terminal = False
                 return False
         
+        self._is_terminal = True
         return True
 
     def is_fully_expanded(self) -> bool:
@@ -89,10 +87,20 @@ class MCTSNode:
         return False
         
     def ucb_select(self) -> "MCTSNode":
-        return max(self.children, key=lambda c: c.ucb_calc())
+        best_child = None
+        best_ucb = -float('inf')
+        for child in self.children:
+            ucb = child.ucb_calc()
+            if ucb > best_ucb:
+                best_ucb = ucb
+                best_child = child
+        return best_child
 
     ## this was adapted from the 310 lecture slides
     def ucb_calc(self) -> float:
+        if self._ucb_cache is not None:
+            return self._ucb_cache
+        
         from TrackLayoutV4.Classes.MCTS import MCTS
         # get the root visits and define our constant
         parent_total = self.parent.visits + self.parent.unobservedVisits
@@ -104,7 +112,8 @@ class MCTSNode:
         if self.visits == 0:
             return math.inf
         
-        return (self.reward / self.visits) + C * (math.sqrt(math.log(parent_total)/int(node_total)))
+        self._ucb_cache = (self.reward / self.visits) + C * (math.sqrt(math.log(parent_total)/int(node_total)))
+        return self._ucb_cache
 
     def get_root_node(self) -> "MCTSNode":
         current_node = self
@@ -115,7 +124,6 @@ class MCTSNode:
     def node_to_dict(self) -> dict:
         """Convert node to dict with all properties."""
         return {
-            "node_id": self.node_id,
             "level": self.level,
             "piece": str(self.piece) if self.piece else None,
             "visits": self.visits,
@@ -137,15 +145,10 @@ class MCTSNode:
         with open("tree.json", "w") as f:
             json.dump(tree_data, f, indent=2)
 
-    def __str__(self):
-        return json.dumps(self.node_to_dict(), indent=2)
-    
-    def __repr__(self):
-        return self.__str__()
-    
     def incomplete_update(self):
         """Incomplete update tracks the unobserved samples (Algorithm 2 in the WU-UCT paper)"""
         self.unobservedVisits += 1
+        self._ucb_cache = None  # Invalidate UCB cache
         
         if self.parent is not None:
             self.parent.incomplete_update()
@@ -156,6 +159,26 @@ class MCTSNode:
             self.unobservedVisits -= 1
         self.visits += 1
         self.reward += reward
+        self._ucb_cache = None  # Invalidate UCB cache
 
         if self.parent is not None:
             self.parent.complete_update(reward)
+
+    def __str__(self):
+        return json.dumps(self.node_to_dict(), indent=2)
+    
+    def __repr__(self):
+        return self.__str__()
+    
+    def __getstate__(self):
+        # Return only what should be pickled
+        state = self.__dict__.copy()
+        # Exclude expensive attributes
+        state.pop('children', None)
+        return state
+
+    def __setstate__(self, state):
+        # Restore state when unpickling
+        self.__dict__.update(state)
+        # Rebuild any excluded attributes with defaults
+        self.children = []
