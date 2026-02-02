@@ -106,4 +106,28 @@ Now that I can actually run more iterations, it is clear MCTSNode.py(is_terminal
 
 Caching gave a 93% reduction in time checking terminal nodes: 1.9646 -> 0.1266 -1.8380s ( -93.6%)
 This also helps next_moves (-1.8434s ( -95.0%)) and checkOverlap/checkClipping -1.3153s ( -95.1%)
+
 Now the UCT calculation is slower: 0.1891 -> 5.5308 +5.3416s (+2824.5%)
+Caching this helps 5.5308 -> 0.9259 -4.6048s ( -83.3%)
+
+Now it seems there is a threading issue: threading.py(wait) 0.0178 -> 21.4246 +21.4067s (+120007.6%)
+Reducing from 10 of each worker (optimistic) to 3 helped with the overhead:
+threading.py(wait) 21.4246 -> 0.0034 -21.4212s (-100.0%)
+but was still slower, Difference: 1.455s (13.2% slower) due to: 
+encoder.py(_iterencode) 1.2663 -> 2.5471 +1.2808s (+101.1%)
+encoder.py(_iterencode_dict) 1.1813 -> 2.4641 +1.2828s (+108.6%)
+encoder.py(_iterencode_list) 1.0975 -> 2.3846 +1.2871s (+117.3%)
+MCTSNode.py(is_terminal_node) 0.1090 -> 0.3265 +0.2175s (+199.6%)
+track_layout_v4.py(next_moves) 0.0845 -> 0.2586 +0.1741s (+206.0%)
+track_layout_v4.py(checkOverlap) 0.0595 -> 0.1870 +0.1275s (+214.3%)
+MCTSNode.py(__getstate__) 0.0833 -> 0.1813 +0.0980s (+117.7%)
+track_layout_v4.py(checkClipping) 0.0564 -> 0.1757 +0.1192s (+211.2%)
+Now trying 5
+That was worse 1.772s (14.2% slower)
+2 was to little parallelisation
+
+Workers Time	Key Observation
+10	    11.0s	Best (with pickle optimization)
+3	    12.5s	More sequential work visible
+5	    14.2s	Worst queue contention
+2	    14.6s	Too little parallelism

@@ -654,4 +654,4 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
     show_track(just_pieces)
 
 if __name__ == "__main__":
-    main("Test", 1000)
+    main(None, 20000)
