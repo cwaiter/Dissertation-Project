@@ -129,7 +129,7 @@ class MCTSNode:
             "visits": self.visits,
             "unobserved": self.unobservedVisits,
             "reward": self.reward,
-            "pieces_left": self.pieces_left,
+            #"pieces_left": self.pieces_left,
             "branch_points": str(self.branchPoints) if self.branchPoints else None,
             "num_untried_actions": len(self.untried_actions),
             "num_children": len(self.children),

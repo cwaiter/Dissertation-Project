@@ -61,6 +61,7 @@ class WorkerPool:
         return not self.output_queue.empty()
     
     def shutdown(self) -> None:
+        print(f"Shutting down {self.workers[0].__class__.__name__} pool...")
         for _ in range(self.num_workers):
             self.input_queue.put(None)
         for worker in self.workers:

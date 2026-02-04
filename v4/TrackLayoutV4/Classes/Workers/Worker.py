@@ -41,7 +41,6 @@ class Worker(Process):
                 try:
                     item = self._queue.get(timeout=1)
                     if item is None:
-                        print(f"{self.type} shutting down...", flush=True)
                         break
                     self.active_workers += 1
                     task_id = item[1]
