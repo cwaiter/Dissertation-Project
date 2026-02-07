@@ -597,23 +597,12 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
         
     pieces = [
         JUNCTION,
-        JUNCTION,
-        JUNCTION,
-        JUNCTION,
-        CURVE,
-        CURVE,
-        CURVE,
-        CURVE,
-        CURVE,
-        CURVE,
         CURVE,
         CURVE,
         STRAIGHT,
         STRAIGHT,
-        STRAIGHT,
-        STRAIGHT,
-        STRAIGHT,
-        STRAIGHT,
+        CURVE,
+        CURVE,
         STRAIGHT,
         STRAIGHT,
     ]
@@ -649,9 +638,13 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
         prof_path = os.path.join(prof_base_path, prof_filename)
         
         profiler.dump_stats(prof_path)
+
+        dot_file_path = prof_filename.replace('.prof', '.dot')
+
+        MCTS.root.write_tree_to_dot(output_path=os.path.join("TrackLayoutV4/GraphViz/", dot_file_path))
     # print_track(just_pieces)
     # print(MCTS.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
     show_track(just_pieces)
 
 if __name__ == "__main__":
-    main(None, 30000)
+    main("NinePiecesCValRoot1", 5000)

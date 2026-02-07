@@ -1,6 +1,9 @@
 # MCTS class and MCTS node taken from Aditya Singh Rana project and adapted
 import math
 import json
+import os
+import shutil
+import subprocess
 from TrackLayoutV4.Classes.Action import Action
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
@@ -144,6 +147,66 @@ class MCTSNode:
         
         with open("tree.json", "w") as f:
             json.dump(tree_data, f, indent=2)
+
+    def write_tree_to_dot(self, output_path: str = "tree.dot", max_depth: int | None = None, min_visits: int = 0) -> None:
+        """Write the tree to a Graphviz DOT file.
+
+        Args:
+            output_path: DOT file path to write.
+            max_depth: Optional max depth to include (root=0).
+            min_visits: Skip nodes with visits below this value.
+        """
+        root = self.get_root_node()
+        lines = ["digraph MCTS {", "  rankdir=TB;", "  node [shape=box, fontsize=9];"]
+
+        def iter_nodes(node: "MCTSNode"):
+            stack = [node]
+            while stack:
+                current = stack.pop()
+                yield current
+                for child in reversed(current.children):
+                    stack.append(child)
+
+        def node_id(node: "MCTSNode") -> str:
+            if node.path is None or len(node.path) == 0:
+                return "root"
+            return "n_" + "_".join(str(p) for p in node.path)
+
+        def build_label(node: "MCTSNode") -> str:
+            label = f"w={node.reward:.0f}\nn={node.visits}"
+            return label.replace("\"", "\\\"")
+
+        for node in iter_nodes(root):
+            if max_depth is not None and node.level > max_depth:
+                continue
+            if node.visits <= min_visits:
+                continue
+            nid = node_id(node)
+            label = build_label(node)
+            lines.append(f"  {nid} [label=\"{label}\"]; ")
+
+            for child in node.children:
+                if max_depth is not None and child.level > max_depth:
+                    continue
+                if child.visits <= min_visits:
+                    continue
+                cid = node_id(child)
+                lines.append(f"  {nid} -> {cid};")
+
+        lines.append("}")
+
+        with open(output_path, "w") as f:
+            f.write("\n".join(lines))
+
+        dot_path = shutil.which("dot")
+
+        if not dot_path:
+            print("Graphviz 'dot' not found on PATH; SVG not created.")
+            return
+        
+        base, _ = os.path.splitext(output_path)
+        svg_path = base + ".svg"
+        subprocess.run([dot_path, "-Tsvg", output_path, "-o", svg_path], check=False)
 
     def incomplete_update(self):
         """Incomplete update tracks the unobserved samples (Algorithm 2 in the WU-UCT paper)"""

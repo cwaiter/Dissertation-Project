@@ -131,3 +131,7 @@ Workers Time	Key Observation
 3	    12.5s	More sequential work visible
 5	    14.2s	Worst queue contention
 2	    14.6s	Too little parallelism
+
+Got GraphViz working
+CVal of root 2 seems to be too high for large numbers of pieces, not traversing the tree fully to use all pieces
+I can graph the number of pieces and the CVal required to produce a track using all pieces

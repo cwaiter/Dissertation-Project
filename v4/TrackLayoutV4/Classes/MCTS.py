@@ -29,7 +29,7 @@ class MCTS:
     in_flight_simulations: dict[str, MCTSNode] = {}
 
     @staticmethod
-    def build_values(pieces: list[str], Cval=math.sqrt(2), track_multiplier=49, branch_multiplier=30, loop_multiplier=21) -> None:
+    def build_values(pieces: list[str], Cval=math.sqrt(1), track_multiplier=49, branch_multiplier=30, loop_multiplier=21) -> None:
         MCTS.Cval = Cval
         MCTS.track_multiplier = track_multiplier
         MCTS.branch_multiplier = branch_multiplier
