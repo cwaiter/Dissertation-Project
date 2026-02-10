@@ -1,0 +1,1621 @@
+{
+  "number_of_pieces": 10,
+  "results": {
+    "0.001": [
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 25000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 35000,
+        "epochs": [
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 45000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      }
+    ],
+    "0.01": [
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 10
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 25000,
+        "epochs": [
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 35000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 45000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 10
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      }
+    ],
+    "0.1": [
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 10
+          }
+        ]
+      },
+      {
+        "iterations": 25000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          }
+        ]
+      },
+      {
+        "iterations": 35000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          }
+        ]
+      },
+      {
+        "iterations": 45000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      }
+    ],
+    "0.5": [
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 7
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 7
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 25000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 8
+          }
+        ]
+      },
+      {
+        "iterations": 35000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 45000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      }
+    ],
+    "1": [
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 6
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 8
+          }
+        ]
+      },
+      {
+        "iterations": 25000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 35000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 45000,
+        "epochs": [
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 6
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 25000,
+        "epochs": [
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 6
+          }
+        ]
+      },
+      {
+        "iterations": 35000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 45000,
+        "epochs": [
+          {
+            "track_length": 7
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 8
+          },
+          {
+            "track_length": 10
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          },
+          {
+            "track_length": 9
+          }
+        ]
+      }
+    ],
+    "5": [
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 3
+          },
+          {
+            "track_length": 3
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 25000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 35000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 5
+          }
+        ]
+      },
+      {
+        "iterations": 45000,
+        "epochs": [
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 6
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 5
+          },
+          {
+            "track_length": 6
+          }
+        ]
+      }
+    ],
+    "10": [
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "track_length": 2
+          },
+          {
+            "track_length": 2
+          },
+          {
+            "track_length": 2
+          },
+          {
+            "track_length": 2
+          },
+          {
+            "track_length": 2
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "track_length": 3
+          },
+          {
+            "track_length": 3
+          },
+          {
+            "track_length": 3
+          },
+          {
+            "track_length": 2
+          },
+          {
+            "track_length": 2
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "track_length": 3
+          },
+          {
+            "track_length": 3
+          },
+          {
+            "track_length": 3
+          },
+          {
+            "track_length": 3
+          },
+          {
+            "track_length": 3
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 25000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 35000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 45000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          },
+          {
+            "track_length": 4
+          }
+        ]
+      }
+    ]
+  }
+}

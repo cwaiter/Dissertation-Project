@@ -596,15 +596,26 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
         profiler.enable()
         
     pieces = [
+        STRAIGHT,
+        STRAIGHT,
+        STRAIGHT,
+        STRAIGHT,
+        STRAIGHT,
+        STRAIGHT,
+        STRAIGHT,
+        STRAIGHT,
+        CURVE,
+        CURVE,
+        CURVE,
+        CURVE,
+        CURVE,
+        CURVE,
+        CURVE,
+        CURVE,
         JUNCTION,
-        CURVE,
-        CURVE,
-        STRAIGHT,
-        STRAIGHT,
-        CURVE,
-        CURVE,
-        STRAIGHT,
-        STRAIGHT,
+        JUNCTION,
+        JUNCTION,
+        JUNCTION,
     ]
     print("Starting MCTS with pieces: ")
     print_track(pieces)
@@ -612,7 +623,7 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
     # takes a list of pieces which are defined below
     # empty list will crash bc of the show_track function
 
-    MCTS.build_values(pieces)
+    MCTS.build_values(pieces, Cval=0.002)
     MCTS.search(iterations)
     best_track = MCTS.find_best_track()
 
@@ -622,10 +633,12 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
 
     print("best track!")
     just_pieces = []
-    print("track:")
+    # print("track:")
     for piece in best_track:
         #print(piece)
         just_pieces.append(piece.piece)
+
+    print(f"Percentage of pieces used: {(len(just_pieces) / len(pieces)) * 100}%")
 
     if profiler_file_name:
         profiler.disable()
@@ -641,10 +654,10 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
 
         dot_file_path = prof_filename.replace('.prof', '.dot')
 
-        MCTS.root.write_tree_to_dot(output_path=os.path.join("TrackLayoutV4/GraphViz/", dot_file_path))
+        MCTS.root.write_tree_to_dot(output_path=os.path.join("TrackLayoutV4/GraphViz/", dot_file_path),min_visits=2)
     # print_track(just_pieces)
     # print(MCTS.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
     show_track(just_pieces)
 
 if __name__ == "__main__":
-    main("NinePiecesCValRoot1", 5000)
+    main(None, 20000)
