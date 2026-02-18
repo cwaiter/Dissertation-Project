@@ -30,6 +30,17 @@ class TrackPiece:
             )
         return self._cached_bounding_box
 
+    def get_piece_signature(self) -> tuple:
+        """Generate a unique signature for a piece based on type and orientation"""
+        if self.type == "straight":
+            # For straight pieces, normalize opposite rotations (N/S and E/W are equivalent)
+            # 0° and 180° (N/S) both mod 180 → 0
+            # 90° and 270° (E/W) both mod 180 → 90
+            normalized_rotation = self.rotation % 180
+            return (self.type, normalized_rotation)
+        
+        return (self.type, self.rotation)
+    
     def __eq__(self, other):
         if not isinstance(other, TrackPiece):
             return False

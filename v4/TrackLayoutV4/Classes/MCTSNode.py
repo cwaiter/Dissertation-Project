@@ -148,13 +148,15 @@ class MCTSNode:
         with open("tree.json", "w") as f:
             json.dump(tree_data, f, indent=2)
 
-    def write_tree_to_dot(self, output_path: str = "tree.dot", max_depth: int | None = None, min_visits: int = 0) -> None:
+    def write_tree_to_dot(self, output_path: str = "tree.dot", max_depth: int | None = None, min_visits: int = 0, highlight_path: list[int] | None = None) -> None:
         """Write the tree to a Graphviz DOT file.
 
         Args:
             output_path: DOT file path to write.
             max_depth: Optional max depth to include (root=0).
             min_visits: Skip nodes with visits below this value.
+            highlight_path: Optional node path (e.g. [2, 5, 1]) to highlight from root.
+                If None, highlights the greedy most-visited path from root.
         """
         root = self.get_root_node()
         lines = ["digraph MCTS {", "  rankdir=TB;", "  node [shape=box, fontsize=9];"]
@@ -176,6 +178,25 @@ class MCTSNode:
             label = f"w={node.reward:.0f}\nn={node.visits}"
             return label.replace("\"", "\\\"")
 
+        def compute_highlight_node_paths() -> set[tuple[int, ...]]:
+            if highlight_path is not None:
+                paths: set[tuple[int, ...]] = {()}
+                current: list[int] = []
+                for index in highlight_path:
+                    current.append(index)
+                    paths.add(tuple(current))
+                return paths
+
+            paths: set[tuple[int, ...]] = {()}
+            current = root
+            while current.children:
+                next_child = max(current.children, key=lambda child: child.visits)
+                paths.add(tuple(next_child.path))
+                current = next_child
+            return paths
+
+        highlight_node_paths = compute_highlight_node_paths()
+
         for node in iter_nodes(root):
             if max_depth is not None and node.level > max_depth:
                 continue
@@ -183,7 +204,11 @@ class MCTSNode:
                 continue
             nid = node_id(node)
             label = build_label(node)
-            lines.append(f"  {nid} [label=\"{label}\"]; ")
+            node_path_tuple = tuple(node.path) if node.path else ()
+            if node_path_tuple in highlight_node_paths:
+                lines.append(f"  {nid} [label=\"{label}\", color=\"red\", penwidth=2.5]; ")
+            else:
+                lines.append(f"  {nid} [label=\"{label}\"]; ")
 
             for child in node.children:
                 if max_depth is not None and child.level > max_depth:
@@ -191,7 +216,12 @@ class MCTSNode:
                 if child.visits <= min_visits:
                     continue
                 cid = node_id(child)
-                lines.append(f"  {nid} -> {cid};")
+                child_path_tuple = tuple(child.path) if child.path else ()
+                parent_path_tuple = tuple(node.path) if node.path else ()
+                if parent_path_tuple in highlight_node_paths and child_path_tuple in highlight_node_paths:
+                    lines.append(f"  {nid} -> {cid} [color=\"red\", penwidth=2.5];")
+                else:
+                    lines.append(f"  {nid} -> {cid};")
 
         lines.append("}")
 

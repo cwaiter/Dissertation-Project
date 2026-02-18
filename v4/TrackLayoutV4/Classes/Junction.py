@@ -33,6 +33,14 @@ class Junction:
             )
         return self._cached_bounding_box
 
+    def get_piece_signature(self) -> tuple:
+        """Generate a unique signature for a piece based on type and orientation"""
+        return (
+            self.type,
+            self.straight.get_piece_signature(),
+            self.curve.get_piece_signature()
+        )
+
     def __str__(self):
         return f"{self.type} JUNCTION @ {self.location} rotation: {getAngleAsString(self.rotation)} ({self.rotation}) \n\t{self.straight}\n\t{self.curve}"
     

@@ -16,24 +16,22 @@ from TrackLayoutV4.Classes.Workers.ExpansionWorker import ExpansionWorker
 from TrackLayoutV4.Classes.Workers.WorkerPool import WorkerPool
 
 class MCTS:
-    PROCESS_COUNT = 2
+    MAX_CHILDREN_PER_NODE = 10
     Cval=math.sqrt(2)
     track_multiplier=49
     branch_multiplier=30
     loop_multiplier=21
+    partially_used_junction_multiplier=5
     root: MCTSNode
     pieces: list[str]
-    max_length: float = 0
-    best_track: list[MCTSNode] = []
-    finished_tracks: list[list[TrackPiece | Junction]] = []
-    in_flight_simulations: dict[str, MCTSNode] = {}
 
     @staticmethod
-    def build_values(pieces: list[str], Cval=math.sqrt(1), track_multiplier=49, branch_multiplier=30, loop_multiplier=21) -> None:
+    def build_values(pieces: list[str], Cval=math.sqrt(2), track_multiplier=49, branch_multiplier=15, loop_multiplier=36, partially_used_junction_multiplier=5) -> None:
         MCTS.Cval = Cval
         MCTS.track_multiplier = track_multiplier
         MCTS.branch_multiplier = branch_multiplier
         MCTS.loop_multiplier = loop_multiplier
+        MCTS.partially_used_junction_multiplier = partially_used_junction_multiplier
         MCTS.root = MCTSNode(pieces, None)        
         MCTS.pieces = pieces
         MCTS.root.pieces_left = pieces.copy()
@@ -72,18 +70,32 @@ class MCTS:
             t ← t + 1
         end while
         """
-        # Create worker pools with multiple workers
-        num_expansion_workers = 10
+        # Keep expansion synchronous, parallelize only simulation rollouts.
         num_simulation_workers = 10
-        
-        expansion_worker = WorkerPool(ExpansionWorker, num_expansion_workers, MCTS.expansion, None)
-        simulation_worker = WorkerPool(SimulationWorker, num_simulation_workers, MCTS.simulation, [MCTS.pieces, (MCTS.Cval, MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier), False])
+        max_pending_simulations = num_simulation_workers * 4
+        simulation_worker = WorkerPool(SimulationWorker, num_simulation_workers, MCTS.simulation, [MCTS.pieces, (MCTS.Cval, MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partially_used_junction_multiplier), False])
 
         completed_simulations = 0
         pending_simulations = 0
-        expansion_nodes_map = {}
 
         start_time = time.time()
+
+        def merge_simulation_result(result: dict, pending_simulations: int, completed_simulations: int) -> tuple[int, int]:
+            simulated_node: MCTSNode = result["result"]
+            real_node = MCTS.root
+            for index in simulated_node.path:
+                real_node = real_node.children[index]
+            real_node.complete_update(simulated_node.reward)
+            completed_simulations += 1
+            pending_simulations -= 1
+            return pending_simulations, completed_simulations
+
+        def enqueue_simulation(target_node: MCTSNode, task_id: str, pending_simulations: int, completed_simulations: int) -> tuple[int, int]:
+            while pending_simulations >= max_pending_simulations:
+                pending_simulations, completed_simulations = merge_simulation_result(simulation_worker.get_result(), pending_simulations, completed_simulations)
+            simulation_worker.add_task(target_node, task_id)
+            target_node.incomplete_update()
+            return pending_simulations + 1, completed_simulations
 
         for iteration in range(iterations):
             # Selection Step
@@ -94,62 +106,26 @@ class MCTS:
 
             # Expansion/Simulation Step
             if not node.is_fully_expanded():
-                expansion_nodes_map[str(iteration)] = node.path
-                expansion_worker.add_task(node, str(iteration))
+                expansion_result = MCTS.expansion(node)
+                new_child_node: MCTSNode | None = expansion_result["child"]
+                if new_child_node is not None:
+                    pending_simulations, completed_simulations = enqueue_simulation(new_child_node, str(iteration), pending_simulations, completed_simulations)
+                elif node.is_terminal_node():
+                    node.complete_update(0.0)
+                    completed_simulations += 1
             else:
                 if not node.is_terminal_node():
-                    simulation_worker.add_task(node, str(iteration))
-                    node.incomplete_update()
-                    pending_simulations += 1
+                    pending_simulations, completed_simulations = enqueue_simulation(node, str(iteration), pending_simulations, completed_simulations)
                 else:
                     node.complete_update(0.0)
                     completed_simulations += 1
             
-            # Process completed expansions (batch process to reduce IPC overhead)
-            if expansion_worker.fully_occupied:
-                results = expansion_worker.batch_get_results()
-                
-                for result in results:
-                    expansion_result = result["result"]
-                    returned_task_id = result["task_id"]
-
-                    new_child_node: MCTSNode = expansion_result["child"]
-                    if new_child_node is None:
-                        continue
-
-                    expanded_parent: MCTSNode = expansion_result["parent"]
-
-                    # Find the real parent using the stored path
-                    real_parent = MCTS.root
-                    parent_path = expansion_nodes_map.pop(returned_task_id)
-                    for index in parent_path:
-                        real_parent = real_parent.children[index]
-
-                    # Sync the parent's state
-                    real_parent.untried_actions = expanded_parent.untried_actions
-                    real_parent.children.append(new_child_node)
-                    new_child_node.parent = real_parent
-                    new_child_node.path = real_parent.path + [len(real_parent.children) - 1]
-
-                    # Add simulation task for the newly expanded node
-                    simulation_worker.add_task(new_child_node, returned_task_id)
-                    new_child_node.incomplete_update()
-                    pending_simulations += 1
-
-            # Process completed simulations (batch process to reduce IPC overhead)
-            if simulation_worker.fully_occupied:
-                results = simulation_worker.batch_get_results()
-                
-                for result in results:
-                    if result is None:
-                        break
-                    simulated_node: MCTSNode = result["result"]
-                    real_node = MCTS.root
-                    for index in simulated_node.path:
-                        real_node = real_node.children[index]
-                    real_node.complete_update(simulated_node.reward)
-                    completed_simulations += 1
-                    pending_simulations -= 1
+            # Process completed simulations as they arrive
+            while True:
+                result = simulation_worker.try_get_result()
+                if result is None:
+                    break
+                pending_simulations, completed_simulations = merge_simulation_result(result, pending_simulations, completed_simulations)
 
             if iteration % (iterations // 10) == 0:
                 current_time = time.time()
@@ -165,20 +141,13 @@ class MCTS:
             for result in results:
                 if result is None:
                     break
-                simulated_node: MCTSNode = result["result"]
-                real_node = MCTS.root
-                for index in simulated_node.path:
-                    real_node = real_node.children[index]
-                real_node.complete_update(simulated_node.reward)
-            completed_simulations += 1
-            pending_simulations -= 1
+                pending_simulations, completed_simulations = merge_simulation_result(result, pending_simulations, completed_simulations)
             if pending_simulations % (iterations // 10) == 0 or pending_simulations < 10:
                 print(f"Processing remaining simulations: {completed_simulations}/{completed_simulations + pending_simulations}")
 
         print("Search complete. Root rewards and visits:")
         print(f"Rewards: {MCTS.root.reward}, Visits: {MCTS.root.visits}")
-        MCTS.root.write_tree_to_json()
-        expansion_worker.shutdown()
+
         simulation_worker.shutdown()
 
     # The last implementation of this was wrong. Having children does not mean fully expanded. 
@@ -205,8 +174,26 @@ class MCTS:
             if node.branchPoints is None:
                 node.untried_actions = next_moves(None, node.pieces_left, current_track)
             else:
+                seen_signatures: set[tuple] = set()
                 for bps in node.branchPoints:
-                    node.untried_actions += next_moves(bps, node.pieces_left, current_track)
+                    actions = next_moves(bps, node.pieces_left, current_track)
+                    for action in actions:
+                        sig = action.piece.get_piece_signature()
+                        if sig in seen_signatures:
+                            continue
+                        seen_signatures.add(sig)
+                        node.untried_actions.append(action)
+                        if len(node.untried_actions) >= MCTS.MAX_CHILDREN_PER_NODE:
+                            break
+                    if len(node.untried_actions) >= MCTS.MAX_CHILDREN_PER_NODE:
+                        break
+
+        if len(node.children) >= MCTS.MAX_CHILDREN_PER_NODE:
+            node.untried_actions = []
+            return {"parent": node, "child": None}
+
+        if not node.untried_actions:
+            return {"parent": node, "child": None}
 
         action = node.untried_actions.pop()
 
@@ -224,8 +211,8 @@ class MCTS:
         child = MCTSNode(new_pieces, new_move, updated_branchPoints, parent=node)
         node.children.append(child)
         child.path = node.path + [node.children.index(child)]
-        return {"parent": node, "child": child}
 
+        return {"parent": node, "child": child}
 
     @staticmethod
     def simulation(node: MCTSNode, root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, show: bool = False) -> MCTSNode:
@@ -387,28 +374,34 @@ class MCTS:
             if isinstance(piece, Junction):
                 junc_in_track += 1
 
+        # Build degree counts for partially used junction penalty and loop detection.
+        edges = []
+        degree_counts: dict[tuple[float, float], int] = {}
+
+        def add_edge(a: tuple[float, float], b: tuple[float, float]) -> None:
+            edges.append((a, b))
+            degree_counts[a] = degree_counts.get(a, 0) + 1
+            degree_counts[b] = degree_counts.get(b, 0) + 1
+
+        for piece in track:
+            if isinstance(piece, TrackPiece):
+                add_edge(piece.location, piece.getEnd())
+                total_length += math.dist(piece.location, piece.getEnd())
+            else:
+                add_edge(piece.straight.location, piece.straight.getEnd())
+                total_length += math.dist(piece.straight.location, piece.straight.getEnd())
+                add_edge(piece.curve.location, piece.curve.getEnd())
+                total_length += math.dist(piece.curve.location, piece.curve.getEnd())
+
         # if the number of branchpoints is less than the amount of branchpoints in the track there must be a cycle
         if branchPoints is not None and len(branchPoints) < 2 + junc_in_track:
 
             graph = defaultdict(set)
-            edges = []
 
             # build a graph of coordinates
-            for piece in track:
-                if isinstance(piece, TrackPiece):
-                    graph[piece.location].add(piece.getEnd())
-                    graph[piece.getEnd()].add(piece.location)
-                    edges.append((piece.location, piece.getEnd()))
-                    total_length += math.dist(piece.location, piece.getEnd())
-                else:
-                    graph[piece.straight.location].add(piece.straight.getEnd())
-                    graph[piece.straight.getEnd()].add(piece.straight.location)
-                    edges.append((piece.straight.location, piece.straight.getEnd()))
-                    total_length += math.dist(piece.straight.location, piece.straight.getEnd())
-                    graph[piece.curve.location].add(piece.curve.getEnd())
-                    graph[piece.curve.getEnd()].add(piece.curve.location)
-                    edges.append((piece.curve.location, piece.curve.getEnd()))
-                    total_length += math.dist(piece.curve.location, piece.curve.getEnd())
+            for start, end in edges:
+                graph[start].add(end)
+                graph[end].add(start)
 
             # Convert to a NetworkX graph to find cycles
             G = nx.Graph()
@@ -439,84 +432,87 @@ class MCTS:
         # score manipulations (all add up to 100)
         # Use config if provided, otherwise use class defaults
         if config:
-            _, trackMultiplier, branchMultiplier, loopMultiplier = config
+            _, trackMultiplier, branchMultiplier, loopMultiplier, partiallyUsedJunctionMultiplier = config
         else:
             trackMultiplier = MCTS.track_multiplier
             branchMultiplier = MCTS.branch_multiplier
             loopMultiplier = MCTS.loop_multiplier
+            partiallyUsedJunctionMultiplier = MCTS.partially_used_junction_multiplier
         score += trackPercentage * trackMultiplier
         score += branchPercentage * branchMultiplier
         score += loopPercentage * loopMultiplier
 
+        score_pre_penalties = score
+        partially_used_junction_penalty = 0
+        bad_branches = 0
+
+        if junc_in_track > 0:
+            bad_branches = 0
+            for piece in track:
+                if not isinstance(piece, Junction):
+                    continue
+                
+                # Check degrees at junction location and both endpoints
+                junction_degree = degree_counts.get(piece.location, 0)
+                straight_end_degree = degree_counts.get(piece.straight.getEnd(), 0)
+                curve_end_degree = degree_counts.get(piece.curve.getEnd(), 0)
+                
+                if verbose:
+                    print(f"Junction at {piece.location}: center_deg={junction_degree}, straight_end_deg={straight_end_degree}, curve_end_deg={curve_end_degree}")
+                
+                # A good junction should have:
+                # - degree 2 or 3 at center (2 for root junction, 3 for regular with incoming)
+                # - degree >= 2 at both endpoints (the junction piece + at least one continuing piece)
+                # If an endpoint has degree 1, it's a dead end
+                if junction_degree < 2 or junction_degree > 3 or straight_end_degree < 2 or curve_end_degree < 2:
+                    bad_branches += 1
+                    if verbose:
+                        print(f"  → BAD BRANCH")
+
+            mismatch_ratio = bad_branches / junc_in_track if junc_in_track > 0 else 0
+            partially_used_junction_penalty = mismatch_ratio * partiallyUsedJunctionMultiplier
+            score -= partially_used_junction_penalty
+
         if verbose:
-            print("Track %: ", trackPercentage * trackMultiplier)
-            print("Branch%: ", branchPercentage * branchMultiplier)
-            print("loop % : ", loopPercentage * loopMultiplier, " | ", loop_lengths, " / ", max(1, total_length))
-            print("score : ", score)
+            print(f"Track percentage:\t\t{(len(track) / total_pieces) * 100:.2f}%\t{len(track)} / {total_pieces}")
+            print(f"Branch percentage:\t\t{branchPercentage * 100:.2f}%\t1 - ({len(branchPoints) if branchPoints is not None else 0} / {2 + junc_counter})")
+            print(f"Loop percentage:\t\t{loopPercentage * 100:.2f}%\t{loop_lengths:.2f} / {total_length:.2f}")
+            print(f"Score before penalties:\t\t{score_pre_penalties:.2f}")
+            print(f"Partially used junction penalty:\t-{partially_used_junction_penalty:.2f}\t{bad_branches} partially used junctions out of {junc_in_track} total junctions")
+            print(f"Score after penalties:\t\t{score:.2f}")
 
         return score
-      
-    def reset_tree(self, pieces: list[str]) -> None:
-        # function that resets the current mcts tree to do another search
-        self.root = MCTSNode(pieces, None)
-        self.best_track = []
-        self.finished_tracks = []
-
-    def get_max_length(self) -> float:
-        from TrackLayoutV4.track_layout_v4 import JUNCTION, STRAIGHT, CURVE
-        
-        if self.max_length == 0:
-            for piece in self.pieces:
-                if piece == JUNCTION:
-                    self.max_length += 1
-                    self.max_length += math.dist((0,0), (1,1))
-                if piece == STRAIGHT:
-                    self.max_length += 1
-                if piece == CURVE: 
-                    self.max_length += math.dist((0,0), (1,1))
-            return self.max_length
-        else:
-            return self.max_length
                 
     @staticmethod
     def find_best_track() -> list[MCTSNode]:
+        # choose the node with the largest level, then tie-break by reward and visits
+        best_node: MCTSNode | None = None
+        max_level = -1
+        max_value = -float("inf")
 
-        # all this does is find the most visited node at each level
-        # returns all nodes in a list from root -> leaf (root is excluded since it has no piece)
-
-        max_reward = 0
-        best_node = None
-        node = MCTS.root
-        best_track: list[MCTSNode] = []
-
-        while node:
-
-            for child in node.children:
-                if child.visits > max_reward:
-                    max_reward = child.visits
-                    best_node = child
-
-            if best_node: 
-                best_track.append(best_node)
-
-            node = best_node
-            max_reward = 0
-            best_node = None
-                
-        return best_track
-    
-    def get_number_of_nodes(self) -> int:
-
-        number_of_nodes = 0
-
-        agenda = [self.root]
-
-        while len(agenda) != 0:
-
+        agenda = [MCTS.root]
+        while agenda:
             node = agenda.pop()
-            number_of_nodes += 1
-            for child in node.children:
-                agenda.append(child)
+            if node is MCTS.root:
+                agenda.extend(node.children)
+                continue
 
-        print("number of nodes: ", number_of_nodes)
-        return number_of_nodes
+            agenda.extend(node.children)
+            node_value = node.reward / node.visits if node.visits > 0 else 0
+            if (node.level > max_level
+                or (node.level == max_level and node_value > max_value)):
+                best_node = node
+                max_level = node.level
+                max_value = node_value
+
+        if best_node is None:
+            return []
+
+        path_nodes: list[MCTSNode] = []
+        current = best_node
+        while current.parent is not None:
+            path_nodes.append(current)
+            current = current.parent
+
+        path_nodes.reverse()
+        return path_nodes

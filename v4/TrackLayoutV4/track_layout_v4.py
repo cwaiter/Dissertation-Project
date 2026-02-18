@@ -1,8 +1,9 @@
 import cProfile
+import math
 import matplotlib.pyplot as plt
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Circle
-import yappi
+from collections import Counter
 import os
 
 from TrackLayoutV4.Classes.Action import Action
@@ -265,10 +266,43 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         return get_starter_moves(c_pieces_left) 
     
     new_moves: list[Action] = []
+    seen_signatures: set[tuple] = set()
 
     # retrieve branching data
     location = branchPoint.location
     rotation = branchPoint.rotation
+
+    last_piece_type = current_track[-1].type
+    second_last_piece_type = current_track[-2].type if len(current_track) > 1 else None
+
+    def score_action(action: Action) -> float:
+        # Favor fewer new branches and endpoints closer to existing track points.
+        score = -len(action.branchPoints)
+        track_points: list[tuple[float, float]] = []
+        for piece in current_track:
+            if isinstance(piece, Junction):
+                track_points.append(piece.straight.location)
+                track_points.append(piece.straight.getEnd())
+                track_points.append(piece.curve.location)
+                track_points.append(piece.curve.getEnd())
+            else:
+                track_points.append(piece.location)
+                track_points.append(piece.getEnd())
+        if track_points and action.branchPoints:
+            distances = []
+            for bp in action.branchPoints:
+                distances.append(min(math.dist(bp.location, p) for p in track_points))
+            score -= sum(distances) / len(distances)
+        return score
+
+    def add_move_if_no_overlap(proposed_piece: TrackPiece | Junction, current_track: list[TrackPiece | Junction]) -> None:
+        if checkOverlap(proposed_piece, current_track) is False:
+            branches = createBranches(proposed_piece, current_track)
+            action = Action(proposed_piece, branches)
+            sig = proposed_piece.get_piece_signature()
+            if sig not in seen_signatures:
+                seen_signatures.add(sig)
+                new_moves.append(action)
 
     # it will decide this from what is available -> c_pieces_left
     # using the current branch point return all possible moves accompanied with branch points
@@ -276,36 +310,25 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
     # if straight piece is available add all possibilities to the list
     if STRAIGHT in c_pieces_left:
         # create a new track piece at the end of the current one 
-        proposed_piece = TrackPiece(STRAIGHT, location, translate(rotation), rotation)
-
-        # check there is no overlap with existing track
-        if checkOverlap(proposed_piece, current_track) is False:
-            # appends (new_move->TrackPiece, branchpoints->[BranchPoints]) to new_moves
-            branches = createBranches(proposed_piece, current_track)
-            new_moves.append(Action(proposed_piece, branches))
+        if second_last_piece_type != STRAIGHT: # ensure we don't add three consecutive straights
+            proposed_piece = TrackPiece(STRAIGHT, location, translate(rotation), rotation)
+            add_move_if_no_overlap(proposed_piece, current_track)
 
     # if curve piece is available add all possibilities to the list
     if CURVE in c_pieces_left:
+        #Ensure we don't add three consecutive curves
+        if second_last_piece_type != CURVE:
+            # for all right facing curves 
+            new_angle = abs((rotation + 45) % 360)
+            new_facing = abs((rotation + 90) % 360)
+            proposed_piece = TrackPiece(CURVE, location, translate(new_angle), new_facing)
+            add_move_if_no_overlap(proposed_piece, current_track)
 
-        # for all right facing curves 
-        new_angle = abs((rotation + 45) % 360)
-        new_facing = abs((rotation + 90) % 360)
-        proposed_piece = TrackPiece(CURVE, location, translate(new_angle), new_facing)
-
-        # check there is no overlap with existing track
-        if checkOverlap(proposed_piece, current_track) is False:
-            branches = createBranches(proposed_piece, current_track)
-            new_moves.append(Action(proposed_piece, branches))
-
-        # for all left facing curves
-        new_angle = abs((rotation - 45) % 360)
-        new_facing = abs((rotation - 90) % 360)
-        proposed_piece = TrackPiece(CURVE, location, translate(new_angle), new_facing)
-
-        # check there is no overlap with existing track
-        if checkOverlap(proposed_piece, current_track) is False:
-            branches = createBranches(proposed_piece, current_track)
-            new_moves.append(Action(proposed_piece, branches))
+            # for all left facing curves
+            new_angle = abs((rotation - 45) % 360)
+            new_facing = abs((rotation - 90) % 360)
+            proposed_piece = TrackPiece(CURVE, location, translate(new_angle), new_facing)
+            add_move_if_no_overlap(proposed_piece, current_track)
 
     # if junction piece is available add all possibilities to the list
     if JUNCTION in c_pieces_left:
@@ -325,12 +348,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         proposed_curve = TrackPiece(CURVE, location, translate(new_angle), new_facing)
 
         proposed_piece = Junction(SPLIT, proposed_straight, proposed_curve, location, rotation)
-
-        # check there is no overlap with existing track
-        if checkOverlap(proposed_piece, current_track) is False:
-            # when creating branches create one for the straight and curve
-            branches = createBranches(proposed_piece, current_track)
-            new_moves.append(Action(proposed_piece, branches))
+        add_move_if_no_overlap(proposed_piece, current_track)
 
         # for all left facing split curves
         new_angle = abs((rotation - 45) % 360)
@@ -338,11 +356,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         proposed_curve = TrackPiece(CURVE, location, translate(new_angle), new_facing)
 
         proposed_piece = Junction(SPLIT, proposed_straight, proposed_curve, location, rotation)
-
-        # check there is no overlap with existing track
-        if checkOverlap(proposed_piece, current_track) is False:
-            branches = createBranches(proposed_piece, current_track)
-            new_moves.append(Action(proposed_piece, branches))
+        add_move_if_no_overlap(proposed_piece, current_track)
 
         
         # for all 'STRAIGHT' possibilities
@@ -358,11 +372,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         proposed_curve = TrackPiece(CURVE, curve_start, translate(curve_length), rotation)
 
         proposed_piece = Junction(STRAIGHT, proposed_straight, proposed_curve, location, rotation)
-
-        # check there is no overlap with existing track
-        if checkOverlap(proposed_piece, current_track) is False:
-            branches = createBranches(proposed_piece, current_track)
-            new_moves.append(Action(proposed_piece, branches))
+        add_move_if_no_overlap(proposed_piece, current_track)
 
         # for all left facing curves
         new_angle = abs((rotation + 90) % 360)
@@ -371,11 +381,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         proposed_curve = TrackPiece(CURVE, curve_start, translate(curve_length), rotation)
 
         proposed_piece = Junction(STRAIGHT, proposed_straight, proposed_curve, location, rotation)
-
-        # check there is no overlap with existing track
-        if checkOverlap(proposed_piece, current_track) is False:
-            branches = createBranches(proposed_piece, current_track)
-            new_moves.append(Action(proposed_piece, branches))
+        add_move_if_no_overlap(proposed_piece, current_track)
 
         
         # for all 'CURVE' possibilities
@@ -391,11 +397,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         proposed_straight = TrackPiece(STRAIGHT, straight_start, translate(straight_rotation), straight_rotation)
 
         proposed_piece = Junction(CURVE, proposed_straight, proposed_curve, location, new_facing)
-
-        # check there is no overlap with existing track
-        if checkOverlap(proposed_piece, current_track) is False:
-            branches = createBranches(proposed_piece, current_track)
-            new_moves.append(Action(proposed_piece, branches))
+        add_move_if_no_overlap(proposed_piece, current_track)
 
         # for all left facing curves
         new_angle = abs((rotation - 45) % 360)
@@ -407,16 +409,7 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
         proposed_straight = TrackPiece(STRAIGHT, straight_start, translate(straight_rotation), straight_rotation)
 
         proposed_piece = Junction(CURVE, proposed_straight, proposed_curve, location, new_facing)
-
-        # check there is no overlap with existing track
-        if checkOverlap(proposed_piece, current_track) is False:
-            branches = createBranches(proposed_piece, current_track)
-            new_moves.append(Action(proposed_piece, branches))
-
-    # print("-", len(new_moves), "new moves from", current_piece)
-    # for move in new_moves:
-    #     print(move)
-    # print()
+        add_move_if_no_overlap(proposed_piece, current_track)
 
     return new_moves
 
@@ -428,31 +421,50 @@ def get_starter_moves(pieces: list[str]) -> list[Action]:
 
     # create a list for all elligible starting moves
     starter_moves: list[Action] = []
+    seen_signatures: set = set()
+    available_piece_types = set(pieces)
+
+    if len(available_piece_types) == 0:
+        print("no pieces to start with!")
+        return starter_moves
+
+    def add_starter_if_unique(action: Action) -> None:
+        """Add starter move if its signature hasn't been seen before"""
+        sig = action.piece.get_piece_signature()
+        if sig not in seen_signatures:
+            seen_signatures.add(sig)
+            starter_moves.append(action)
 
     # for all move types check if available then create starting pieces
-    if STRAIGHT in pieces:
+    if STRAIGHT in available_piece_types:
         # first straight added will be facing North and branchpoints for it will be manually created
         start_move = TrackPiece(STRAIGHT, (0,0), UP, N)
         branchPoints = []
         branchPoints.append(BranchPoint(start_move.getEnd(), start_move.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append(Action(start_move, branchPoints))
-    if CURVE in pieces:
+        add_starter_if_unique(Action(start_move, branchPoints))
+    
+    if CURVE in available_piece_types:
         # for right facing curve starting at (0,0)
         start_move = TrackPiece(CURVE, (0,0), add(UP, RIGHT), E)
         branchPoints = []
         branchPoints.append(BranchPoint(start_move.getEnd(), start_move.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append(Action(start_move, branchPoints))
+        add_starter_if_unique(Action(start_move, branchPoints))
 
         # for left facing curve starting at (0,0)
         start_move = TrackPiece(CURVE, (0,0), add(UP, LEFT), W)
         branchPoints = []
         branchPoints.append(BranchPoint(start_move.getEnd(), start_move.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append(Action(start_move, branchPoints))
+        add_starter_if_unique(Action(start_move, branchPoints))
 
-    if JUNCTION in pieces:
+    # We don't want to add a junction as the first piece if it can be avoided since it will create a lot of branches and increase the search space significantly, 
+    # so we will only add junctions as starter moves if they are the only piece type available.
+    if available_piece_types != {JUNCTION}:
+        return starter_moves
+
+    if JUNCTION in available_piece_types:
         # create north facing split junction with east facing curve at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,0), UP, N)
         proposed_curve = TrackPiece(CURVE, (0,0), add(UP, RIGHT), E)
@@ -461,7 +473,7 @@ def get_starter_moves(pieces: list[str]) -> list[Action]:
         branchPoints.append(BranchPoint(proposed_straight.getEnd(), proposed_straight.rotation))
         branchPoints.append(BranchPoint(proposed_curve.getEnd(), proposed_curve.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append(Action(start_move, branchPoints))
+        add_starter_if_unique(Action(start_move, branchPoints))
 
         #create north facing split junction with west facing curve at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,0), UP, N)
@@ -471,7 +483,7 @@ def get_starter_moves(pieces: list[str]) -> list[Action]:
         branchPoints.append(BranchPoint(proposed_straight.getEnd(), proposed_straight.rotation))
         branchPoints.append(BranchPoint(proposed_curve.getEnd(), proposed_curve.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append(Action(start_move, branchPoints))
+        add_starter_if_unique(Action(start_move, branchPoints))
 
         # create north facing straight junction with right starting curve at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,0), UP, N)
@@ -481,7 +493,7 @@ def get_starter_moves(pieces: list[str]) -> list[Action]:
         branchPoints.append(BranchPoint(proposed_straight.getEnd(), proposed_straight.rotation))
         branchPoints.append(BranchPoint(proposed_curve.location, E))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append(Action(start_move, branchPoints))
+        add_starter_if_unique(Action(start_move, branchPoints))
 
         # create north facing straight junction with left starting curve at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,0), UP, N)
@@ -491,7 +503,7 @@ def get_starter_moves(pieces: list[str]) -> list[Action]:
         branchPoints.append(BranchPoint(proposed_straight.getEnd(), proposed_straight.rotation))
         branchPoints.append(BranchPoint(proposed_curve.location, W))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append(Action(start_move, branchPoints))
+        add_starter_if_unique(Action(start_move, branchPoints))
 
         # create east facing curve junction at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,1), RIGHT, E)
@@ -501,7 +513,7 @@ def get_starter_moves(pieces: list[str]) -> list[Action]:
         branchPoints.append(BranchPoint(proposed_straight.location, W))
         branchPoints.append(BranchPoint(proposed_curve.getEnd(), proposed_curve.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append(Action(start_move, branchPoints))
+        add_starter_if_unique(Action(start_move, branchPoints))
 
         # create west facing curve junction at (0,0)
         proposed_straight = TrackPiece(STRAIGHT, (0,1), LEFT, W)
@@ -511,7 +523,7 @@ def get_starter_moves(pieces: list[str]) -> list[Action]:
         branchPoints.append(BranchPoint(proposed_straight.location, E))
         branchPoints.append(BranchPoint(proposed_curve.getEnd(), proposed_curve.rotation))
         branchPoints.append(BranchPoint((0,0), S))
-        starter_moves.append(Action(start_move, branchPoints))
+        add_starter_if_unique(Action(start_move, branchPoints))
         
     return starter_moves
 
@@ -590,7 +602,7 @@ def print_track(track: list):
     ### this is a list of available pieces to choose from 
     ### - so far only STRAIGHT and CURVE have been implemented (as constants)
 
-def main(profiler_file_name: str | None, iterations: int) -> None:
+def main(iterations: int, profiler_file_name: str | None = None, dot_file_name: str | None = None) -> None:
     if profiler_file_name:
         profiler = cProfile.Profile()
         profiler.enable()
@@ -607,7 +619,7 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
         CURVE,
         CURVE,
         CURVE,
-        CURVE,
+        CURVE,       
         CURVE,
         CURVE,
         CURVE,
@@ -617,28 +629,40 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
         JUNCTION,
         JUNCTION,
     ]
+
+    count = Counter(pieces)
+
     print("Starting MCTS with pieces: ")
-    print_track(pieces)
+    
+    for piece_type, qty in count.items():
+        print(f"{piece_type}: {qty}")
+
     # simple main program to act as a driver for the MCTS class
     # takes a list of pieces which are defined below
     # empty list will crash bc of the show_track function
 
-    MCTS.build_values(pieces, Cval=0.002)
+    MCTS.build_values(pieces)
     MCTS.search(iterations)
-    best_track = MCTS.find_best_track()
+    best_track_node_path = MCTS.find_best_track()
 
-    if len(best_track) == 0:
+    if len(best_track_node_path) == 0:
         print("no track found!")
         return
 
     print("best track!")
+
+    best_track = [node.piece for node in best_track_node_path if node.piece is not None]
+    MCTS.evaluate_track(best_track, root_pieces=pieces, branchPoints=best_track_node_path[-1].branchPoints if best_track_node_path else [], verbose=True)
+
     just_pieces = []
     # print("track:")
     for piece in best_track:
         #print(piece)
-        just_pieces.append(piece.piece)
+        just_pieces.append(piece)
 
     print(f"Percentage of pieces used: {(len(just_pieces) / len(pieces)) * 100}%")
+
+    print(f"Root node has {len(MCTS.root.children)} children")
 
     if profiler_file_name:
         profiler.disable()
@@ -652,12 +676,12 @@ def main(profiler_file_name: str | None, iterations: int) -> None:
         
         profiler.dump_stats(prof_path)
 
-        dot_file_path = prof_filename.replace('.prof', '.dot')
-
-        MCTS.root.write_tree_to_dot(output_path=os.path.join("TrackLayoutV4/GraphViz/", dot_file_path),min_visits=2)
+    if dot_file_name:
+        chosen_path = best_track_node_path[-1].path if best_track_node_path else None
+        MCTS.root.write_tree_to_dot(output_path=os.path.join("TrackLayoutV4/GraphViz/", dot_file_name), highlight_path=chosen_path)
     # print_track(just_pieces)
     # print(MCTS.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
     show_track(just_pieces)
 
 if __name__ == "__main__":
-    main(None, 20000)
+    main(20000, dot_file_name="NoStartJunctionsTop10Moves.dot")
