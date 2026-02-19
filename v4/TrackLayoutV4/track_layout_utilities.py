@@ -152,8 +152,20 @@ def show_track(track: list[TrackPiece | Junction]) -> None:
     ax.add_patch(patch)
     ax.add_patch(Circle((0,0), radius=0.1, facecolor='red'))
 
-    ax.set_xlim(-6 - 0.1, 6 + 0.1)
-    ax.set_ylim(-6 - 0.1, 6 + 0.1)
+    # Calculate track bounds from vertices and auto-zoom
+    if verts:
+        xs = [v[0] for v in verts]
+        ys = [v[1] for v in verts]
+        min_x, max_x = min(xs), max(xs)
+        min_y, max_y = min(ys), max(ys)
+        
+        # Add padding
+        padding = 0.5
+        ax.set_xlim(min_x - padding, max_x + padding)
+        ax.set_ylim(min_y - padding, max_y + padding)
+    
+    # Set equal aspect ratio to prevent distortion and scaling
+    ax.set_aspect('equal', adjustable='box')
     
     plt.show(block=True) 
 

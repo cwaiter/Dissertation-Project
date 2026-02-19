@@ -2,6 +2,7 @@ import cProfile
 import math
 import os
 import yaml
+import threading
 
 from TrackLayoutV4.Classes.MCTS import MCTS
 from TrackLayoutV4.track_layout_utilities import STRAIGHT, CURVE, JUNCTION, show_track
@@ -119,9 +120,15 @@ def main(config_yaml_path: str) -> None:
         profiler.dump_stats(prof_path)
 
     if dot_file_name:
-        chosen_path = best_track_node_path[-1].path if best_track_node_path else None
-        MCTS.root.write_tree_to_dot(output_path=os.path.join("TrackLayoutV4/GraphViz/", dot_file_name), highlight_path=chosen_path)
-
+        def export_dot_file():
+            print(f"\nExporting search tree to Graphviz .dot file: {dot_file_name}")
+            chosen_path = best_track_node_path[-1].path if best_track_node_path else None
+            MCTS.root.write_tree_to_dot(output_path=os.path.join("TrackLayoutV4/GraphViz/", dot_file_name), highlight_path=chosen_path)
+        
+        # Use a separate thread as the dot file export can be slow for large trees and we don't want to block the main thread which shows the track
+        dot_thread = threading.Thread(target=export_dot_file, daemon=True)
+        dot_thread.start()
+    
     show_track(just_pieces)
 
 if __name__ == "__main__":

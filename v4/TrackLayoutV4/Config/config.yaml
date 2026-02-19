@@ -2,8 +2,8 @@ iterations: 20000
 profiler_file_name: null
 dot_file_name: "mcts_tree.dot"
 pieces:
-    straights: 8
-    curves: 8
+    straights: 10
+    curves: 10
     junctions: 0
 MCTS_values:
     c_val: 8
