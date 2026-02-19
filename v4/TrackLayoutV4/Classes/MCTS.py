@@ -1,43 +1,39 @@
 from collections import defaultdict
 import math
-from platform import node
 import random
 from typing import Sequence
 import networkx as nx
-from multiprocessing import Queue
 import time
 
 from TrackLayoutV4.Classes.BranchPoint import BranchPoint
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.MCTSNode import MCTSNode
-from TrackLayoutV4.Classes.Workers.SimulationWorker import SimulationWorker
-from TrackLayoutV4.Classes.Workers.ExpansionWorker import ExpansionWorker
 from TrackLayoutV4.Classes.Workers.WorkerPool import WorkerPool
 
 class MCTS:
-    MAX_CHILDREN_PER_NODE = 10
-    Cval=math.sqrt(2)
-    track_multiplier=49
-    branch_multiplier=30
-    loop_multiplier=21
-    partially_used_junction_multiplier=5
-    root: MCTSNode
-    pieces: list[str]
 
     @staticmethod
-    def build_values(pieces: list[str], Cval=10, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partially_used_junction_multiplier=5) -> None:
-        MCTS.Cval = Cval
+    def build_values(pieces: list[str], c_val=10, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partially_used_junction_multiplier=5, max_children_per_node=10) -> None:
+        MCTS.c_val = c_val
         MCTS.track_multiplier = track_multiplier
         MCTS.branch_multiplier = branch_multiplier
         MCTS.loop_multiplier = loop_multiplier
         MCTS.partially_used_junction_multiplier = partially_used_junction_multiplier
+        MCTS.max_children_per_node = max_children_per_node
         MCTS.root = MCTSNode(pieces, None)        
         MCTS.pieces = pieces
         MCTS.root.pieces_left = pieces.copy()
+        print("Starting values: ")
+        print(f"c_val: {MCTS.c_val}")
+        print(f"track_multiplier: {MCTS.track_multiplier}")
+        print(f"branch_multiplier: {MCTS.branch_multiplier}")
+        print(f"loop_multiplier: {MCTS.loop_multiplier}")
+        print(f"partially_used_junction_multiplier: {MCTS.partially_used_junction_multiplier}")
+        print(f"max_children_per_node: {MCTS.max_children_per_node}\n")
 
     @staticmethod
-    def search(iterations=10000) -> None:
+    def search(iterations=10000) -> list[MCTSNode]:
         """
         WU-UCT Algorithm Pseudocode from the paper:
         Input: environment emulator E, root tree node sroot, maximum simulation step Tmax, maximum simulation
@@ -73,12 +69,10 @@ class MCTS:
         # Keep expansion synchronous, parallelize only simulation rollouts.
         num_simulation_workers = 10
         max_pending_simulations = num_simulation_workers * 4
-        simulation_worker = WorkerPool(SimulationWorker, num_simulation_workers, MCTS.simulation, [MCTS.pieces, (MCTS.Cval, MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partially_used_junction_multiplier), False])
+        simulation_worker = WorkerPool(num_simulation_workers, MCTS.simulation, "Simulation Workers", [MCTS.pieces, (MCTS.c_val, MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partially_used_junction_multiplier)])
 
         completed_simulations = 0
         pending_simulations = 0
-
-        start_time = time.time()
 
         def merge_simulation_result(result: dict, pending_simulations: int, completed_simulations: int) -> tuple[int, int]:
             simulated_node: MCTSNode = result["result"]
@@ -96,6 +90,8 @@ class MCTS:
             simulation_worker.add_task(target_node, task_id)
             target_node.incomplete_update()
             return pending_simulations + 1, completed_simulations
+        
+        start_time = time.time()
 
         for iteration in range(iterations):
             # Selection Step
@@ -145,10 +141,10 @@ class MCTS:
             if pending_simulations % (iterations // 10) == 0 or pending_simulations < 10:
                 print(f"Processing remaining simulations: {completed_simulations}/{completed_simulations + pending_simulations}")
 
-        print("Search complete. Root rewards and visits:")
-        print(f"Rewards: {MCTS.root.reward}, Visits: {MCTS.root.visits}")
-
         simulation_worker.shutdown()
+
+        best_track_node_path = MCTS.find_best_track()
+        return best_track_node_path
 
     # The last implementation of this was wrong. Having children does not mean fully expanded. 
     # The selection must stop only at terminal or not fully expanded nodes, not just when children exist.
@@ -161,7 +157,7 @@ class MCTS:
 
     @staticmethod
     def expansion(node: MCTSNode) -> dict:
-        from TrackLayoutV4.track_layout_v4 import next_moves, JUNCTION
+        from TrackLayoutV4.track_layout_utilities import next_moves, JUNCTION
         
         if node.level == 2:
             pass
@@ -186,12 +182,12 @@ class MCTS:
                             continue
                         seen_signatures.add(sig)
                         node.untried_actions.append(action)
-                        if len(node.untried_actions) >= MCTS.MAX_CHILDREN_PER_NODE:
+                        if len(node.untried_actions) >= MCTS.max_children_per_node:
                             break
-                    if len(node.untried_actions) >= MCTS.MAX_CHILDREN_PER_NODE:
+                    if len(node.untried_actions) >= MCTS.max_children_per_node:
                         break
 
-        if len(node.children) >= MCTS.MAX_CHILDREN_PER_NODE:
+        if len(node.children) >= MCTS.max_children_per_node:
             node.untried_actions = []
             return {"parent": node, "child": None}
 
@@ -219,7 +215,7 @@ class MCTS:
 
     @staticmethod
     def simulation(node: MCTSNode, root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, show: bool = False) -> MCTSNode:
-        from TrackLayoutV4.track_layout_v4 import show_track, next_moves, print_track, JUNCTION
+        from TrackLayoutV4.track_layout_utilities import show_track, next_moves, print_track, JUNCTION
 
         # enhance simulation policy
         track: list[TrackPiece | Junction] = node.getTrackSoFar()
@@ -336,7 +332,7 @@ class MCTS:
     
     @staticmethod
     def evaluate_track(track: Sequence[TrackPiece | Junction], root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, branchPoints=None, verbose: bool = False) -> float:
-        from TrackLayoutV4.track_layout_v4 import JUNCTION
+        from TrackLayoutV4.track_layout_utilities import JUNCTION
 
         # each track is rated 0-100
         # 0 being a track with no pieces and 100 being the best track ever

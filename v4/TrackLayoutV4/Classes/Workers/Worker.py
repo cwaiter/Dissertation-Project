@@ -1,22 +1,16 @@
 from multiprocessing import Process, Queue, Value
-import os
 from typing import Callable, Any
 from queue import Empty
 import traceback
-import cProfile
-import pstats
-import io
-
 
 class Worker(Process):
-    def __init__(self, input_queue: Queue, output_queue: Queue, action: Callable, parameters: list[Any] | None = None, worker_type: str = "Worker"):
+    def __init__(self, input_queue: Queue, output_queue: Queue, action: Callable, parameters: list[Any] | None = None):
         super().__init__()
         self._queue = input_queue
         self._result_queue = output_queue
         self._unclaimed_results = {}
         self._action_params = parameters if parameters is not None else []
         self._action = action
-        self.type = worker_type
         self.daemon = True
         self._active_workers = Value('i', 0)  # Shared integer count
         self.start()

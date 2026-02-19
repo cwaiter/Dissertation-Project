@@ -2,7 +2,7 @@ import datetime
 import json
 import os
 from TrackLayoutV4.Classes.MCTS import MCTS
-from TrackLayoutV4.track_layout_v4 import STRAIGHT, CURVE, JUNCTION
+from TrackLayoutV4.track_layout_utilities import STRAIGHT, CURVE, JUNCTION
 
 # run track generator for x amount of times, collect results and output them to a file
 
@@ -115,12 +115,12 @@ def appendToFile(filename, c_val, iteration_num, track_length, num_pieces):
         json.dump(data, f, indent=2)
 
 def c_value_test(pieces, epochs=10):
-    filename = f"TrackLayoutV4/CValueTestResults/{len(pieces)}Pieces-{datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")}.json"
+    filename = f"TrackLayoutV4/CValueTest/Results/{len(pieces)}Pieces-{datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")}.json"
 
     for C in c_values:
         for iteration_num in iterations: 
             for _ in range(epochs):
-                MCTS.build_values(pieces, Cval=C)
+                MCTS.build_values(pieces, c_val=C)
                 MCTS.search(iteration_num)
                 best_track = MCTS.find_best_track()
                 appendToFile(filename, C, iteration_num, len(best_track), len(pieces))

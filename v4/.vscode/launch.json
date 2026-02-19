@@ -5,10 +5,10 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Python: Run track_layout_v4",
+            "name": "Python: Run main",
             "type": "debugpy",
             "request": "launch",
-            "module": "TrackLayoutV4.track_layout_v4",
+            "module": "TrackLayoutV4.main",
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "env": {
@@ -20,7 +20,7 @@
             "name": "Python: Run c value test",
             "type": "debugpy",
             "request": "launch",
-            "module": "TrackLayoutV4.C_value_test",
+            "module": "TrackLayoutV4.CValueTest.c_value_test",
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "env": {

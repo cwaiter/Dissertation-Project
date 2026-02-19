@@ -50,7 +50,7 @@ class MCTSNode:
         return track
 
     def is_terminal_node(self) -> bool:
-        from TrackLayoutV4.track_layout_v4 import next_moves
+        from TrackLayoutV4.track_layout_utilities import next_moves
 
         if self._is_terminal is not None:
             return self._is_terminal
@@ -114,7 +114,7 @@ class MCTSNode:
         parent_total = self.parent.visits + self.parent.unobservedVisits
         node_total = self.visits + self.unobservedVisits
 
-        C = MCTS.Cval
+        C = MCTS.c_val
 
         # If it has not been visited, set to inf, else, apply formula
         if self.visits == 0:

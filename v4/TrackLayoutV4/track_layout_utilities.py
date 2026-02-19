@@ -1,17 +1,12 @@
-import cProfile
 import math
 import matplotlib.pyplot as plt
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Circle
-from collections import Counter
-import os
 
 from TrackLayoutV4.Classes.Action import Action
 from TrackLayoutV4.Classes.Junction import Junction
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
 from TrackLayoutV4.Classes.BranchPoint import BranchPoint
-from TrackLayoutV4.Classes.MCTS import MCTS
-from TrackLayoutV4.track_display_utilities import add, do_bounding_boxes_intersect, doIntersect, flip, isHorizontal, sub, translate, translateV
 
 
 # constants
@@ -602,82 +597,117 @@ def print_track(track: list):
     ### this is a list of available pieces to choose from 
     ### - so far only STRAIGHT and CURVE have been implemented (as constants)
 
-def main(iterations: int, profiler_file_name: str | None = None, dot_file_name: str | None = None) -> None:
-    if profiler_file_name:
-        profiler = cProfile.Profile()
-        profiler.enable()
-        
-    pieces = [
-        STRAIGHT,
-        STRAIGHT,
-        STRAIGHT,
-        STRAIGHT,
-        STRAIGHT,
-        STRAIGHT,
-        STRAIGHT,
-        STRAIGHT,
-        CURVE,
-        CURVE,
-        CURVE,
-        CURVE,       
-        CURVE,
-        CURVE,
-        CURVE,
-        CURVE,
-    ]
+# translate the angle into a direction vector (of length one)
+def translate(angle: float) -> tuple[int, int]:
+    return (round(math.sin(math.radians(angle))), round(math.cos(math.radians(angle))))
 
-    count = Counter(pieces)
-
-    print("Starting MCTS with pieces: ")
+def translateV(point: tuple[float, float]) -> float:
+    (x, y) = point
+    return math.degrees(math.atan2(x, y)) % 360
     
-    for piece_type, qty in count.items():
-        print(f"{piece_type}: {qty}")
+def flip(angle: float) -> float:
+    return (angle + 180) % 360
 
-    # simple main program to act as a driver for the MCTS class
-    # takes a list of pieces which are defined below
-    # empty list will crash bc of the show_track function
+def isHorizontal(rotation: float) -> bool:
+    return rotation == 90 or rotation == 270
 
-    MCTS.build_values(pieces)
-    MCTS.search(iterations)
-    best_track_node_path = MCTS.find_best_track()
+def getAngleAsString(rotation: float) -> str:
+    if rotation == 0 or rotation == 360:
+        return 'N'
+    elif rotation == 90:
+        return 'E'
+    elif rotation == 180:
+        return 'S'
+    elif rotation == 270:
+        return 'W'
+    else:
+        return ''
 
-    if len(best_track_node_path) == 0:
-        print("no track found!")
-        return
+# function for adding tuples together
+def add(t1: tuple[float, float], t2: tuple[float, float]) -> tuple[float, float]:
+    (x1, y1) = t1
+    (x2, y2) = t2
+    return (x1+x2, y1+y2)
 
-    print("best track!")
+# function for subtracting tuples
+def sub(t1: tuple[float, float], t2: tuple[float, float]) -> tuple[float, float]:
+    (x1, y1) = t1
+    (x2, y2) = t2
+    return (x1-x2, y1-y2)
 
-    best_track = [node.piece for node in best_track_node_path if node.piece is not None]
-    MCTS.evaluate_track(best_track, root_pieces=pieces, branchPoints=best_track_node_path[-1].branchPoints if best_track_node_path else [], verbose=True)
+# function for calculating the distance between two points
+def calc_distance(t1: tuple[float, float], t2: tuple[float, float]) -> float:
+    (x1, y1) = t1
+    (x2, y2) = t2
+    return math.sqrt((x2-x1)**2 + (y2-y1)**2)
 
-    just_pieces = []
-    # print("track:")
-    for piece in best_track:
-        #print(piece)
-        just_pieces.append(piece)
+# function for calculating manhattan distance between points
+def manhattan_dist(p1: tuple[float, float], p2: tuple[float, float]) -> float:
+    (x1, y1) = p1
+    (x2, y2) = p2
+    return abs(x1 - x2) + abs(y1 - y2)
 
-    print(f"Percentage of pieces used: {(len(just_pieces) / len(pieces)) * 100}%")
+# checks if point q lies on line segment pr
+def onSegment(p: tuple[float, float], q: tuple[float, float], r: tuple[float, float]) -> bool: 
+    (px, py) = p
+    (qx, qy) = q
+    (rx, ry) = r
+    if ( (qx <= max(px, rx)) and (qx >= min(px, rx)) and 
+           (qy <= max(py, ry)) and (qy >= min(py, ry))): 
+        return True
+    return False
 
-    print(f"Root node has {len(MCTS.root.children)} children")
+def orientation(p: tuple[float, float], q: tuple[float, float], r: tuple[float, float]) -> int: 
+    # to find the orientation of an ordered triplet (p,q,r) 
+    # function returns the following values: 
+    # 0 : Collinear points 
+    # 1 : Clockwise points 
+    # 2 : Counterclockwise 
 
-    if profiler_file_name:
-        profiler.disable()
-        prof_base_path = f'TrackLayoutV4/ProfilerResults/Modified/'
+    (px, py) = p
+    (qx, qy) = q
+    (rx, ry) = r
         
-        # Count existing .prof files and create numbered filename, so we don't overwrite
-        prof_files = [f for f in os.listdir(prof_base_path) if f.endswith('.prof')]
-        count = len(prof_files)
-        prof_filename = f'{count+1}-{profiler_file_name}-{iterations}Iterations.prof'
-        prof_path = os.path.join(prof_base_path, prof_filename)
-        
-        profiler.dump_stats(prof_path)
+    val = (float(qy - py) * (rx - qx)) - (float(qx - px) * (ry - qy)) 
+    if (val > 0): 
+        # Clockwise orientation 
+        return 1
+    elif (val < 0): 
+        # Counterclockwise orientation 
+        return 2
+    else: 
+        # Collinear orientation 
+        return 0
 
-    if dot_file_name:
-        chosen_path = best_track_node_path[-1].path if best_track_node_path else None
-        MCTS.root.write_tree_to_dot(output_path=os.path.join("TrackLayoutV4/GraphViz/", dot_file_name), highlight_path=chosen_path)
-    # print_track(just_pieces)
-    # print(MCTS.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
-    show_track(just_pieces)
+# The main function that returns true if  
+# the line segment 'p1q1' and 'p2q2' intersect. 
+def doIntersect(p1: tuple[float, float], q1: tuple[float, float], p2: tuple[float, float], q2: tuple[float, float]) -> bool: 
+      
+    o1 = orientation(p1, q1, p2) 
+    o2 = orientation(p1, q1, q2) 
+    o3 = orientation(p2, q2, p1) 
+    o4 = orientation(p2, q2, q1) 
+  
+    # General case 
+    if ((o1 != o2) and (o3 != o4)): 
+        return True
+  
+    # Special Cases 
+    # p1 , q1 and p2 are collinear and p2 lies on segment p1q1 
+    if ((o1 == 0) and onSegment(p1, p2, q1)): 
+        return True
+    # p1 , q1 and q2 are collinear and q2 lies on segment p1q1 
+    if ((o2 == 0) and onSegment(p1, q2, q1)): 
+        return True
+    # p2 , q2 and p1 are collinear and p1 lies on segment p2q2 
+    if ((o3 == 0) and onSegment(p2, p1, q2)): 
+        return True
+    # p2 , q2 and q1 are collinear and q1 lies on segment p2q2 
+    if ((o4 == 0) and onSegment(p2, q1, q2)): 
+        return True
+    # If none of the cases 
+    return False
 
-if __name__ == "__main__":
-    main(10000, dot_file_name="NoStartJunctionsTop10Moves.dot")
+def do_bounding_boxes_intersect(bounding_box1, bounding_box2) -> bool:
+    """Fast AABB intersection check"""
+    return not (bounding_box1[2] < bounding_box2[0] or bounding_box1[0] > bounding_box2[2] or bounding_box1[3] < bounding_box2[1] or bounding_box1[1] > bounding_box2[3])

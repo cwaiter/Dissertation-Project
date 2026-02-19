@@ -2,7 +2,7 @@ Refactored code. Moved all classes to their own file for ease of debugging
 Created launch.json and tasks.json to speed up development. This runs the code automatically, and installs any missing packages
 Create profile_and_view.bat to reduce the time and complexity of profiling the code
 If there is a '/' in the ncalls column, that means the method is called recursivley. The number on the left is total calls, the number on the right is the top level (non-recursive) calls
-I noticed that track_display_utilities.py:63(orientation) was taking 22.99% of the compute timem for a 20 line function.
+I noticed that track_layout_utilities.py:63(orientation) was taking 22.99% of the compute timem for a 20 line function.
 It was being called 156,437,180 times with 4 junctions and 8 straights and curves.
 It takes in 3 points as touples of floats: p, q and, r. It then returns 0 if they are colinear, 1 if clockwise points and, 2 if counterclockwise
 This uses the determinant method
@@ -118,10 +118,10 @@ encoder.py(_iterencode) 1.2663 -> 2.5471 +1.2808s (+101.1%)
 encoder.py(_iterencode_dict) 1.1813 -> 2.4641 +1.2828s (+108.6%)
 encoder.py(_iterencode_list) 1.0975 -> 2.3846 +1.2871s (+117.3%)
 MCTSNode.py(is_terminal_node) 0.1090 -> 0.3265 +0.2175s (+199.6%)
-track_layout_v4.py(next_moves) 0.0845 -> 0.2586 +0.1741s (+206.0%)
-track_layout_v4.py(checkOverlap) 0.0595 -> 0.1870 +0.1275s (+214.3%)
+track_layout_utilities.py(next_moves) 0.0845 -> 0.2586 +0.1741s (+206.0%)
+track_layout_utilities.py(checkOverlap) 0.0595 -> 0.1870 +0.1275s (+214.3%)
 MCTSNode.py(__getstate__) 0.0833 -> 0.1813 +0.0980s (+117.7%)
-track_layout_v4.py(checkClipping) 0.0564 -> 0.1757 +0.1192s (+211.2%)
+track_layout_utilities.py(checkClipping) 0.0564 -> 0.1757 +0.1192s (+211.2%)
 Now trying 5
 That was worse 1.772s (14.2% slower)
 2 was to little parallelisation

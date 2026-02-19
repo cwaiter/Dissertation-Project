@@ -4,3 +4,4 @@ numpy
 snakeviz
 pandas
 seaborn
+PyYAML

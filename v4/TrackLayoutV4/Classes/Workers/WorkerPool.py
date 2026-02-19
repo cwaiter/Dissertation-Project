@@ -7,18 +7,16 @@ from TrackLayoutV4.Classes.Workers.Worker import Worker
 class WorkerPool:
     """Manages a pool of workers. Idea taken from WU-UCT GitHub repository."""
     
-    def __init__(self, worker_class: type, num_workers: int, action: Callable, parameters: list[Any] | None = None):
+    def __init__(self, num_workers: int, action: Callable, pool_name: str, parameters: list[Any] | None = None):
         self.input_queue = Queue()
         self.output_queue = Queue()
         self.workers: list[Worker] = []
         self.num_workers = num_workers
         self.active_count = 0
-        
+        self.pool_name = pool_name
+
         for _ in range(num_workers):
-            if parameters is None:
-                worker = worker_class(self.input_queue, self.output_queue, action)
-            else:
-                worker = worker_class(self.input_queue, self.output_queue, action, parameters)
+            worker = Worker(self.input_queue, self.output_queue, action, parameters)
             self.workers.append(worker)
     
     def add_task(self, task, task_id: str) -> None:
@@ -61,7 +59,7 @@ class WorkerPool:
         return not self.output_queue.empty()
     
     def shutdown(self) -> None:
-        print(f"Shutting down {self.workers[0].__class__.__name__} pool...")
+        print(f"\nShutting down {self.pool_name} pool...")
         for _ in range(self.num_workers):
             self.input_queue.put(None)
         for worker in self.workers:

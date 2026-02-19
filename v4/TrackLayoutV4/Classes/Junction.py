@@ -1,5 +1,4 @@
 from TrackLayoutV4.Classes.TrackPiece import TrackPiece
-from TrackLayoutV4.track_display_utilities import getAngleAsString
 
 class Junction:
     def __init__(self, type: str, straight: TrackPiece, curve: TrackPiece, location, rotation):
@@ -42,6 +41,7 @@ class Junction:
         )
 
     def __str__(self):
+        from TrackLayoutV4.track_layout_utilities import getAngleAsString
         return f"{self.type} JUNCTION @ {self.location} rotation: {getAngleAsString(self.rotation)} ({self.rotation}) \n\t{self.straight}\n\t{self.curve}"
     
     def __repr__(self):
