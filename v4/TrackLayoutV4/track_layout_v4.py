@@ -310,25 +310,25 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
     # if straight piece is available add all possibilities to the list
     if STRAIGHT in c_pieces_left:
         # create a new track piece at the end of the current one 
-        if second_last_piece_type != STRAIGHT: # ensure we don't add three consecutive straights
-            proposed_piece = TrackPiece(STRAIGHT, location, translate(rotation), rotation)
-            add_move_if_no_overlap(proposed_piece, current_track)
+        #if second_last_piece_type != STRAIGHT: # ensure we don't add three consecutive straights
+        proposed_piece = TrackPiece(STRAIGHT, location, translate(rotation), rotation)
+        add_move_if_no_overlap(proposed_piece, current_track)
 
     # if curve piece is available add all possibilities to the list
     if CURVE in c_pieces_left:
         #Ensure we don't add three consecutive curves
-        if second_last_piece_type != CURVE:
-            # for all right facing curves 
-            new_angle = abs((rotation + 45) % 360)
-            new_facing = abs((rotation + 90) % 360)
-            proposed_piece = TrackPiece(CURVE, location, translate(new_angle), new_facing)
-            add_move_if_no_overlap(proposed_piece, current_track)
+        #if second_last_piece_type != CURVE:
+        # for all right facing curves 
+        new_angle = abs((rotation + 45) % 360)
+        new_facing = abs((rotation + 90) % 360)
+        proposed_piece = TrackPiece(CURVE, location, translate(new_angle), new_facing)
+        add_move_if_no_overlap(proposed_piece, current_track)
 
-            # for all left facing curves
-            new_angle = abs((rotation - 45) % 360)
-            new_facing = abs((rotation - 90) % 360)
-            proposed_piece = TrackPiece(CURVE, location, translate(new_angle), new_facing)
-            add_move_if_no_overlap(proposed_piece, current_track)
+        # for all left facing curves
+        new_angle = abs((rotation - 45) % 360)
+        new_facing = abs((rotation - 90) % 360)
+        proposed_piece = TrackPiece(CURVE, location, translate(new_angle), new_facing)
+        add_move_if_no_overlap(proposed_piece, current_track)
 
     # if junction piece is available add all possibilities to the list
     if JUNCTION in c_pieces_left:
@@ -624,10 +624,6 @@ def main(iterations: int, profiler_file_name: str | None = None, dot_file_name: 
         CURVE,
         CURVE,
         CURVE,
-        JUNCTION,
-        JUNCTION,
-        JUNCTION,
-        JUNCTION,
     ]
 
     count = Counter(pieces)
@@ -684,4 +680,4 @@ def main(iterations: int, profiler_file_name: str | None = None, dot_file_name: 
     show_track(just_pieces)
 
 if __name__ == "__main__":
-    main(20000, dot_file_name="NoStartJunctionsTop10Moves.dot")
+    main(10000, dot_file_name="NoStartJunctionsTop10Moves.dot")

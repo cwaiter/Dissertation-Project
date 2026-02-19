@@ -55,38 +55,42 @@ class MCTSNode:
         if self._is_terminal is not None:
             return self._is_terminal
 
-        #Get list of next possible moves
-        current_track = []
-        if self.piece:
-            current_track = self.getTrackSoFar() + [self.piece]
+        # #Get list of next possible moves
+        # current_track = []
+        # if self.piece:
+        #     current_track = self.getTrackSoFar() + [self.piece]
         
-        if self.branchPoints is None:
-            self._is_terminal = False
-            return False
+        # if self.branchPoints is None:
+        #     self._is_terminal = False
+        #     return False
         
-        if len(self.branchPoints) == 0:
+        # if len(self.branchPoints) == 0:
+        #     self._is_terminal = True
+        #     return True
+        
+        # #Check if any branch point has possible moves
+        # for bp in self.branchPoints:
+        #     if next_moves(bp, self.pieces_left, current_track):
+        #         self._is_terminal = False
+        #         return False
+        if self.pieces_left is None or len(self.pieces_left) == 0:
             self._is_terminal = True
-            return True
-        
-        #Check if any branch point has possible moves
-        for bp in self.branchPoints:
-            if next_moves(bp, self.pieces_left, current_track):
-                self._is_terminal = False
-                return False
-        
-        self._is_terminal = True
-        return True
+        else:
+            self._is_terminal = False
+        return self._is_terminal
 
     def is_fully_expanded(self) -> bool:
         # if the node is terminal it cannot be expanded
         if self.is_terminal_node():
+            #print("Node is terminal, cannot be expanded")
             return True
-        
+        #print("Before check: ", len(self.children))
         # A node is fully expanded if it has children AND all actions have been tried
         # (untried_actions is empty AND we've generated actions before)
         if len(self.children) > 0 and len(self.untried_actions) == 0:
+            #print(len(self.children))
             return True
-        
+        #print("Node is not fully expanded")
         return False
         
     def ucb_select(self) -> "MCTSNode":

@@ -26,7 +26,7 @@ class MCTS:
     pieces: list[str]
 
     @staticmethod
-    def build_values(pieces: list[str], Cval=math.sqrt(2), track_multiplier=49, branch_multiplier=15, loop_multiplier=36, partially_used_junction_multiplier=5) -> None:
+    def build_values(pieces: list[str], Cval=10, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partially_used_junction_multiplier=5) -> None:
         MCTS.Cval = Cval
         MCTS.track_multiplier = track_multiplier
         MCTS.branch_multiplier = branch_multiplier
@@ -163,6 +163,9 @@ class MCTS:
     def expansion(node: MCTSNode) -> dict:
         from TrackLayoutV4.track_layout_v4 import next_moves, JUNCTION
         
+        if node.level == 2:
+            pass
+
         if node.is_terminal_node():
             return {"parent": node, "child": None}
 
@@ -438,8 +441,8 @@ class MCTS:
             branchMultiplier = MCTS.branch_multiplier
             loopMultiplier = MCTS.loop_multiplier
             partiallyUsedJunctionMultiplier = MCTS.partially_used_junction_multiplier
-        score += trackPercentage * trackMultiplier
-        score += branchPercentage * branchMultiplier
+        # score += trackPercentage * trackMultiplier
+        # score += branchPercentage * branchMultiplier
         score += loopPercentage * loopMultiplier
 
         score_pre_penalties = score
