@@ -4,7 +4,18 @@
     {
       "label": "Install dependencies",
       "type": "shell",
-      "command": ".\\.venv\\Scripts\\python.exe -m pip install -r ${workspaceFolder}\\TrackLayoutV4\\Config\\requirements.txt",
+      "windows": {
+        "command": ".\\.venv\\Scripts\\python.exe",
+        "args": ["-m", "pip", "install", "-r", "${workspaceFolder}\\TrackLayoutV4\\Config\\requirements.txt"]
+      },
+      "linux": {
+        "command": "./.venv/bin/python",
+        "args": ["-m", "pip", "install", "-r", "${workspaceFolder}/TrackLayoutV4/Config/requirements.txt"]
+      },
+      "osx": {
+        "command": "./.venv/bin/python",
+        "args": ["-m", "pip", "install", "-r", "${workspaceFolder}/TrackLayoutV4/Config/requirements.txt"]
+      },
       "problemMatcher": [],
       "group": {
         "kind": "build",
