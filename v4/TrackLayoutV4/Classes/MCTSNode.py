@@ -56,27 +56,28 @@ class MCTSNode:
             return self._is_terminal
 
         # #Get list of next possible moves
-        # current_track = []
-        # if self.piece:
-        #     current_track = self.getTrackSoFar() + [self.piece]
+        current_track = []
+        if self.piece:
+            current_track = self.getTrackSoFar() + [self.piece]
         
-        # if self.branchPoints is None:
-        #     self._is_terminal = False
-        #     return False
-        
-        # if len(self.branchPoints) == 0:
-        #     self._is_terminal = True
-        #     return True
-        
-        # #Check if any branch point has possible moves
-        # for bp in self.branchPoints:
-        #     if next_moves(bp, self.pieces_left, current_track):
-        #         self._is_terminal = False
-        #         return False
-        if self.pieces_left is None or len(self.pieces_left) == 0:
-            self._is_terminal = True
-        else:
+        if self.branchPoints is None:
             self._is_terminal = False
+            return False
+        
+        if len(self.branchPoints) == 0:
+            self._is_terminal = True
+            return True
+        
+        #Check if any branch point has possible moves
+        for bp in self.branchPoints:
+            if next_moves(bp, self.pieces_left, current_track):
+                self._is_terminal = False
+                return False
+        # if self.pieces_left is None or len(self.pieces_left) == 0:
+        #     self._is_terminal = True
+        # else:
+        #     self._is_terminal = False
+        self._is_terminal = True
         return self._is_terminal
 
     def is_fully_expanded(self) -> bool:
