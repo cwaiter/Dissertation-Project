@@ -71,6 +71,7 @@ def main(config_yaml_path: str) -> None:
     loop_multiplier = MCTS_config.get("loop_multiplier", 80)
     partially_used_junction_multiplier = MCTS_config.get("partially_used_junction_multiplier", 5)
     max_children_per_node = MCTS_config.get("max_children_per_node", 10)
+    num_of_simulation_workers = MCTS_config.get("num_of_simulation_workers", 10)
 
     if profiler_file_name:
         profiler = cProfile.Profile()
@@ -88,7 +89,8 @@ def main(config_yaml_path: str) -> None:
                       branch_multiplier=branch_multiplier, 
                       loop_multiplier=loop_multiplier, 
                       partially_used_junction_multiplier=partially_used_junction_multiplier, 
-                      max_children_per_node=max_children_per_node)
+                      max_children_per_node=max_children_per_node,
+                      num_of_simulation_workers=num_of_simulation_workers)
     
     best_track_node_path = MCTS.search(iterations)
 

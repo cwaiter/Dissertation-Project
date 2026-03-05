@@ -27,6 +27,18 @@
                 "PYTHONPATH": "${workspaceFolder}"
             },
             "preLaunchTask": "Install dependencies"
+        },
+        {
+            "name": "Python: Run timing test",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "TrackLayoutV4.TimingTest.timing_test",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "preLaunchTask": "Install dependencies"
         }
     ]
 }   

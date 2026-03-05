@@ -1,4 +1,4 @@
-iterations: 20000
+iterations: 80000
 profiler_file_name: null
 dot_file_name: "mcts_tree.dot"
 pieces:
@@ -12,3 +12,4 @@ MCTS_values:
     loop_multiplier: 80
     partially_used_junction_multiplier: 5
     max_children_per_node: 10
+    num_of_simulation_workers: 10

@@ -14,7 +14,7 @@ from TrackLayoutV4.Classes.Workers.WorkerPool import WorkerPool
 class MCTS:
 
     @staticmethod
-    def build_values(pieces: list[str], c_val=10, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partially_used_junction_multiplier=5, max_children_per_node=10) -> None:
+    def build_values(pieces: list[str], c_val=10, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partially_used_junction_multiplier=5, max_children_per_node=10, num_of_simulation_workers=10) -> None:
         """
         Initialises the MCTS tree with the given pieces and parameters. This should be called before starting the search.
 
@@ -31,7 +31,9 @@ class MCTS:
         :param partially_used_junction_multiplier: Multiplier penalty for partially used junctions.
         :type partially_used_junction_multiplier: int
         :param max_children_per_node: Maximum number of child nodes for each MCTS node.
-        :type max_children_per_node: int
+        :type max_children_per_node: int        
+        :param num_of_simulation_workers: Number of simulation workers for the MCTS search.
+        :type num_of_simulation_workers: int
         :return: None
         """
         MCTS.c_val = c_val
@@ -40,6 +42,7 @@ class MCTS:
         MCTS.loop_multiplier = loop_multiplier
         MCTS.partially_used_junction_multiplier = partially_used_junction_multiplier
         MCTS.max_children_per_node = max_children_per_node
+        MCTS.num_of_simulation_workers = num_of_simulation_workers
         MCTS.root = MCTSNode(pieces, None)        
         MCTS.pieces = pieces
         MCTS.root.pieces_left = pieces.copy()
@@ -49,7 +52,8 @@ class MCTS:
         print(f"branch_multiplier: {MCTS.branch_multiplier}")
         print(f"loop_multiplier: {MCTS.loop_multiplier}")
         print(f"partially_used_junction_multiplier: {MCTS.partially_used_junction_multiplier}")
-        print(f"max_children_per_node: {MCTS.max_children_per_node}\n")
+        print(f"max_children_per_node: {MCTS.max_children_per_node}")
+        print(f"num_of_simulation_workers: {MCTS.num_of_simulation_workers}\n")
 
     @staticmethod
     def search(iterations=10000) -> list[MCTSNode]:
@@ -86,7 +90,7 @@ class MCTS:
         end while
         """
         # Keep expansion synchronous, parallelize only simulation rollouts.
-        num_simulation_workers = 10
+        num_simulation_workers = MCTS.num_of_simulation_workers
         max_pending_simulations = num_simulation_workers * 4
         simulation_worker = WorkerPool(num_simulation_workers, MCTS.simulation, "Simulation Workers", [MCTS.pieces, (MCTS.c_val, MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partially_used_junction_multiplier)])
 
