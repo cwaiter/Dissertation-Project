@@ -20,15 +20,36 @@ class WorkerPool:
             self.workers.append(worker)
     
     def add_task(self, task, task_id: str) -> None:
+        """
+        Add a task to the input queue and increment the active worker count.
+
+        :param task: The task to be processed by a worker.
+        :type task: Any
+        :param task_id: A unique identifier for the task, used for tracking results.
+        :type task_id: str
+        :return: None
+        """
         self.input_queue.put((task, task_id))
         self.active_count += 1
     
-    def get_result(self):
+    def get_result(self) -> Any:
+        """
+        Get a result from the output queue and decrement the active worker count.
+
+        :return: The result from the output queue.
+        :rtype: Any
+        """
         result = self.output_queue.get()
         self.active_count -= 1
         return result
 
-    def try_get_result(self):
+    def try_get_result(self) -> Any | None:
+        """
+        Try to get a result from the output queue without blocking. If no result is available, return None.
+
+        :return: The result from the output queue or None.
+        :rtype: Any | None
+        """
         try:
             result = self.output_queue.get_nowait()
         except Empty:
@@ -37,6 +58,14 @@ class WorkerPool:
         return result
     
     def batch_get_results(self, max_results: int = None) -> list:
+        """
+        Get multiple results from the output queue.
+
+        :param max_results: The maximum number of results to retrieve.
+        :type max_results: int | None
+        :return: A list of results from the output queue.
+        :rtype: list
+        """
         results = []
         limit = max_results if max_results is not None else self.active_count
         
@@ -51,17 +80,35 @@ class WorkerPool:
     
     @property
     def fully_occupied(self) -> bool:
+        """
+        Check if all workers are currently occupied with tasks.
+
+        :return: True if all workers are occupied, False otherwise.
+        :rtype: bool
+        """
         return self.active_count == self.num_workers
     
     @property
     def has_results(self) -> bool:
-        """Check if there are results available without blocking."""
+        """
+        Check if there are results available without blocking.
+
+        :return: True if there are results available, False otherwise.
+        :rtype: bool
+        """
         return not self.output_queue.empty()
     
     def shutdown(self) -> None:
+        """
+        Gracefully shut down all worker processes by sending a termination signal and waiting for them to finish.
+
+        :return: None
+        """
         print(f"\nShutting down {self.pool_name} pool...")
+
         for _ in range(self.num_workers):
             self.input_queue.put(None)
+        
         for worker in self.workers:
             worker.join(timeout=2)
             if worker.is_alive():

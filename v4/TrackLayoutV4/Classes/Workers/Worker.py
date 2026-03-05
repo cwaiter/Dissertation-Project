@@ -4,6 +4,9 @@ from queue import Empty
 import traceback
 
 class Worker(Process):
+    """
+    A worker process for handling tasks in a parallel processing setup.
+    """
     def __init__(self, input_queue: Queue, output_queue: Queue, action: Callable, parameters: list[Any] | None = None):
         super().__init__()
         self._queue = input_queue
@@ -26,6 +29,9 @@ class Worker(Process):
         self._active_workers.value = value
     
     def run(self) -> None:
+        """
+        The main execution loop for the worker process.
+        """
         # Start profiling with cProfile
         # profiler = cProfile.Profile()
         # profiler.enable()
@@ -68,7 +74,7 @@ class Worker(Process):
             self.active_workers -= 1
 
     def get_result(self):
-        """Get a result from the queue and decrement active_workers"""
+        """Get a result from the queue and decrement ``active_workers`` count"""
         result = self._result_queue.get()
         self.active_workers -= 1
         return result

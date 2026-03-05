@@ -15,6 +15,25 @@ class MCTS:
 
     @staticmethod
     def build_values(pieces: list[str], c_val=10, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partially_used_junction_multiplier=5, max_children_per_node=10) -> None:
+        """
+        Initialises the MCTS tree with the given pieces and parameters. This should be called before starting the search.
+
+        :param pieces: List of track pieces to use in the MCTS search.
+        :type pieces: list[str]
+        :param c_val: Exploration parameter for the UCB1 formula.
+        :type c_val: float
+        :param track_multiplier: Multiplier for the track score.
+        :type track_multiplier: int
+        :param branch_multiplier: Multiplier for the branch score.
+        :type branch_multiplier: int
+        :param loop_multiplier: Multiplier for the loop score.
+        :type loop_multiplier: int
+        :param partially_used_junction_multiplier: Multiplier penalty for partially used junctions.
+        :type partially_used_junction_multiplier: int
+        :param max_children_per_node: Maximum number of child nodes for each MCTS node.
+        :type max_children_per_node: int
+        :return: None
+        """
         MCTS.c_val = c_val
         MCTS.track_multiplier = track_multiplier
         MCTS.branch_multiplier = branch_multiplier
@@ -145,11 +164,17 @@ class MCTS:
 
         best_track_node_path = MCTS.find_best_track()
         return best_track_node_path
-
-    # The last implementation of this was wrong. Having children does not mean fully expanded. 
-    # The selection must stop only at terminal or not fully expanded nodes, not just when children exist.
+    
     @staticmethod
     def selection(node: MCTSNode) -> MCTSNode:
+        """
+        Selects the next node to explore in the MCTS tree.
+        
+        :param node: The current MCTSNode to start selection from.
+        :type node: MCTSNode
+        :return: The selected MCTSNode for expansion or simulation.
+        :rtype: MCTSNode
+        """
         while not node.is_terminal_node() and node.is_fully_expanded():
             next_node = node.ucb_select()
             node = next_node
@@ -157,6 +182,14 @@ class MCTS:
 
     @staticmethod
     def expansion(node: MCTSNode) -> dict:
+        """
+        Expands the given MCTSNode by creating a new child node.
+        
+        :param node: The MCTSNode to expand.
+        :type node: MCTSNode
+        :return: A dictionary containing the updated node, and the new child node.
+        :rtype: dict
+        """
         from TrackLayoutV4.track_layout_utilities import next_moves, JUNCTION
         
         if node.level == 2:
@@ -215,6 +248,20 @@ class MCTS:
 
     @staticmethod
     def simulation(node: MCTSNode, root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, show: bool = False) -> MCTSNode:
+        """
+        Simulates a random rollout from the given MCTSNode and returns the node with the updated reward.
+
+        :param node: The MCTSNode to simulate from.
+        :type node: MCTSNode
+        :param root_pieces: The original list of pieces available at the root of the MCTS tree, used for scoring.
+        :type root_pieces: list[str]
+        :param config: The configuration parameters for the simulation.
+        :type config: tuple[float, float, float, float]
+        :param show: Whether to display the track during simulation.
+        :type show: bool
+        :return: The MCTSNode with the updated reward after simulation.
+        :rtype: MCTSNode
+        """
         from TrackLayoutV4.track_layout_utilities import show_track, next_moves, print_track, JUNCTION
 
         # enhance simulation policy
@@ -332,6 +379,22 @@ class MCTS:
     
     @staticmethod
     def evaluate_track(track: Sequence[TrackPiece | Junction], root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, branchPoints=None, verbose: bool = False) -> float:
+        """
+        Evaluates the quality of a given track based on various criteria.
+
+        :param track: The list of track pieces and junctions forming the track.
+        :type track: Sequence[TrackPiece | Junction]
+        :param root_pieces: The original list of pieces available at the root of the MCTS tree, used for scoring.
+        :type root_pieces: list[str]
+        :param config: The configuration parameters for the evaluation.
+        :type config: tuple[float, float, float, float]
+        :param branchPoints: The list of branch points in the track.
+        :type branchPoints: list[BranchPoint]
+        :param verbose: Whether to display detailed evaluation information.
+        :type verbose: bool
+        :return: The evaluated score of the track.
+        :rtype: float
+        """
         from TrackLayoutV4.track_layout_utilities import JUNCTION
 
         # each track is rated 0-100
@@ -437,40 +500,40 @@ class MCTS:
             branchMultiplier = MCTS.branch_multiplier
             loopMultiplier = MCTS.loop_multiplier
             partiallyUsedJunctionMultiplier = MCTS.partially_used_junction_multiplier
-        # score += trackPercentage * trackMultiplier
-        # score += branchPercentage * branchMultiplier
+        score += trackPercentage * trackMultiplier
+        score += branchPercentage * branchMultiplier
         score += loopPercentage * loopMultiplier
 
         score_pre_penalties = score
         partially_used_junction_penalty = 0
         bad_branches = 0
 
-        if junc_in_track > 0:
-            bad_branches = 0
-            for piece in track:
-                if not isinstance(piece, Junction):
-                    continue
+        # if junc_in_track > 0:
+        #     bad_branches = 0
+        #     for piece in track:
+        #         if not isinstance(piece, Junction):
+        #             continue
                 
-                # Check degrees at junction location and both endpoints
-                junction_degree = degree_counts.get(piece.location, 0)
-                straight_end_degree = degree_counts.get(piece.straight.getEnd(), 0)
-                curve_end_degree = degree_counts.get(piece.curve.getEnd(), 0)
+        #         # Check degrees at junction location and both endpoints
+        #         junction_degree = degree_counts.get(piece.location, 0)
+        #         straight_end_degree = degree_counts.get(piece.straight.getEnd(), 0)
+        #         curve_end_degree = degree_counts.get(piece.curve.getEnd(), 0)
                 
-                if verbose:
-                    print(f"Junction at {piece.location}: center_deg={junction_degree}, straight_end_deg={straight_end_degree}, curve_end_deg={curve_end_degree}")
+        #         if verbose:
+        #             print(f"Junction at {piece.location}: center_deg={junction_degree}, straight_end_deg={straight_end_degree}, curve_end_deg={curve_end_degree}")
                 
-                # A good junction should have:
-                # - degree 2 or 3 at center (2 for root junction, 3 for regular with incoming)
-                # - degree >= 2 at both endpoints (the junction piece + at least one continuing piece)
-                # If an endpoint has degree 1, it's a dead end
-                if junction_degree < 2 or junction_degree > 3 or straight_end_degree < 2 or curve_end_degree < 2:
-                    bad_branches += 1
-                    if verbose:
-                        print(f"  → BAD BRANCH")
+        #         # A good junction should have:
+        #         # - degree 2 or 3 at center (2 for root junction, 3 for regular with incoming)
+        #         # - degree >= 2 at both endpoints (the junction piece + at least one continuing piece)
+        #         # If an endpoint has degree 1, it's a dead end
+        #         if junction_degree < 2 or junction_degree > 3 or straight_end_degree < 2 or curve_end_degree < 2:
+        #             bad_branches += 1
+        #             if verbose:
+        #                 print(f"  → BAD BRANCH")
 
-            mismatch_ratio = bad_branches / junc_in_track if junc_in_track > 0 else 0
-            partially_used_junction_penalty = mismatch_ratio * partiallyUsedJunctionMultiplier
-            score -= partially_used_junction_penalty
+        #     mismatch_ratio = bad_branches / junc_in_track if junc_in_track > 0 else 0
+        #     partially_used_junction_penalty = mismatch_ratio * partiallyUsedJunctionMultiplier
+        #     score -= partially_used_junction_penalty
 
         if verbose:
             print(f"Track percentage:\t\t{(len(track) / total_pieces) * 100:.2f}%\t{len(track)} / {total_pieces}")
@@ -484,6 +547,12 @@ class MCTS:
                 
     @staticmethod
     def find_best_track() -> list[MCTSNode]:
+        """
+        Traverses the MCTS tree to find the best track based on the highest level (longest path from root) and then tie-breaking by reward and visits.
+
+        :return: A list of MCTSNodes representing the path to the best track found in the MCTS tree.
+        :rtype: list[MCTSNode]
+        """
         # choose the node with the largest level, then tie-break by reward and visits
         best_node: MCTSNode | None = None
         max_level = -1

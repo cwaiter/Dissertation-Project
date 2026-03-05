@@ -58,13 +58,13 @@ def main(config_yaml_path: str) -> None:
         exit(1)
 
     with open(config_yaml_path, 'r') as f:
-        config = yaml.safe_load(f)
+        config : dict = yaml.safe_load(f)
 
     iterations = config.get("iterations", 10000)
     profiler_file_name = config.get("profiler_file_name", None)
     dot_file_name = config.get("dot_file_name", None)
     pieces_config = config.get("pieces", {"straights": 4, "curves": 4, "junctions": 0})
-    MCTS_config = config.get("MCTS_values", {})
+    MCTS_config : dict = config.get("MCTS_values", {})
     c_val = MCTS_config.get("c_val", math.sqrt(2))
     track_multiplier = MCTS_config.get("track_multiplier", 10)
     branch_multiplier = MCTS_config.get("branch_multiplier", 10)
