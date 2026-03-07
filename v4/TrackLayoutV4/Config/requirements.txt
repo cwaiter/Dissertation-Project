@@ -1,7 +1,6 @@
 NetworkX
 matplotlib
 numpy
-snakeviz
 pandas
 seaborn
 PyYAML

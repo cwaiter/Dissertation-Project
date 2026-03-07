@@ -5,11 +5,11 @@ from typing import Sequence
 import networkx as nx
 import time
 
-from TrackLayoutV4.Classes.BranchPoint import BranchPoint
-from TrackLayoutV4.Classes.Junction import Junction
-from TrackLayoutV4.Classes.TrackPiece import TrackPiece
-from TrackLayoutV4.Classes.MCTSNode import MCTSNode
-from TrackLayoutV4.Classes.Workers.WorkerPool import WorkerPool
+from Classes.BranchPoint import BranchPoint
+from Classes.Junction import Junction
+from Classes.TrackPiece import TrackPiece
+from Classes.MCTSNode import MCTSNode
+from Classes.Workers.WorkerPool import WorkerPool
 
 class MCTS:
 
@@ -194,7 +194,7 @@ class MCTS:
         :return: A dictionary containing the updated node, and the new child node.
         :rtype: dict
         """
-        from TrackLayoutV4.track_layout_utilities import next_moves, JUNCTION
+        from track_layout_utilities import next_moves, JUNCTION
         
         if node.level == 2:
             pass
@@ -266,7 +266,7 @@ class MCTS:
         :return: The MCTSNode with the updated reward after simulation.
         :rtype: MCTSNode
         """
-        from TrackLayoutV4.track_layout_utilities import show_track, next_moves, print_track, JUNCTION
+        from track_layout_utilities import show_track, next_moves, print_track, JUNCTION
 
         # enhance simulation policy
         track: list[TrackPiece | Junction] = node.getTrackSoFar()
@@ -399,7 +399,7 @@ class MCTS:
         :return: The evaluated score of the track.
         :rtype: float
         """
-        from TrackLayoutV4.track_layout_utilities import JUNCTION
+        from track_layout_utilities import JUNCTION
 
         # each track is rated 0-100
         # 0 being a track with no pieces and 100 being the best track ever

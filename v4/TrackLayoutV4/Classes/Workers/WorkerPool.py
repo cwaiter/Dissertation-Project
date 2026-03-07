@@ -1,7 +1,7 @@
 from multiprocessing import Queue
 from typing import Callable, Any
 from queue import Empty
-from TrackLayoutV4.Classes.Workers.Worker import Worker
+from Classes.Workers.Worker import Worker
 
 
 class WorkerPool:

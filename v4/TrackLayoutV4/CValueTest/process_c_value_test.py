@@ -5,7 +5,7 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 def main():
-    json_results_base_path = f'TrackLayoutV4/CValueTest/Results/'
+    json_results_base_path = f'CValueTest/Results/'
 
     json_result_files = [f for f in os.listdir(json_results_base_path) if f.endswith('.json')]
 

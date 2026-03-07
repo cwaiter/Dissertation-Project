@@ -6,15 +6,15 @@
       "type": "shell",
       "windows": {
         "command": ".\\.venv\\Scripts\\python.exe",
-        "args": ["-m", "pip", "install", "-r", "${workspaceFolder}\\TrackLayoutV4\\Config\\requirements.txt"]
+        "args": ["-m", "pip", "install", "-r", "${workspaceFolder}\\Config\\requirements.txt"]
       },
       "linux": {
         "command": "./.venv/bin/python",
-        "args": ["-m", "pip", "install", "-r", "${workspaceFolder}/TrackLayoutV4/Config/requirements.txt"]
+        "args": ["-m", "pip", "install", "-r", "${workspaceFolder}/Config/requirements.txt"]
       },
       "osx": {
         "command": "./.venv/bin/python",
-        "args": ["-m", "pip", "install", "-r", "${workspaceFolder}/TrackLayoutV4/Config/requirements.txt"]
+        "args": ["-m", "pip", "install", "-r", "${workspaceFolder}/Config/requirements.txt"]
       },
       "problemMatcher": [],
       "group": {

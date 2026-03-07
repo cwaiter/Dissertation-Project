@@ -4,10 +4,10 @@ import json
 import os
 import shutil
 import subprocess
-from TrackLayoutV4.Classes.Action import Action
-from TrackLayoutV4.Classes.Junction import Junction
-from TrackLayoutV4.Classes.TrackPiece import TrackPiece
-from TrackLayoutV4.Classes.BranchPoint import BranchPoint
+from Classes.Action import Action
+from Classes.Junction import Junction
+from Classes.TrackPiece import TrackPiece
+from Classes.BranchPoint import BranchPoint
 import uuid
 
 class MCTSNode:
@@ -50,7 +50,7 @@ class MCTSNode:
         return track
 
     def is_terminal_node(self) -> bool:
-        from TrackLayoutV4.track_layout_utilities import next_moves
+        from track_layout_utilities import next_moves
 
         if self._is_terminal is not None:
             return self._is_terminal
@@ -109,7 +109,7 @@ class MCTSNode:
         if self._ucb_cache is not None:
             return self._ucb_cache
         
-        from TrackLayoutV4.Classes.MCTS import MCTS
+        from Classes.MCTS import MCTS
         # get the root visits and define our constant
         parent_total = self.parent.visits + self.parent.unobservedVisits
         node_total = self.visits + self.unobservedVisits

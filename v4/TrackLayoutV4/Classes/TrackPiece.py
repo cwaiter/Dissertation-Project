@@ -7,7 +7,7 @@ class TrackPiece:
         self._cached_bounding_box = None
 
     def getEnd(self) -> tuple[float, float]:
-        from TrackLayoutV4.track_layout_utilities import add
+        from track_layout_utilities import add
         # quick function to locate the end point of a track piece
         return add(self.location, self.length)
     
@@ -43,19 +43,19 @@ class TrackPiece:
         return self.type == other.type and self.location == other.location and self.length == other.length and self.rotation == other.rotation
     
     def __lt__(self, other):
-        from TrackLayoutV4.track_layout_utilities import calc_distance
+        from track_layout_utilities import calc_distance
         if not isinstance(other, TrackPiece):
             return False
         return calc_distance((0,0), self.getEnd()) < calc_distance((0,0), other.getEnd())
     
     def __le__(self, other):
-        from TrackLayoutV4.track_layout_utilities import calc_distance
+        from track_layout_utilities import calc_distance
         if not isinstance(other, TrackPiece):
             return False
         return calc_distance((0,0), self.getEnd()) <= calc_distance((0,0), other.getEnd())
 
     def __str__(self):
-        from TrackLayoutV4.track_layout_utilities import getAngleAsString
+        from track_layout_utilities import getAngleAsString
         return f"{self.type}, {self.location}, {self.length}, {getAngleAsString(self.rotation)} ({self.rotation})"
     
     def __repr__(self):

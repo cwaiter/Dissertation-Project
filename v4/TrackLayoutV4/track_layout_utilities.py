@@ -3,10 +3,10 @@ import matplotlib.pyplot as plt
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Circle
 
-from TrackLayoutV4.Classes.Action import Action
-from TrackLayoutV4.Classes.Junction import Junction
-from TrackLayoutV4.Classes.TrackPiece import TrackPiece
-from TrackLayoutV4.Classes.BranchPoint import BranchPoint
+from Classes.Action import Action
+from Classes.Junction import Junction
+from Classes.TrackPiece import TrackPiece
+from Classes.BranchPoint import BranchPoint
 
 
 # constants

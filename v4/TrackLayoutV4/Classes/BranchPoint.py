@@ -11,7 +11,7 @@ class BranchPoint:
             return False
 
     def __str__(self):
-        from TrackLayoutV4.track_layout_utilities import getAngleAsString
+        from track_layout_utilities import getAngleAsString
         return f"BranchPoint @ ({self.location} -> {getAngleAsString(self.rotation)} ({self.rotation}))"
     
     def __repr__(self):

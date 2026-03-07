@@ -67,7 +67,7 @@ class Worker(Process):
         finally:
             # Stop profiling and save results
             # profiler.disable()
-            # prof_path = f'TrackLayoutV4/ProfilerResults/Modified/worker_{self.type}_{os.getpid()}.prof'
+            # prof_path = f'ProfilerResults/Modified/worker_{self.type}_{os.getpid()}.prof'
             # profiler.dump_stats(prof_path)
             # print(f"{self.type} profile saved to {prof_path}", flush=True)
             # print(traceback.format_exc(), flush=True)

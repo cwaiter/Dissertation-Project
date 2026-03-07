@@ -1,8 +1,8 @@
 import datetime
 import json
 import os
-from TrackLayoutV4.Classes.MCTS import MCTS
-from TrackLayoutV4.track_layout_utilities import STRAIGHT, CURVE, JUNCTION
+from Classes.MCTS import MCTS
+from track_layout_utilities import STRAIGHT, CURVE, JUNCTION
 
 # run track generator for x amount of times, collect results and output them to a file
 
@@ -115,7 +115,7 @@ def appendToFile(filename, number_of_workers: int, iteration_num: int, elapsed_t
         json.dump(data, f, indent=2)
 
 def timing_test(pieces, epochs=10):
-    filename = f"TrackLayoutV4/TimingTest/Results/{len(pieces)}Pieces-{datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")}.json"
+    filename = f"TimingTest/Results/{len(pieces)}Pieces-{datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")}.json"
 
     for num_workers in number_of_workers:
         for iteration_num in iterations: 
