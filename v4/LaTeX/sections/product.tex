@@ -1,13 +1,35 @@
 \section{Product}\label{product}
 
-
-
 \subsection{Implementation}
-Provide implementation details: language used, architecture (e.g. server and client, or hub and spoke). Explain how you secured personal details.
+% Provide implementation details: language used, architecture (e.g. server and client, or hub and spoke). Explain how you secured personal details.
+As described in Section~\ref{process}, the system was implemented following the Waterfall development methodology. The implementation  stage focused on translating the 
+design decisions described in the previous chapter into a working system.
+
+The generator was implemented in Python using Visual Studio Code as the development environment. The architecture follows a modular structure in which different 
+components handle configuration, track generation, and visualisation independently. This structure was chosen to reduce coupling between components and improve 
+maintainability.
+
+GraphViz was used to generate visual representations of the search tree produced by the generator. These visualisations assisted both development and debugging by 
+allowing the behaviour of the generation algorithm to be inspected more easily.
 
 \subsection{Verification \& Validation}
 
-How did you verify that your software was debugged and worked correctly?
+% How did you verify that your software was debugged and worked correctly?
 
-How did you validate that you had implemented all the functional and non-functional requirements?
+% How did you validate that you had implemented all the functional and non-functional requirements?
 
+The verification process described in Section~\ref{process} focused on ensuring that the generator behaved correctly and that the implementation was free from 
+significant errors. Testing was performed throughout development to confirm that individual components functioned as expected.
+
+Multiple tracks were generated using a variety of configuration parameters in order to test the behaviour of the generator under different conditions. The resulting 
+structures were analysed to ensure that the generator consistently produced valid and high-quality tracks.
+
+GraphViz was also used to visualise the search tree generated during the Monte Carlo Tree Search process. These visualisations made it easier to identify issues in the 
+search algorithm that were not immediately obvious from raw data.
+
+When optimising the performance of the algorithm, performance profiling was run and the results were saved. This would then be repeated with a new optimisation, and the
+results of these compared. This validated that the changes did indeed improve performance, while also guiding future optimisation efforts. 
+
+Validation was carried out by comparing the behaviour of the implemented system against the functional and non-functional requirements identified earlier in the project. 
+Each requirement was reviewed to confirm that it had been successfully implemented and that the generator provided the intended configurability and flexibility 
+improvements over the previous version described in \cite{Quinn2024-Dissertation}.

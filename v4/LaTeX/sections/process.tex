@@ -1,72 +1,141 @@
 
 \section{Specification \& Design}\label{process}
 
-Describe all details of the  design and procedures used to achieve the project objectives. Do this chronologically. 
+% Describe all details of the  design and procedures used to achieve the project objectives. Do this chronologically. 
 
 
-It should be detailed enough to allow for an assessment of the rigour of your process, and, in the case of research projects, in terms of how well grounded your research is in the research literature. In these cases, refer back to relevant sections in the previous chapter.
+% It should be detailed enough to allow for an assessment of the rigour of your process, and, in the case of research projects, in terms of how well grounded your 
+% research is in the research literature. 
+% In these cases, refer back to relevant sections in the previous chapter.
 
-Say which  software lifecycle approach you used e.g., Waterfall, Spiral, Agile. 
+% Say which  software lifecycle approach you used e.g., Waterfall, Spiral, Agile. 
 
-How did you gather user requirements?
+% How did you gather user requirements?
 
 \subsection{Methodology}
-Which methodology did you choose?
+% Which methodology did you choose?
+The Waterfall Methodology was chosen for this project. This involves a rigid process where each stage is started only after the proceeding stage is completed. These stages are \cite{Atlassian2025-bc}: 
+
+\begin{description}
+  \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussion with Andrew Abel was used to generate some requirements
+  that were not able to be added to the previous version. The second method was evaluating the previous version. This was approached from a user perspective, and requirements were added where there were improvements that
+  could have been made.  
+
+  \item[Design:] One major design decision that was made was to focus on configurability and testing. A key useability limitation of the previous version described in \cite{Quinn2024-Dissertation} was the difficulty modifying
+  parameters or variables. This limited a user's ability to generate tracks that matched their specific requirements. 
+  
+  In addition, the code was very tightly coupled. This means that components were heavily dependant on one another. As a result, even small modifications were time consuming, while being very likely to introduce errors in 
+  seemingly unrelated portions of the codebase. 
+
+  To mitigate these issues going forward, the new version of the generator was designed with a specific focus on flexibility and configurability. At every stage, each component was specifically designed to be as independent
+  and modular as possible. All important configuration values were also moved to a single place, making it dramatically easier for users to fine tune the generator to their specific requirements.
+
+  \item[Implementation:] The generator was written entirely in Python with Visual Studio Code as the integrated development environment. Python was chosen as it was 
+  compatible with the previous version of the project described in \cite{Quinn2024-Dissertation}, allowing for the reuse of portions of the previous version as needed.
+  
+  GraphViz was also used in the development process to create visual representations of the MCTS tree. These visualisation vital in discovering issues with the 
+  generator that were not easy to identify from the raw data alone. This made it significantly easier to debug the generator during development. 
+
+  \item[Verification:] The verification process focused on ensuring the updated generator satisfied both the requirements for the new version, as well as the requirements
+  for the previous version. Testing was carried out to ensure the generator behaved correctly, and that changes to any of the parameters were correctly applied and the output
+  of the generator was as expected. 
+
+  A key part of the verification was generating multiple tracks, each with different parameters. These were then analysed and compared to ensure the tracks were high quality.
+  GraphViz was used to render the search tree into a graph for each of the tracks, allowing for the easier identification of issues with the searching algorithm. 
+
+  Through this process, errors in the track generation process were identified and fixed, ensuring the final system performed as expected and produced high quality tracks.
+
+  \item[Maintenance:] While long-term maintenance was outwith the scope of the project, Andrew Abel expressed the desire for this project to be worked upon in future years. 
+  With this in mind, the project was designed in such a way that ensures future projects can modify and extend this work in whatever way necessary. This was achieved in part
+  by reducing the coupling of components in the codebase. This ensures that future projects can amend or swap out components with minimal refactoring required.
+\end{description}
 
 \subsection{Analysis}
-How did you decide on the particular software artifact you decided to develop?
+% How did you decide on the particular software artifact you decided to develop?
+The software artifact developed in this project was chosen as a continuation of a previous project \cite{Quinn2024-Dissertation}. The previous project was fundamentally
+sound and was capable of generating good tracks. However there were limitations with the implementation of the generator, which this project addresses. It was difficult
+to configure, and the components were very tightly coupled, making modifications difficult. 
+
+Developing an improved version of the generator provided an opportunity to address these issues, and make the generator better from both a user and developer perspective.
+By improving upon the existing generator, instead of starting from scratch, this project could focus on performance and useability rather than attempting to re-build the
+fundamentals from the ground up. 
 
 \subsection{Requirements}
-Here you explain what the functional and non-functional requirements are. Explain how you prioritised them. 
-  See \url{https://www.nuclino.com/articles/functional-requirements} for more information. 
+% Here you explain what the functional and non-functional requirements are. Explain how you prioritised them. 
+%   See \url{https://www.nuclino.com/articles/functional-requirements} for more information. 
 
-   \textbf{Functional requirement:} "The system must \textbf{\emph{do}} [requirement]."
+%    \textbf{Functional requirement:} "The system must \textbf{\emph{do}} [requirement]."
 
-    \textbf{Non-functional requirement:} "The system shall \textbf{\emph{be}} [requirement]."
-
-
-Well-written functional requirements typically have the following characteristics:
-\begin{description}
+%     \textbf{Non-functional requirement:} "The system shall \textbf{\emph{be}} [requirement]."
 
 
+% Well-written functional requirements typically have the following characteristics:
+% \begin{description}
 
-    \item[Necessary:] Although functional requirements may have different priority, every one of them needs to relate to a particular business goal or user requirement.
 
-  \item[Concise:] Use simple and easy-to-understand language without any unnecessary jargon to prevent confusion or misinterpretations.
 
- \item[Attainable:] All requirements you include need to be realistic within the time and budget constraints set in the business requirements document.
+%     \item[Necessary:] Although functional requirements may have different priority, every one of them needs to relate to a particular business goal or user requirement.
 
- \item[Granular:] Do not try to combine many requirements within one. The more precise and granular your requirements are, the easier it is to manage them.
+%   \item[Concise:] Use simple and easy-to-understand language without any unnecessary jargon to prevent confusion or misinterpretations.
 
- \item[Consistent:] Make sure the requirements do not contradict each other and use consistent terminology.
+%  \item[Attainable:] All requirements you include need to be realistic within the time and budget constraints set in the business requirements document.
 
- \item[Verifiable:] It should be possible to determine whether the requirement has been met at the end of the project.
-    \end{description}
+%  \item[Granular:] Do not try to combine many requirements within one. The more precise and granular your requirements are, the easier it is to manage them.
+
+%  \item[Consistent:] Make sure the requirements do not contradict each other and use consistent terminology.
+
+%  \item[Verifiable:] It should be possible to determine whether the requirement has been met at the end of the project.
+%     \end{description}
+
+% \subsubsection{Functional Requirements}
+% This is the \textbf{WHAT} of your artifact.
+
+% Functional requirements are product features that developers must implement to enable the users to achieve their goals. They define the basic system behavior under specific conditions. 
+
+% Functional requirements need to be clear, simple, and unambiguous.Examples:
+% \begin{itemize}
+%     \item The system must send a confirmation email whenever an order is placed.
+
+%       \item The system must allow blog visitors to sign up for the newsletter by leaving their email.
+
+%       \item The system must allow users to verify their accounts using their phone number.
+% \end{itemize}
+
+
+% \subsubsection{Non-Functional Requirements}
+% This is the \textbf{HOW} of your artifact. Example non-functional requirement: ``When the submit button is pressed, the confirmation screen must load within 2 seconds.''
 
 \subsubsection{Functional Requirements}
-This is the \textbf{WHAT} of your artifact.
-
-Functional requirements are product features that developers must implement to enable the users to achieve their goals. They define the basic system behavior under specific conditions. 
-
-Functional requirements need to be clear, simple, and unambiguous.Examples:
 \begin{itemize}
-    \item The system must send a confirmation email whenever an order is placed.
-
-      \item The system must allow blog visitors to sign up for the newsletter by leaving their email.
-
-      \item The system must allow users to verify their accounts using their phone number.
+    \item Take in a list of track pieces that are available for track generation.
+    \item Take in either a number of iterations or a time limit for the search.
+    \item Perform a parallelised MCTS to return the best track with the pieces available.
+    \item Display the best track to the user.
+    \item Allow for the generated track to be exported to the train simulation project.
+    \item Robust logging for ease of debugging.
+    \item Improved metrics to allow the generator to produce higher quality tracks.
+    \item Have more track pieces then the current iteration, based upon real model railway track pieces. 
 \end{itemize}
 
-
 \subsubsection{Non-Functional Requirements}
-This is the \textbf{HOW} of your artifact. Example non-functional requirement: ``When the submit button is pressed, the confirmation screen must load within 2 seconds.''
+\begin{itemize}
+    \item The generator should run in a reasonable amount of time, ensuring usability.
+    \item The generator should use parallelisation to increase efficiency.
+    \item The generator should report some kind of progress to the user, such as the number of simulations run for example, to improve the experience for the waiting unobserved.
+\end{itemize}
 
 \subsection{Design}
 
 \subsubsection{Interface Design}
-Explain how you used wireframes, and how you tested these to design the user interface.
+% Explain how you used wireframes, and how you tested these to design the user interface.
+As this project is a command-line application, there was no need for traditional wireframes. Instead, the interface design focused on ensuring the
+commands and outputs were clear, consistent, and easy for users to understand. 
 
+The design was informed by the structure of the previous version \cite{Quinn2024-Dissertation}. This design was then iteratively improved upon to 
+improve the user experience.
 
- \subsubsection{System Design}
- Show how you designed your database (if appropriate) and how you designed your system architecture, and the individual parts. Use UML and an Entity Relationship diagram
-
+\subsubsection{System Design}
+% Show how you designed your database (if appropriate) and how you designed your system architecture, and the individual parts. Use UML and an 
+% Entity Relationship diagram
+As this project does not use a database, no entity-relationship diagrams were produced. Similarly, formal UML diagrams were not created
+due to the relatively small scale of the system and the fact that it was developed entirely by a single developer. 
