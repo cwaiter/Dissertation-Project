@@ -1,29 +1,81 @@
 \section{Introduction}
 
+% This is a concise and clear overview of your dissertation (more or less 2-3 pages). You can start off the project description provided of the project that was allocated 
+% to you and flesh it out.
 
-This is a concise and clear overview of your dissertation(more or less 2-3 pages). You can start off the project description provided of the project that was allocated to you and flesh it out.
-
-Include (1) the problem you have tackled, (2) why this problem is worth addressing, (3) what you did to address it - in broad terms. Detail will come later.
+% Include (1) the problem you have tackled, (2) why this problem is worth addressing, (3) what you did to address it - in broad terms. Detail will come later.
 
 
 
-i.e., issue(s) on which the research will focus, shall be clearly identified and described. You shall refer to past research work relevant to the topic and objectives, i.e, of the study. You shall outline where applicable the potential research output with respect to research transfer and uptake by the community.
+% i.e., issue(s) on which the research will focus, shall be clearly identified and described. You shall refer to past research work relevant to the topic and objectives, 
+% i.e, of the study. You shall outline where applicable the potential research output with respect to research transfer and uptake by the community.
 
-The introduction says: this is an overview of the project. This is why I did it (the problem) and how I tackled it. It is the \emph{runway} into the project. It lets the marker know what to expect of your report.
+% The introduction says: this is an overview of the project. This is why I did it (the problem) and how I tackled it. It is the \emph{runway} into the project. It lets the 
+% marker know what to expect of your report.
 
-If you're doing a research project, this would be the place to include the research questions you plan to address. For example:
+% If you're doing a research project, this would be the place to include the research questions you plan to address. For example:
+
+% \begin{description}
+% \item [RQ1:] Where did James Bond come from?
+
+% \item [RQ2:] Why are pumpkins orange?
+% \end{description}
+
+% If you're doing a project of type 1, include a list of objectives. For example:
+% \begin{description}
+% \item [Objective 1:] Provide software to allow James Bond to become invisible.
+
+% \item [Objective 2:] Provide software to keep track of all loyalty points in one place.
+% \end{description}
+
+% Provide a `map' of your dissertation. For example: Section \ref{backg} reviews the background literature that was reviewed to inform this project. Then Section 
+% \ref{process}.....
+
+Conceptually, designing a model railway track layout is easy. Each piece is added to the track, and once there are no more pieces left, that is the complete track. However,
+it becomes immediately obvious that this does not lead to the best track. There may be pieces that collide with each other, branches that extend to nowhere, and no loops
+that allow a train to return to it's starting position. This method of randomly choosing pieces is increadibly inefficient, due to the large number of possible moves for
+each track piece. For every available connection point, it can be assumed that every single remaining piece can be added in multiple possible rotations. With the addition
+of junctions, this doubles the available possibilities. This explosion of possibilities means that the chances of a high quality track being generated through this method
+are increadibly slim. Even evaluating each piece and choosing the best available move, manual layout design is still difficult. There is still large amounts of trail and 
+error involved, and seemingly good choices at the beginning of the track can lead to sub-optimal final tracks. This kind of repeated trial and error is a perfect use chances
+for replacing the manual design with an algorithmic approach. A computer can perform many thousands of trails in the time it would take a manual designer to do one. This
+massively reduces the time taken to design tracks. 
+
+When implementing an algorithmic approach to the layout generator, the best way to achieve this is to transform the problem into a graph search one. Each state of the track
+is a node in this graph, and each possible move from this state are it's children. This creates a search tree. For those unfamiliar, this can be thought of as the roots of
+a tree, rather than the above ground tree. There is a single starting point, no pieces chosen, and each possible starting move is a node underneath it. When searching
+through this tree, there are many methods that can be employed. Depth first search traverses as deep as possible into the tree and evaluates each track. Breath first
+search evaluates each level of the tree before moving deeper (i.e. it evaluates all possible first moves, then second moves, and so on until there are no more moves
+left). While these solutions are guaranteed to find the best possible track, they both struggle to deal with very large trees. Searching through the entire tree and 
+evaluating each possible track layout is not feasible due to the explosion of possibilities. Monte Carlo Tree Search is the ideal algorithm to combat this issue.
+Instead of evaluating every possible track, it simulates random moves from a given node to the end. Because the moves are picked at random, one simulation is not indicative
+of a given nodes value. So multiple simulations are run on a node, which ensures the estimated value gradually converges on the true value of this state. This value is
+then backpropagated, which means each node above it in the tree has it's value updated, ensuring each node in the tree has an increasingly accurate estimated value. Once 
+the algorithm completes the required number of iterations, the track is chosen by picking the path through the tree that maximizes the estimated value. 
+
+As mentioned above, this project is based on the project \cite{Quinn2024-Dissertation}, which implemented the basic track layout generator. This generator would take in
+a list of track pieces (straights, 90$^{\circ}$ curves, and junctions that are made up of a single straight and curve), and produces a track layout using all of the 
+provided pieces. While this generator worked well, it had it's limitations. Making changes to the available track pieces or any parameters required code changes, reducing 
+usability for non-technical users. It was also entirely synchronous, meaning that operations were executed sequentially and the program would wait for each operation to
+complete before continuing to the next. This limited the ability of the system to perform multiple tasks concurrently, such as the simulation of a given node. 
+
+The goal of this project is to improve the usability of the generator for both developers and users. To achieve this goal, several specific objectives were defined for the 
+project.
 
 \begin{description}
-\item [RQ1:] Where did James Bond come from?
-
-\item [RQ2:] Why are pumpkins orange?
+    \item[Objective 1:] Improve the configurability of the generator. Allow for the changing of the configuration through a separate file that the generator reads from,
+    allowing the user to modify everything from a single place without having to make code changes. The tree search should also be able to run without a config file, to
+    allow for easier testing and validation. 
+    \item[Objective 2:] Refactor the codebase to reduce coupling. Most components in the previous version were tightly coupled, meaning modification and extension were
+    difficult and risked breaking unrelated sections of the codebase. A modular design will be used to ensure components can be modified with minimal side affects to
+    the rest of the codebase. 
+    \item[Objective 3:] Ensure the generator continues to produce high-quality layouts. The generator should still produce valid outputs. There should be no track generated
+    where pieces collide with one another, or where all of the track pieces are not used. The algorithm should also still preform well. In short, the existing functionality
+    should not be degraded in the new version. 
+    \item[Objective 4:] Provide tools for analysing and debugging the generation process. The search tree generated by the generator is extremely wide, so ensuring a method
+    exists to efficiently debug and analyse the behaviour of the algorithm is essential. This will be done by exporting the search tree into a visual format using GraphViz.
 \end{description}
 
-If you're doing a project of type 1, include a list of objectives. For example:
-\begin{description}
-\item [Objective 1:] Provide software to allow James Bond to become invisible.
-
-\item [Objective 2:] Provide software to keep track of all loyalty points in one place.
-\end{description}
-
-Provide a `map' of your dissertation. For example: Section \ref{backg} reviews the background literature that was reviewed to inform this project. Then Section \ref{process}.....
+The approach to achieving the above objectives was simple. Firstly, each component will be decoupled from each other. This will improve the developer experience while achieving
+the rest of the objectives. Then, improved debugging tools will be added. GraphViz is an example of this, as well as a tool to efficiently compare performance profiling
+results. These will again make achieving future objectives easier. Finally, configuration of the system will be greatly improved.
