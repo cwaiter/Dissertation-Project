@@ -2,26 +2,45 @@
 
 \subsection{Interpreting the Results}
 
-Here you will discuss your findings. This is especially relevant for research projects. You might 
- interpret what the data and evaluation implies, both for future research and for practice (if appropriate). 
+% Here you will discuss your findings. This is especially relevant for research projects. You might 
+% interpret what the data and evaluation implies, both for future research and for practice (if appropriate). 
  
- The discussion is \textbf{not} a review of literature. You should try to compare research findings with previous work,
-provide  explanations for your findings,
-discuss  research findings, in terms of their contribution.
+% The discussion is \textbf{not} a review of literature. You should try to compare research findings with previous work,
+% provide  explanations for your findings,
+% discuss  research findings, in terms of their contribution.
 
 
 \subsection{Reflection}
-
-Look back and think about what you would do differently if you were going to start the project with the knowledge you have now. Be honest about your mistakes or missteps. 
+% Look back and think about what you would do differently if you were going to start the project with the knowledge you have now. Be honest about your mistakes or missteps. 
+One of the biggest mistakes that was made in this project was underestimating the time needed for the implementation of the parallelisation. Much of the first semester was spent
+conducting research for the progress report, and code refactors to improve the developer experience. While this time was well spent giving a strong foundation for future work, the
+time needed for it was overestimated. Conversely, the time needed for the actual implementation of the required changes was underestimated. This underestimation came from two main
+areas. The first was the difficulty in adapting the existing codebase to a parallel architecture. The existing version was not designed with this in mind, so large sections of the
+code had to be completely changed to accommodate this. The second was the difficulty in improving the parallelism once a working demo was complete. The starting point of the 
+parallelisation was significantly slower than the existing version. Lack of experience working with parallelism in Python meant that large chunks of time were spent researching 
+issues, only to find that there was a simple solution. The single largest example of this was not understanding how Python transfers objects from one process to another. It does
+this through something called Pickling. How this works is not relevant here, but it lead to a copy of the entire search tree, for every node in the tree, being sent to a process
+for processing. This was totally unnessacery for the worker to complete the task. Once the worker completed the task, all this information was then sent back to the main thread. 
+This massive overhead was ultimately the source of a huge portion of the performance issues. Simply excluding the entire search tree improved performance by 84\%, as seen in 
+in figure \ref{fig:profiler}
 
 \subsection{Challenges}
-This is not the place to mention personal circumstances but rather challenges related to the work involved in the project.
+% This is not the place to mention personal circumstances but rather challenges related to the work involved in the project.
+One of the biggest challenges in this project was decoupling classes to allow for parallelisation. The class that controlled the overall tree, and each specific node, were
+very tightly coupled. This meant that when trying to parallelise work on individual nodes, unexpected issues would arise. These were due to state states overwriting concurrently
+states, configuration variables not being passed correctly to the parallel workers, and a myriad of deadlocks and race conditions.
+
+Debugging performance issues was also made more difficult with the introduction of parallelisation. When the program was fully synchronous, a simple debugger was sufficient to
+step through the program to diagnose issues. With the addition of parallelisation, this was no longer as straightforward. The debugger would jump through multiple processes,
+making the tracing of the program flow through a single parallel worker difficult. 
 
 \subsection{Limitations}
-Acknowledge things like: small number of participants, software wasn't completely debugged, or whatever else went wrong and affected your project.
-\emph{Include as appropriate}
-
-
+% Acknowledge things like: small number of participants, software wasn't completely debugged, or whatever else went wrong and affected your project.
+% \emph{Include as appropriate}
 
 \subsection{Future Work}
-If someone else wanted to build on your project's product, what would be cool to do next?
+% If someone else wanted to build on your project's product, what would be cool to do next?
+
+Several opportunities for future work remain. For example, increasing the available selection of track pieces to allow for more realistic tracks to be generated. Track quality
+is a subjective measure that this project tackles in a purely analytical way. Training a Neural Network on a set of good and bad tracks can then allow the evaluation of track
+layouts to incorporate a more subjective scoring regimen. 
