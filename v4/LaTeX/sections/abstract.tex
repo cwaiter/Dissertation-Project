@@ -8,12 +8,15 @@
 Designing the route for a model railway is a complex combinatorial problem. The number of possible layouts increases exponentially as the number of available pieces grows. 
 As a result, there can be thousands of layouts for a relatively small number of track pieces, the majority of which are incomplete or uninteresting.
 
-This project builds upon the generator developed in \cite{Quinn2024-Dissertation}, where a Monte Carlo Tree Search track generator was created to solve this problem.
-The goal of this project is to improve the performance, usability, flexibility, and maintainability of the existing generator, while ensuring its ability to efficiently
-traverse the large search space is preserved. 
+This project builds upon the generator developed in a previous project \cite{Quinn2024-Dissertation}, where a Monte Carlo Tree Search track generator was created to solve this 
+problem. The goal of this project is to improve the performance, usability, flexibility, and maintainability of the existing generator, while ensuring its ability to
+efficiently traverse the large search space is preserved. 
 
 The generator, which was implemented in Python, traverses the search space and evaluates the candidate tracks according to pre-defined criteria. The system was designed
-with a particular focus on configurability and modularity, allowing the parameters to be easily changed and components to be swapped out or extended as required.
+with a particular focus on configurability and modularity, allowing the parameters to be easily changed and components to be swapped out or extended as required. Performance
+improvements were also made by implementing parallelisation, though the use of the WU-UCT algorithm \cite{liu2020watch}. The user can now specify the number of parallel
+workers that perform simultaneous simulations, allowing them to tailor the performance of the generator to their needs. Documentation is has also been improved, ensuring
+future work on the generator can be carried out much more effectively. 
 
 The resulting system produces high-quality model railway layouts using a given set of track pieces while, significantly improving the usability and flexibility of the 
 generator compared to the previous implementation.

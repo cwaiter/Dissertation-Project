@@ -1,15 +1,15 @@
-iterations: 80000
+iterations: 30000
 profiler_file_name: null
-dot_file_name: "mcts_tree.dot"
+dot_file_name: null
 pieces:
-    straights: 10
-    curves: 10
-    junctions: 0
+    straights: 0
+    curves: 0
+    junctions: 1
 MCTS_values:
     c_val: 8
     track_multiplier: 10
     branch_multiplier: 10
     loop_multiplier: 80
     partially_used_junction_multiplier: 5
-    max_children_per_node: 10
-    num_of_simulation_workers: 10
+    max_children_per_node: 20
+    num_of_simulation_workers: 4

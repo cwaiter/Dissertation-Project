@@ -1,4 +1,5 @@
-\section{Background Literature}\label{backg}
+\section{Background Literature}
+\label{backg}
 
 % This section should provide the grounding for your project. You will be able to refer back to this in Section \ref{process}, where you report on design decisions and 
 % methodology.
@@ -83,26 +84,33 @@ The above steps are then repeated a large number of times, allowing the Law of L
 major advantage of MCTS is that it is an 'anytime' algorithm, meaning it can be stopped at any time, returning the best branch that is has explored up until that point. However, stopping the algorithm before 
 sufficient number of iterations have been completed can produce suboptimal results. 
 
-\subsection{Existing MCTS model railway generator}
-As mentioned in the Aims and Objectives section above, this is a continuation of Alfred Quinn's bachelors project from last year \cite{Quinn2024-Dissertation}. The dissertation was very informative and helped 
-greatly to understand the intricacies of MCTS and the existing generator. As a result, most of the improvements will be focused on the actual implementation of the generator itself, as opposed to the methodology
-behind it. \\
-The structure of the code was unintuitive. The majority of the logic was contained within two Python files, with them reaching over 1300 and 1600 lines respectively. This made just running the generator challenging.
-Each file contained many classes within them, further adding to the complexity of debugging. There was also no use of modules, meaning the required functioned were imported directly, further complicating the codebase.
-Comments were also a common source of confusion. Some were admittedly helpful in understanding the code, but many were just commented out code that should have been removed. It was hard to tell what was just 
-vestigial code, and what was useful but temporarily removed. There was also no docstrings, or even type hints in the function signatures. This again made understanding the codebase difficult, as it sometimes 
-required tracing a call 3 or 4 levels up to find out the datatype that was being passed in. \\
-Required packages were not being automatically installed when the program was built, they were just added to a "README.txt" file. This text file was not obvious, so the generator repeatedly failed to build. 
-There was a "README.md" file, where this should have been documented, but this was just the GitLab default when setting up a repository.\\
-Once the generator built and ran, it was immediately obvious that it was very slow. It took $\approx$16 seconds to generate a relatively small track. The code itself was reasonably optimised, but it was 
-entirely sequential, hurting performance.
+\subsection{Existing MCTS Model Railway Generator}
+
+This work builds upon Alfred Quinn's bachelor's project from the previous year \cite{Quinn2024-Dissertation}, which provided valuable insights into Monte Carlo Tree Search (MCTS) 
+and the existing generator. The focus of this project is therefore on improving the implementation of the generator rather than its underlying methodology.  
+
+The original version of the generator operates as follows: it receives a hard-coded list of track pieces, executes the MCTS algorithm for a fixed number of iterations, and 
+constructs a search tree representing possible track layouts. Once the tree is generated, it is traversed to select the track with the highest estimated value. This approach 
+successfully produces complete tracks that meet basic quality criteria. The proof-of-concept implementation demonstrates the viability of the MCTS approach, producing acceptable 
+layouts within a reasonable timeframe despite being fully sequential.  
+
+While functionally effective, the code structure presents several challenges. The majority of the logic is concentrated in two large Python files exceeding 1300 and 1600 lines, 
+each containing numerous classes. This monolithic structure, coupled with direct imports rather than modular organization, complicates comprehension and maintenance. Comments were 
+inconsistent: some offered helpful guidance, while others were commented-out legacy code, making it difficult to determine which portions were actively relevant. Additionally, the 
+absence of docstrings and type hints in function signatures often necessitated tracing calls multiple levels to identify the types of arguments being passed. Collectively, these 
+factors increase the effort required to understand and modify the code.  
+
+Package management and usability also posed limitations. Required dependencies were listed only in a \texttt{README.txt} file rather than being automatically installed, and the 
+accompanying \texttt{README.md} contained merely the default repository template, providing no guidance for building or running the generator. When executed, the generator produced
+small tracks in approximately 16 seconds. While the underlying algorithm is reasonably optimized, the entirely sequential execution constrains performance, particularly for larger 
+track layouts, highlighting opportunities for efficiency improvements.  
 
 In summary:
 \begin{itemize}
-	\item This project is based on an existing MCTS track generator with solid methodology, however the technical implementation leaves something to be desired.
-	\item The code structure was hard to navigate, due to most of the logic being contained within only two large files, both containing many classes.
-	\item Some helpful comments were present, but most provided no value and should have been removed. Some made the code more complicated to understand.
-	\item Other than the aforementioned comments, documentation was non-existent.
-	\item There was no automatic dependency management.
-	\item Lack of performance makes the generator difficult to use.
+    \item This project builds on an existing MCTS track generator with a sound methodology, though the technical implementation provides opportunities for improvement.
+    \item The code is concentrated in two large files with multiple classes, making it challenging to navigate and maintain.
+    \item Comments are inconsistent: some provide useful guidance, while others are legacy or commented-out code, complicating comprehension.
+    \item Documentation beyond these comments is minimal, and docstrings or type hints are generally absent.
+    \item Dependencies are managed manually rather than automatically, increasing setup effort.
+    \item Fully sequential execution limits performance and usability for larger track layouts.
 \end{itemize}

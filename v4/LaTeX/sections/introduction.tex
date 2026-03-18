@@ -31,31 +31,51 @@
 % Provide a `map' of your dissertation. For example: Section \ref{backg} reviews the background literature that was reviewed to inform this project. Then Section 
 % \ref{process}.....
 
-Conceptually, designing a model railway track layout is easy. Each piece is added to the track, and once there are no more pieces left, that is the complete track. However,
-it becomes immediately obvious that this does not lead to the best track. There may be pieces that collide with each other, branches that extend to nowhere, and no loops
-that allow a train to return to it's starting position. This method of randomly choosing pieces is increadibly inefficient, due to the large number of possible moves for
-each track piece. For every available connection point, it can be assumed that every single remaining piece can be added in multiple possible rotations. With the addition
-of junctions, this doubles the available possibilities. This explosion of possibilities means that the chances of a high quality track being generated through this method
-are increadibly slim. Even evaluating each piece and choosing the best available move, manual layout design is still difficult. There is still large amounts of trail and 
-error involved, and seemingly good choices at the beginning of the track can lead to sub-optimal final tracks. This kind of repeated trial and error is a perfect use chances
-for replacing the manual design with an algorithmic approach. A computer can perform many thousands of trails in the time it would take a manual designer to do one. This
-massively reduces the time taken to design tracks. 
+Designing a model railway layout seems simple, just add pieces until you run out, but this approach rarely produces a good track. Random assembly leads to collisions, dead ends, 
+and missing loops, while the number of possible placements and rotations grows rapidly, especially with junctions. This makes finding a high-quality layout by chance extremely 
+unlikely. Even careful manual design involves significant trial and error, and early decisions can limit later outcomes. An algorithmic approach is better suited to this problem, 
+as a computer can test thousands of layouts in the time it takes a person to create one, greatly reducing design time.
 
-When implementing an algorithmic approach to the layout generator, the best way to achieve this is to transform the problem into a graph search one. Each state of the track
-is a node in this graph, and each possible move from this state are it's children. This creates a search tree. For those unfamiliar, this can be thought of as the roots of
-a tree, rather than the above ground tree. There is a single starting point, no pieces chosen, and each possible starting move is a node underneath it. When searching
-through this tree, there are many methods that can be employed. Depth first search traverses as deep as possible into the tree and evaluates each track. Breath first
-search evaluates each level of the tree before moving deeper (i.e. it evaluates all possible first moves, then second moves, and so on until there are no more moves
-left). While these solutions are guaranteed to find the best possible track, they both struggle to deal with very large trees. Searching through the entire tree and 
-evaluating each possible track layout is not feasible due to the explosion of possibilities. Monte Carlo Tree Search is the ideal algorithm to combat this issue.
-Instead of evaluating every possible track, it simulates random moves from a given node to the end. Because the moves are picked at random, one simulation is not indicative
-of a given nodes value. So multiple simulations are run on a node, which ensures the estimated value gradually converges on the true value of this state. This value is
-then backpropagated, which means each node above it in the tree has it's value updated, ensuring each node in the tree has an increasingly accurate estimated value. Once 
-the algorithm completes the required number of iterations, the track is chosen by picking the path through the tree that maximizes the estimated value. 
+An effective way to build a layout generator is to model it as a graph search. Each track state is a node, and each possible move creates child nodes, forming a search tree from 
+an empty starting state. Depth-first search explores one path fully, while breadth-first search evaluates level by level. Both can find optimal layouts but are impractical due to 
+the vast search space. Monte Carlo Tree Search addresses this by simulating random completions from each node. Repeating these simulations refines a node's estimated value, which 
+is then backpropagated through the tree. After enough iterations, the best layout is chosen by following the path with the highest estimated value.
 
-As mentioned above, this project is based on the project \cite{Quinn2024-Dissertation}, which implemented the basic track layout generator. This generator would take in
+As mentioned above, this project is based on a previous project \cite{Quinn2024-Dissertation}, which implemented the basic track layout generator. This generator would take in
 a list of track pieces (straights, 90$^{\circ}$ curves, and junctions that are made up of a single straight and curve), and produces a track layout using all of the 
-provided pieces. While this generator worked well, it had it's limitations. Making changes to the available track pieces or any parameters required code changes, reducing 
+provided pieces. The types of pieces available can be seen below. 
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/Straight.png}
+        \caption{Straight piece.}
+        \label{fig:straight-piece}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/Curve.png}
+        \caption{Curved piece.}
+        \label{fig:curved-piece}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/Junction.png}
+        \caption{Junction piece.}
+        \label{fig:junction-piece}
+    \end{subfigure}
+
+    \caption{Three available piece types that can be used in generated tracks.}
+    \label{fig:track-pieces}
+\end{figure}
+
+These pieces can be oriented in any of the four cardinal directions, with North corresponding to the positive $x$-axis, South to the negative $x$-axis, East to the positive $y$-axis, 
+and West to the negative $y$-axis. In figure \ref{fig:track-pieces}, all pieces are oriented North.
+
+While this generator worked well, it had it's limitations. Making changes to the available track pieces or any parameters required code changes, reducing 
 usability for non-technical users. It was also entirely synchronous, meaning that operations were executed sequentially and the program would wait for each operation to
 complete before continuing to the next. This limited the ability of the system to perform multiple tasks concurrently, such as the simulation of a given node. 
 
@@ -66,16 +86,25 @@ project.
     \item[Objective 1:] Improve the configurability of the generator. Allow for the changing of the configuration through a separate file that the generator reads from,
     allowing the user to modify everything from a single place without having to make code changes. The tree search should also be able to run without a config file, to
     allow for easier testing and validation. 
-    \item[Objective 2:] Refactor the codebase to reduce coupling. Most components in the previous version were tightly coupled, meaning modification and extension were
-    difficult and risked breaking unrelated sections of the codebase. A modular design will be used to ensure components can be modified with minimal side affects to
-    the rest of the codebase. 
-    \item[Objective 3:] Ensure the generator continues to produce high-quality layouts. The generator should still produce valid outputs. There should be no track generated
-    where pieces collide with one another, or where all of the track pieces are not used. The algorithm should also still preform well. In short, the existing functionality
-    should not be degraded in the new version. 
-    \item[Objective 4:] Provide tools for analysing and debugging the generation process. The search tree generated by the generator is extremely wide, so ensuring a method
-    exists to efficiently debug and analyse the behaviour of the algorithm is essential. This will be done by exporting the search tree into a visual format using GraphViz.
+    \item[Objective 2:] Impliment parallel programming to improve the speed of the generator. Monte Carlo simulations are an ideal use case for parallelism, so implementing
+    the above mentioned WU-UCT algorithm \cite{liu2020watch}, the generator should perform the same number of iterations in a shorter time. 
+    \item[Objective 3:] Produce high-quality layouts. The generator should produce valid outputs, meaning there should be no track generated
+    where pieces collide with one another, or where all of the track pieces are not used.  
+    \item[Objective 4:] Analyse generator performance. This will be done with tools developed specifically for the job. GraphViz will be used to visualise the Monte Carlo tree,
+    to debug issues with the search algorithm. Performance profiling will also be used to measure and analyse the speed of the improved generator. 
 \end{description}
 
-The approach to achieving the above objectives was simple. Firstly, each component will be decoupled from each other. This will improve the developer experience while achieving
-the rest of the objectives. Then, improved debugging tools will be added. GraphViz is an example of this, as well as a tool to efficiently compare performance profiling
-results. These will again make achieving future objectives easier. Finally, configuration of the system will be greatly improved.
+Section~\ref{backg} of this report contains the background literature review. This goes into the specifics of the Monte Carlo method, and its application in the Monte Carlo Tree Search
+algorithm. It also explores the existing generator that this report will be improving, as well as any other similar applications that have been developed. 
+
+Section~\ref{process} details the specification of the project, as well as the design decisions that were made to fulfill them. 
+
+Section~\ref{product} describes the implementation process of the generator, as well as the verification and validation that was carried out to ensure the generator achieved the specifications
+set out in the previous Section.
+
+Section~\ref{results} contains the results of the evaluations that were performed on the generator. These show that the specifications set out in Section~\ref{process} were met. 
+
+Section~\ref{reflection} is where the results in the previous section are interpreted, and reflected upon. This section also contains details of areas for potential improvements
+and future work, as well as the challenges that were faced in the course of this project. 
+
+Section~\ref{conc} concludes this report. It summarises the work carried out in this project and the final results. 

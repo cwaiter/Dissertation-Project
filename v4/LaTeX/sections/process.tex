@@ -17,7 +17,7 @@
 The Waterfall Methodology was chosen for this project. This involves a rigid process where each stage is started only after the proceeding stage is completed. These stages are \cite{Atlassian2025-bc}: 
 
 \begin{description}
-  \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussion with Andrew Abel was used to generate some requirements
+  \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussion with The Supervisor was used to generate some requirements
   that were not able to be added to the previous version. The second method was evaluating the previous version. This was approached from a user perspective, and requirements were added where there were improvements that
   could have been made.  
 
@@ -33,8 +33,14 @@ The Waterfall Methodology was chosen for this project. This involves a rigid pro
   \item[Implementation:] The generator was written entirely in Python with Visual Studio Code as the integrated development environment. Python was chosen as it was 
   compatible with the previous version of the project described in \cite{Quinn2024-Dissertation}, allowing for the reuse of portions of the previous version as needed.
   
-  GraphViz was also used in the development process to create visual representations of the MCTS tree. These visualisation vital in discovering issues with the 
-  generator that were not easy to identify from the raw data alone. This made it significantly easier to debug the generator during development. 
+  GraphViz was also employed during development to generate visual representations of the MCTS search tree. GraphViz is a widely used open-source tool for creating structured 
+  diagrams of graphs, where nodes represent states or objects and edges represent relationships or transitions between them. In the context of the MCTS generator, each node 
+  corresponds to a track state, and edges indicate the possible moves leading from one state to another.  
+
+  These visualisations allowed the structure of the search tree to be inspected at a glance, highlighting patterns, anomalies, or dead ends that were not immediately apparent from 
+  examining raw data or logs. By representing the tree graphically, it became significantly easier to identify inefficiencies, unreachable states, and unexpected branching behaviors. 
+  This insight facilitated debugging and refinement of the generator, as developers could quickly trace how the algorithm explored different layouts and ensure that the MCTS logic 
+  produced the intended outcomes.  
 
   \item[Verification:] The verification process focused on ensuring the updated generator satisfied both the requirements for the new version, as well as the requirements
   for the previous version. Testing was carried out to ensure the generator behaved correctly, and that changes to any of the parameters were correctly applied and the output
@@ -45,7 +51,7 @@ The Waterfall Methodology was chosen for this project. This involves a rigid pro
 
   Through this process, errors in the track generation process were identified and fixed, ensuring the final system performed as expected and produced high quality tracks.
 
-  \item[Maintenance:] While long-term maintenance was outwith the scope of the project, Andrew Abel expressed the desire for this project to be worked upon in future years. 
+  \item[Maintenance:] While long-term maintenance was outwith the scope of the project, The Supervisor expressed the desire for this project to be worked upon in future years. 
   With this in mind, the project was designed in such a way that ensures future projects can modify and extend this work in whatever way necessary. This was achieved in part
   by reducing the coupling of components in the codebase. This ensures that future projects can amend or swap out components with minimal refactoring required.
 \end{description}
@@ -134,8 +140,58 @@ commands and outputs were clear, consistent, and easy for users to understand.
 The design was informed by the structure of the previous version \cite{Quinn2024-Dissertation}. This design was then iteratively improved upon to 
 improve the user experience.
 
+In practical terms, the interface was centred around a single configuration file (YAML) and a predictable execution flow. Users specify search
+constraints (for example, iteration count and available track pieces) together with algorithm tuning values in one place, then run the generator
+without changing source code. This approach reduced operator error and made experimentation repeatable, as each run can be described by a saved
+configuration. It also supports the key project goal of configurability: users can quickly evaluate alternative search strategies by changing values
+such as the exploration constant, the child limit per node, or the number of simulation workers.
+
+Output design was treated as part of the interface, rather than as a purely technical concern. The program reports the selected piece inventory,
+high-level search status, and the final track quality evaluation in a concise sequence, so users can understand what the generator is doing and why a
+particular result was produced. Optional profiling output and GraphViz export were also exposed through configuration flags to ensure advanced
+diagnostic features remain available without complicating the default workflow for normal users.
+
 \subsubsection{System Design}
 % Show how you designed your database (if appropriate) and how you designed your system architecture, and the individual parts. Use UML and an 
 % Entity Relationship diagram
-As this project does not use a database, no entity-relationship diagrams were produced. Similarly, formal UML diagrams were not created
-due to the relatively small scale of the system and the fact that it was developed entirely by a single developer. 
+As this project does not use a database, no entity-relationship diagrams were produced.
+
+Below are the UML Diagrams for the improved version of the generator.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/classes_TrackLayoutV4.pdf}
+    \caption{Class diagram.}
+    \label{fig:classes}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/packages_TrackLayoutV4.pdf}
+    \caption{Packages diagram.}
+    \label{fig:packages}
+\end{figure}
+
+The system architecture follows a modular Python design with clear separation between orchestration, search logic, domain modelling, and visualisation.
+The main entry point is responsible for loading configuration, initialising the MCTS parameters, and coordinating optional diagnostics. Core search
+behaviour is encapsulated in the MCTS components, while track-domain behaviour is represented by dedicated classes (for example, track pieces,
+junctions, branch points, and actions). Geometry, clipping checks, and rendering are kept in utility functions, which prevents the search algorithm
+from being tightly coupled to drawing or display concerns.
+
+Parallelisation is incorporated at the simulation stage through worker abstractions, allowing multiple rollouts to be executed concurrently while the
+overall control flow remains deterministic from the user perspective. To enable parallelisation, the WU-UCT (Watch the Unobserved in UCT) parallelisation pattern \cite{liu2020watch}
+will be adopted. This involves adding two additional terms to the UCT algorithm: $O_{node}$ and $O_{parent}$, which represent the number of rollouts that have been started but not 
+yet finished. The paper calls these unobserved samples. Since these counts can be incremented immediately when a rollout begins, the UCT algorithm can operate as if the results of 
+in-progress simulations have already been observed. When multiple workers are already performing rollouts on a node, the addition to $O_{node}$ temporarily reduces the exploration
+pressure for that node, making it less attractive for additional workers selecting nodes to simulate. This mechanism prevents redundant exploration and enables more effective
+parallelization of rollouts. The full WU-UCT algorithm in the notation of this paper is: 
+\begin{equation}
+	selected_{node} = \arg\max\left(\frac{W_{node}}{n_{node}} + c \sqrt{\frac{\ln (N_{parent} + O_{parent})}{n_{node} + O_{node}}}\right)
+\end{equation}
+
+As the concurrent simulation improvement project is still in its early stages, it isn't possible to confirm how the integration between the simulation and the generator will work. The goal of the integration
+will be to ensure ease of use, and to provide a seamless workflow between track generation and train simulation.
+
+This improves throughput for larger searches and aligns with the non-functional
+requirement for reasonable runtime. The architecture was deliberately designed so that scoring heuristics, available piece sets, and execution
+parameters can be modified independently. 
