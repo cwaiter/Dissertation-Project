@@ -185,13 +185,24 @@ yet finished. The paper calls these unobserved samples. Since these counts can b
 in-progress simulations have already been observed. When multiple workers are already performing rollouts on a node, the addition to $O_{node}$ temporarily reduces the exploration
 pressure for that node, making it less attractive for additional workers selecting nodes to simulate. This mechanism prevents redundant exploration and enables more effective
 parallelization of rollouts. The full WU-UCT algorithm in the notation of this paper is: 
+
 \begin{equation}
 	selected_{node} = \arg\max\left(\frac{W_{node}}{n_{node}} + c \sqrt{\frac{\ln (N_{parent} + O_{parent})}{n_{node} + O_{node}}}\right)
 \end{equation}
 
-As the concurrent simulation improvement project is still in its early stages, it isn't possible to confirm how the integration between the simulation and the generator will work. The goal of the integration
-will be to ensure ease of use, and to provide a seamless workflow between track generation and train simulation.
+This improves throughput for larger searches and aligns with the non-functional requirement for reasonable runtime. The architecture was deliberately designed so that scoring
+heuristics, available piece sets, and execution parameters can be modified independently. 
 
-This improves throughput for larger searches and aligns with the non-functional
-requirement for reasonable runtime. The architecture was deliberately designed so that scoring heuristics, available piece sets, and execution
-parameters can be modified independently. 
+C Value narrowing was implemented. The C Value starts off high (promoting exploration), before decreasing (promoting exploitation) as the algorithm progresses deeper into the search tree. 
+This ensures the algorithm does not only focus on nodes with strong starts, and ensures that nodes that start off weaker but improve deeper in the tree are considered. This 
+decreasing of the C Value is done through the below function. 
+
+\begin{equation}
+    C(depth) = C_{\max} - (C_{\max} - C_{\min}) \cdot \min\left(1, \frac{depth}{piece~count}\right)
+\end{equation}
+
+Where:
+
+$C_{\min}$ \& $C_{\max}$ are both pre-set values from the user,\\
+$depth$ is the current node's depth in the search tree, \\
+$piece~count$ is the total number of pieces, and as result the maximum depth of the tree. 

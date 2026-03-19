@@ -42,7 +42,8 @@ The UCB1 algorithm is:
 Where: \\
 $X_{node}$ is the average reward of the node,\\
 $N$ is the total number of times the algorithm has run,\\
-$n_{node}$ is the total number of visits to this node\\
+$n_{node}$ is the total number of visits to this node.
+
 Using the above, the child node with the highest UCB1 value is chosen, and the process is repeated for all successive child nodes.\\
 The UCT algorithm is very similar to UCB1, as it is just an application specific variant of UBC1 \cite{Kocsis2006-BanditMonteCarlo}. Firstly $X_{node}$ is expanded to include terms for the total number of wins, 
 $W_{node}$, and the total number of games, $n_{node}$. Then $N$ is replaced with $N_{parent}$, which is the number of times the parent node has been visited. Finally a multiplier, $c$ is added which balances the exploitation and exploration. In the standard

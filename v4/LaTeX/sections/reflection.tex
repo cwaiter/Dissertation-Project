@@ -10,6 +10,14 @@
 % provide  explanations for your findings,
 % discuss  research findings, in terms of their contribution.
 
+The evaluation demonstrates that parallelisation substantially improves performance. Generated track layouts were consistently complete and structurally valid, with variations 
+between outputs demonstrating effective exploration of the search space. Visualisations of the MCTS search tree highlight how the algorithm balances exploration and exploitation,
+with branches corresponding to higher-scoring moves being preferentially expanded. 
+
+These results indicate that the project objectives were largely achieved: the generator is more configurable, performs efficiently under parallel execution, produces high-quality 
+layouts, and its behaviour has been thoroughly analysed. However, limitations remain, such as the restricted set of track pieces and the stochastic nature of MCTS, which can lead 
+to variability in outcomes. These insights provide a foundation for future improvements, including expanding the track library and incorporating more subjective measures of layout 
+quality.
 
 \subsection{Reflection}
 % Look back and think about what you would do differently if you were going to start the project with the knowledge you have now. Be honest about your mistakes or missteps. 
@@ -23,7 +31,7 @@ issues, only to find that there was a simple solution. The single largest exampl
 this through something called Pickling. How this works is not relevant here, but it lead to a copy of the entire search tree, for every node in the tree, being sent to a process
 for processing. This was totally unnessacery for the worker to complete the task. Once the worker completed the task, all this information was then sent back to the main thread. 
 This massive overhead was ultimately the source of a huge portion of the performance issues. Simply excluding the entire search tree improved performance by 84\%, as seen in 
-in figure \ref{fig:profiler}
+in figure \ref{fig:profiler}.
 
 \subsection{Challenges}
 % This is not the place to mention personal circumstances but rather challenges related to the work involved in the project.
@@ -39,9 +47,34 @@ making the tracing of the program flow through a single parallel worker difficul
 % Acknowledge things like: small number of participants, software wasn't completely debugged, or whatever else went wrong and affected your project.
 % \emph{Include as appropriate}
 
+Despite the improvements achieved, several limitations remain. Firstly, the evaluation of track quality is based on a predefined analytical scoring system. While this provides
+consistency, it does not fully capture subjective aspects of what constitutes a "good" model railway layout, such as aesthetic appeal or realism. As a result, some generated
+tracks may score highly while still appearing unintuitive or impractical from a human perspective. An example of this can be seen below. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/Bad-Track.png}
+    \caption{Figure showing a "bad" track generated.}
+    \label{fig:bad-track}
+\end{figure}
+
+Secondly, the scope of the generator is limited by the set of available track pieces. The use of a relatively small, fixed collection restricts the diversity and complexity of 
+layouts that can be produced. This limits the generalisability of the results to more realistic or commercially available track systems.  
+
+In addition, while parallelisation improved performance, it introduces overhead and added complexity. The efficiency gains are dependent on the problem size and hardware available,
+and for smaller workloads, the overhead of inter-process communication can reduce or negate performance benefits.  
+
+Another limitation lies in the exploration strategy of MCTS itself. Although effective, it relies on stochastic simulations, meaning results are not fully deterministic and may 
+vary between runs. This can make direct comparisons between configurations more difficult and may require multiple runs to obtain reliable performance metrics.  
+
+Finally, the project focuses on implementation improvements rather than comparison with alternative approaches. While performance gains are demonstrated, this does not necessarily 
+imply that the method is optimal.
+
 \subsection{Future Work}
 % If someone else wanted to build on your project's product, what would be cool to do next?
 
 Several opportunities for future work remain. For example, increasing the available selection of track pieces to allow for more realistic tracks to be generated. Track quality
 is a subjective measure that this project tackles in a purely analytical way. Training a Neural Network on a set of good and bad tracks can then allow the evaluation of track
-layouts to incorporate a more subjective scoring regimen. 
+layouts to incorporate a more subjective scoring regimen. Currently, there is no GUI. This restricts the potential user base to those who are willing and able to run Python
+programs and interact with the command line. Adding a GUI can widen the audience for the generator. It can also make it even easier to configure the generator, as the user 
+could change these variables from the GUI, rather than manually editing a config file. 

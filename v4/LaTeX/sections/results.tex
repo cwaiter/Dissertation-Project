@@ -6,17 +6,17 @@ objectives of the project were successfully achieved.
 
 \subsection{Evaluation Process}
 
-The evaluation focused on analysing the performance of the generator, the 
-quality of the generated layouts, and the behaviour of the search tree. 
-Multiple track layouts were generated using different configurations in order 
-to observe how the generator performed under varying conditions.
+The evaluation focused on analysing the performance of the generator, the quality of the generated layouts, and the behaviour of the search tree. Multiple track layouts were 
+generated using different configurations in order to observe how the generator performed under varying conditions.
 
 \subsection{Results of Evaluation}
 
 \subsubsection{Timing Evaluation}
 
-Figure~\ref{fig:timing} shows the effect of increasing the number of parallel 
-workers on the speed of the generator.
+Figure~\ref{fig:timing} shows the effect of increasing the number of parallel workers on generator speed. Performance improves as the number of workers increases, demonstrating the 
+effectiveness of parallelisation. However, the rate of improvement diminishes beyond a certain point, and even starts to degrade, suggesting the presence of overheads such as 
+inter-process communication and scheduling. This indicates that there is an optimal number of workers for a given problem size, beyond which additional parallelism provides limited
+benefit, and then actively worsens performance. For reference, these results were gathered on a 16 logical processor CPU. 
 
 \begin{figure}[H]
     \centering
@@ -27,9 +27,9 @@ workers on the speed of the generator.
 
 \subsubsection{Generated Track Layouts}
 
-Figures~\ref{fig:tracks-a} and~\ref{fig:tracks-b} show example layouts generated 
-using the same set of track pieces. These demonstrate the ability of the 
-generator to produce different valid layouts from the same input.
+Figures~\ref{fig:tracks-a} and~\ref{fig:tracks-b} demonstrate that the generator can produce multiple valid layouts from the same input configuration. Both layouts are complete and
+contain closed loops, indicating that the constraints of the problem are satisfied. Additionally, the structural differences between the layouts suggest that the MCTS algorithm
+effectively explores the search space rather than converging prematurely on a single solution.
 
 \begin{figure}[H]
     \centering
@@ -52,8 +52,9 @@ generator to produce different valid layouts from the same input.
 
 \subsubsection{Search Tree Evaluation}
 
-Visualisations of the search tree were generated using GraphViz to analyse 
-the behaviour of the Monte Carlo Tree Search algorithm.
+The GraphViz visualisations provide insight into how the MCTS algorithm explores the search space. Figure~\ref{fig:smalltree} shows a relatively balanced tree, indicating that 
+multiple branches are explored during early iterations. In contrast, Figure~\ref{fig:largetree} demonstrates deeper, more selective exploration, where certain branches are 
+prioritised based on their estimated value. This behaviour is consistent with the exploration-exploitation trade-off inherent in MCTS.
 
 \begin{figure}[H]
     \centering
@@ -82,10 +83,26 @@ When optimising the performance, a profiler was used to compare the before and a
 
 This section evaluates whether the objectives defined in the introduction were achieved.
 
-\subsubsection{Objective 1: Improve the configurability of the generator}
+\subsubsection{Objective 1: Improve the configurability of the generator.}
 
-\subsubsection{Objective 2: Refactor the codebase to reduce coupling}
+This objective has been achieved through the addition of a config YAML file. This provides a more user friendly way of modifying the parameters, without having to make code changes.
 
-\subsubsection{Objective 3: Ensure the generator continues to produce high-quality layouts}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/Config.png}
+    \caption{The config file for the generator.}
+    \label{fig:config}
+\end{figure}
 
-\subsubsection{Objective 4: Provide tools for analysing and debugging the generation process}
+\subsubsection{Objective 2: Impliment parallel programming to improve the speed of the generator.}
+This objective was successfully achieved. The introduction of parallel workers resulted in a significant reduction in execution time, with improvements of up to 84\% observed 
+(Figure~\ref{fig:timing}). However, the results also show that performance gains are subject to diminishing returns as the number of workers increases, due to overheads 
+associated with parallel execution.
+
+\subsubsection{Objective 3: Produce high-quality layouts.}
+The generator consistently produced complete and valid layouts, as shown in Figures~\ref{fig:tracks-a} and~\ref{fig:tracks-b}. The variation between outputs demonstrates effective
+exploration of the search space, while maintaining structural correctness. This indicates that the quality requirements of the project were met.
+
+\subsubsection{Objective 4: Analyse generator performance.}
+Performance analysis was conducted using both timing measurements and profiling tools. These analyses identified key bottlenecks and guided optimisation efforts, resulting in 
+substantial performance improvements. This demonstrates that the behaviour and efficiency of the generator were successfully analysed.
