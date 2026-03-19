@@ -10,17 +10,23 @@ def main():
     json_result_files = [f for f in os.listdir(json_results_base_path) if f.endswith('.json')]
 
     for result_file in json_result_files:
-        number_of_pieces, results = parseFile(json_results_base_path + result_file)
+        number_of_pieces, iterations, results = parseFile(json_results_base_path + result_file)
         df = pd.DataFrame(results)
 
-        df["c_val"] = pd.to_numeric(df["c_val"])
-        df["iteration_num"] = pd.to_numeric(df["iteration_num"])
+        if df.empty:
+            continue
+
+        df["c_min"] = pd.to_numeric(df["c_min"])
+        df["c_max"] = pd.to_numeric(df["c_max"])
+        df["average_track_score"] = pd.to_numeric(df["average_track_score"])
 
         heatmap_data = df.pivot(
-            index="c_val",
-            columns="iteration_num",
-            values="average_percentage_used"
+            index="c_max",
+            columns="c_min",
+            values="average_track_score"
         )
+
+        heatmap_data = heatmap_data.sort_index().sort_index(axis=1)
 
         plt.figure(figsize=(8, 6))
         ax = sns.heatmap(
@@ -28,46 +34,51 @@ def main():
             cmap="RdYlGn",
             annot=True,
             fmt=".1f",
+            linewidths=0.5,
             vmin=0,
             vmax=100
         )
 
         ax.invert_yaxis()
 
-        plt.xlabel("MCTS Iterations")
-        plt.ylabel("Exploration Constant (c)")
-        plt.title(f"Percentage of Available Pieces Used at Termination For {number_of_pieces} Track Pieces")
+        plt.xlabel("c_min")
+        plt.ylabel("c_max")
+        plt.title(f"Average Track Score for c_min/c_max ({number_of_pieces} pieces, {iterations} iterations)")
         plt.tight_layout()
-        plt.savefig(f"{json_results_base_path}heatmap-{number_of_pieces}-pieces.pdf", bbox_inches="tight")
+        output_name = os.path.splitext(result_file)[0]
+        plt.savefig(f"{json_results_base_path}heatmap-{output_name}.pdf", bbox_inches="tight")
+        plt.close()
 
-def parseFile(filename) -> tuple[int, list[dict]]:
+def parseFile(filename) -> tuple[int, int, list[dict]]:
     test_results: list[dict] = []
 
     with open(filename, 'r') as f:
         data = json.load(f)
         number_of_pieces = data['number_of_pieces']
+        iterations = data.get('iterations', 0)
         results = data['results']
-        for c_val, iterations in results.items():
-            for iteration in iterations:
-                iteration_num = iteration['iterations']
-                epochs = iteration['epochs']
+        for result_entry in results:
+            c_min = result_entry['c_min']
+            c_max = result_entry['c_max']
+            epochs = result_entry.get('epochs', [])
 
-                track_length_sum = 0
-                for epoch in epochs:
-                    track_length = epoch['track_length']
-                    track_length_sum += track_length
+            if len(epochs) == 0:
+                continue
 
-                average_track_length = track_length_sum / len(epochs)
+            track_score_sum = 0.0
+            for epoch in epochs:
+                track_score = epoch['track_score']
+                track_score_sum += track_score
 
-                average_percentage_used = (average_track_length / number_of_pieces) * 100
-                result = {
-                    'c_val': c_val,
-                    'iteration_num': iteration_num,
-                    'average_percentage_used': average_percentage_used
-                }
-                test_results.append(result)
+            average_track_score = track_score_sum / len(epochs)
+            result = {
+                'c_min': c_min,
+                'c_max': c_max,
+                'average_track_score': average_track_score
+            }
+            test_results.append(result)
     
-    return number_of_pieces, test_results
+    return number_of_pieces, iterations, test_results
 
 if __name__ == "__main__":
     main()

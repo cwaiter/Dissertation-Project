@@ -2,6 +2,7 @@ import datetime
 import json
 import os
 from Classes.MCTS import MCTS
+from Classes.MCTSNode import MCTSNode
 from track_layout_utilities import STRAIGHT, CURVE, JUNCTION
 
 # run track generator for x amount of times, collect results and output them to a file
@@ -70,12 +71,13 @@ five_pieces = [
 
 pieces = [twenty_pieces, fifteen_pieces, ten_pieces, five_pieces]
 
-iterations = [5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000]
+static_iterations = 20000
 
-c_values = [0.001, 0.01, 0.1, 0.5, 1, 2, 5, 10]
+c_values = [0.001, 0.01, 0.1, 0.5, 1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
 
-def appendToFile(filename, c_val, iteration_num, track_length, num_pieces):
-    # append result to hierarchical JSON: {number_of_pieces: x, results: {c_val: [{iterations: num, epochs: []}]}}
+def appendToFile(filename, c_min, c_max, track_score, num_pieces, iteration_num):
+    # append result to hierarchical JSON:
+    # {number_of_pieces: x, iterations: n, results: [{c_min: x, c_max: y, epochs: [{track_score: z}]}]}
     os.makedirs(os.path.dirname(filename), exist_ok=True)
 
     if os.path.exists(filename):
@@ -83,47 +85,57 @@ def appendToFile(filename, c_val, iteration_num, track_length, num_pieces):
             try:
                 data = json.load(f)
             except json.JSONDecodeError:
-                data = {"number_of_pieces": num_pieces, "results": {}}
+                data = {"number_of_pieces": num_pieces, "iterations": iteration_num, "results": []}
     else:
-        data = {"number_of_pieces": num_pieces, "results": {}}
+        data = {"number_of_pieces": num_pieces, "iterations": iteration_num, "results": []}
+
+    if "iterations" not in data:
+        data["iterations"] = iteration_num
+    if "results" not in data or not isinstance(data["results"], list):
+        data["results"] = []
 
     results = data["results"]
 
-    # Ensure C value key exists
-    c_str = str(c_val)
-    if c_str not in results:
-        results[c_str] = []
-
-    # Find or create iteration entry
-    iteration_entry = None
-    for entry in results[c_str]:
-        if entry.get("iterations") == iteration_num:
-            iteration_entry = entry
+    # Find or create c_min/c_max entry
+    result_entry = None
+    for entry in results:
+        if entry.get("c_min") == c_min and entry.get("c_max") == c_max:
+            result_entry = entry
             break
 
-    if iteration_entry is None:
-        iteration_entry = {"iterations": iteration_num, "epochs": []}
-        results[c_str].append(iteration_entry)
+    if result_entry is None:
+        result_entry = {"c_min": c_min, "c_max": c_max, "epochs": []}
+        results.append(result_entry)
 
     # Append epoch result
     epoch_data = {
-        "track_length": track_length
+        "track_score": track_score
     }
-    iteration_entry["epochs"].append(epoch_data)
+    result_entry["epochs"].append(epoch_data)
 
     with open(filename, 'w') as f:
         json.dump(data, f, indent=2)
 
-def c_value_test(pieces, epochs=10):
-    filename = f"CValueTest/Results/{len(pieces)}Pieces-{datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")}.json"
+def best_track_score(best_track_path: list[MCTSNode], root_pieces: list[str]) -> float:
+    track = [node.piece for node in best_track_path if node.piece is not None]
+    branch_points = best_track_path[-1].branchPoints if best_track_path else None
+    return MCTS.evaluate_track(track, root_pieces=root_pieces, branchPoints=branch_points)
 
-    for C in c_values:
-        for iteration_num in iterations: 
+
+def c_value_test(pieces, epochs=10):
+    timestamp = datetime.datetime.now().strftime('%Y-%m-%d-%H-%M-%S')
+    filename = f"CValueTest/Results/{len(pieces)}Pieces-{timestamp}.json"
+
+    for c_max in c_values:
+        for c_min in c_values:
+            if c_min >= c_max:
+                continue
             for _ in range(epochs):
-                MCTS.build_values(pieces, c_val=C)
-                MCTS.search(iteration_num)
+                MCTS.build_values(pieces, c_max=c_max, c_min=c_min)
+                MCTS.search(static_iterations)
                 best_track = MCTS.find_best_track()
-                appendToFile(filename, C, iteration_num, len(best_track), len(pieces))
+                track_score = best_track_score(best_track, pieces)
+                appendToFile(filename, c_min, c_max, track_score, len(pieces), static_iterations)
 
 if __name__ == "__main__":
     for piece_set in pieces:

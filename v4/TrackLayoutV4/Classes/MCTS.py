@@ -14,14 +14,27 @@ from Classes.Workers.WorkerPool import WorkerPool
 class MCTS:
 
     @staticmethod
-    def build_values(pieces: list[str], c_val=10, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partially_used_junction_multiplier=5, max_children_per_node=10, num_of_simulation_workers=10) -> None:
+    def get_c_for_level(level: int) -> float:
+        """
+        Returns a depth-scaled exploration constant.
+
+        Exploration starts higher near the root and narrows as depth increases.
+        """
+        max_depth = max(1, len(MCTS.pieces))
+        depth_progress = min(1.0, max(0.0, level / max_depth))
+        return MCTS.c_max - (MCTS.c_max - MCTS.c_min) * depth_progress
+
+    @staticmethod
+    def build_values(pieces: list[str], c_max=10, c_min: float | None = None, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partially_used_junction_multiplier=5, max_children_per_node: int | None = 10, num_of_simulation_workers=10) -> None:
         """
         Initialises the MCTS tree with the given pieces and parameters. This should be called before starting the search.
 
         :param pieces: List of track pieces to use in the MCTS search.
         :type pieces: list[str]
-        :param c_val: Exploration parameter for the UCB1 formula.
-        :type c_val: float
+        :param c_max: Maximum exploration parameter for the UCB1 formula.
+        :type c_max: float
+        :param c_min: Minimum exploration parameter used near the root. If None, defaults to 25% of c_max.
+        :type c_min: float | None
         :param track_multiplier: Multiplier for the track score.
         :type track_multiplier: int
         :param branch_multiplier: Multiplier for the branch score.
@@ -31,23 +44,29 @@ class MCTS:
         :param partially_used_junction_multiplier: Multiplier penalty for partially used junctions.
         :type partially_used_junction_multiplier: int
         :param max_children_per_node: Maximum number of child nodes for each MCTS node.
-        :type max_children_per_node: int        
+            If set to 0 or None, no child cap is applied.
+        :type max_children_per_node: int | None
         :param num_of_simulation_workers: Number of simulation workers for the MCTS search.
         :type num_of_simulation_workers: int
         :return: None
         """
-        MCTS.c_val = c_val
+        MCTS.c_max = c_max
+        MCTS.c_min = c_min if c_min is not None else (c_max * 0.25)
         MCTS.track_multiplier = track_multiplier
         MCTS.branch_multiplier = branch_multiplier
         MCTS.loop_multiplier = loop_multiplier
         MCTS.partially_used_junction_multiplier = partially_used_junction_multiplier
-        MCTS.max_children_per_node = max_children_per_node
+        if max_children_per_node is None or max_children_per_node <= 0:
+            MCTS.max_children_per_node = None
+        else:
+            MCTS.max_children_per_node = int(max_children_per_node)
         MCTS.num_of_simulation_workers = num_of_simulation_workers
         MCTS.root = MCTSNode(pieces, None)        
         MCTS.pieces = pieces
         MCTS.root.pieces_left = pieces.copy()
         print("Starting values: ")
-        print(f"c_val: {MCTS.c_val}")
+        print(f"c_max: {MCTS.c_max}")
+        print(f"c_min: {MCTS.c_min}")
         print(f"track_multiplier: {MCTS.track_multiplier}")
         print(f"branch_multiplier: {MCTS.branch_multiplier}")
         print(f"loop_multiplier: {MCTS.loop_multiplier}")
@@ -92,7 +111,7 @@ class MCTS:
         # Keep expansion synchronous, parallelize only simulation rollouts.
         num_simulation_workers = MCTS.num_of_simulation_workers
         max_pending_simulations = num_simulation_workers * 4
-        simulation_worker = WorkerPool(num_simulation_workers, MCTS.simulation, "Simulation Workers", [MCTS.pieces, (MCTS.c_val, MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partially_used_junction_multiplier)])
+        simulation_worker = WorkerPool(num_simulation_workers, MCTS.simulation, "Simulation Workers", [MCTS.pieces, (MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partially_used_junction_multiplier)])
 
         completed_simulations = 0
         pending_simulations = 0
@@ -219,19 +238,19 @@ class MCTS:
                             continue
                         seen_signatures.add(sig)
                         node.untried_actions.append(action)
-                        if len(node.untried_actions) >= MCTS.max_children_per_node:
+                        if MCTS.max_children_per_node is not None and len(node.untried_actions) >= MCTS.max_children_per_node:
                             break
-                    if len(node.untried_actions) >= MCTS.max_children_per_node:
+                    if MCTS.max_children_per_node is not None and len(node.untried_actions) >= MCTS.max_children_per_node:
                         break
 
-        if len(node.children) >= MCTS.max_children_per_node:
+        if MCTS.max_children_per_node is not None and len(node.children) >= MCTS.max_children_per_node:
             node.untried_actions = []
             return {"parent": node, "child": None}
 
         if not node.untried_actions:
             return {"parent": node, "child": None}
 
-        action = node.untried_actions.pop()
+        action = node.untried_actions.pop(random.randrange(len(node.untried_actions)))
 
         new_move = action.piece
         updated_branchPoints = []
@@ -382,7 +401,7 @@ class MCTS:
         return node
     
     @staticmethod
-    def evaluate_track(track: Sequence[TrackPiece | Junction], root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, branchPoints=None, verbose: bool = False) -> float:
+    def evaluate_track(track: Sequence[TrackPiece | Junction], root_pieces: list[str] = None, config: tuple[float, float, float, float] = None, branchPoints=None, verbose: bool = False) -> float:
         """
         Evaluates the quality of a given track based on various criteria.
 
@@ -400,7 +419,6 @@ class MCTS:
         :rtype: float
         """
         from track_layout_utilities import JUNCTION
-
         # each track is rated 0-100
         # 0 being a track with no pieces and 100 being the best track ever
 
@@ -409,26 +427,22 @@ class MCTS:
 
         score = 0
 
-        total_pieces = len(root_pieces) if root_pieces else 0
+        total_pieces = len(root_pieces)
 
         # empty track has a score of 0
         if len(track) == 0:
             return score
         
         junc_counter = 0
-        #print(root_pieces)
-        if root_pieces:
-            for piece in root_pieces:
-                if piece == JUNCTION:
-                    junc_counter += 1
+        #print(self.root.pieces_left)
+        for piece in root_pieces:
+            if piece == JUNCTION:
+                junc_counter += 1
 
-        if total_pieces == 0:
-            return score
-        
         trackPercentage = (len(track) / total_pieces)
 
         branchPercentage = 0
-        if branchPoints is not None:
+        if branchPoints != None:
             total_branches = 2 + junc_counter
             # (inverse, less branches == higher score)
             branchPercentage = 1 - (len(branchPoints) / total_branches)
@@ -440,34 +454,28 @@ class MCTS:
             if isinstance(piece, Junction):
                 junc_in_track += 1
 
-        # Build degree counts for partially used junction penalty and loop detection.
-        edges = []
-        degree_counts: dict[tuple[float, float], int] = {}
-
-        def add_edge(a: tuple[float, float], b: tuple[float, float]) -> None:
-            edges.append((a, b))
-            degree_counts[a] = degree_counts.get(a, 0) + 1
-            degree_counts[b] = degree_counts.get(b, 0) + 1
-
-        for piece in track:
-            if isinstance(piece, TrackPiece):
-                add_edge(piece.location, piece.getEnd())
-                total_length += math.dist(piece.location, piece.getEnd())
-            else:
-                add_edge(piece.straight.location, piece.straight.getEnd())
-                total_length += math.dist(piece.straight.location, piece.straight.getEnd())
-                add_edge(piece.curve.location, piece.curve.getEnd())
-                total_length += math.dist(piece.curve.location, piece.curve.getEnd())
-
         # if the number of branchpoints is less than the amount of branchpoints in the track there must be a cycle
         if branchPoints is not None and len(branchPoints) < 2 + junc_in_track:
 
             graph = defaultdict(set)
+            edges = []
 
             # build a graph of coordinates
-            for start, end in edges:
-                graph[start].add(end)
-                graph[end].add(start)
+            for piece in track:
+                if isinstance(piece, TrackPiece):
+                    graph[piece.location].add(piece.getEnd())
+                    graph[piece.getEnd()].add(piece.location)
+                    edges.append((piece.location, piece.getEnd()))
+                    total_length += math.dist(piece.location, piece.getEnd())
+                else:
+                    graph[piece.straight.location].add(piece.straight.getEnd())
+                    graph[piece.straight.getEnd()].add(piece.straight.location)
+                    edges.append((piece.straight.location, piece.straight.getEnd()))
+                    total_length += math.dist(piece.straight.location, piece.straight.getEnd())
+                    graph[piece.curve.location].add(piece.curve.getEnd())
+                    graph[piece.curve.getEnd()].add(piece.curve.location)
+                    edges.append((piece.curve.location, piece.curve.getEnd()))
+                    total_length += math.dist(piece.curve.location, piece.curve.getEnd())
 
             # Convert to a NetworkX graph to find cycles
             G = nx.Graph()
@@ -476,6 +484,9 @@ class MCTS:
 
             # loop rewards and conditions
             loop_threshold = 4
+            loop_penalty_threshold = 1
+            loop_exponent = 1.2
+            small_loop_count = 0
             loop_scores = []
 
             #calculate the length of these loops and add them to the metric
@@ -487,18 +498,17 @@ class MCTS:
                     loop_scores.append(perimeter)
                 # include the distance from end to start to complete loop
 
-            if len(loop_scores) == 0:
-                loop_lengths = 0
-            else:
+            if len(loop_scores) > 0:
                 # calculate the average loop length
                 loop_lengths = sum(loop_scores) / len(loop_scores)
+            else:
+                loop_lengths = 0
 
         loopPercentage = loop_lengths / max(1, total_length)
 
         # score manipulations (all add up to 100)
-        # Use config if provided, otherwise use class defaults
         if config:
-            _, trackMultiplier, branchMultiplier, loopMultiplier, partiallyUsedJunctionMultiplier = config
+            trackMultiplier, branchMultiplier, loopMultiplier, partiallyUsedJunctionMultiplier = config
         else:
             trackMultiplier = MCTS.track_multiplier
             branchMultiplier = MCTS.branch_multiplier
@@ -508,59 +518,32 @@ class MCTS:
         score += branchPercentage * branchMultiplier
         score += loopPercentage * loopMultiplier
 
-        score_pre_penalties = score
-        partially_used_junction_penalty = 0
-        bad_branches = 0
-
-        # if junc_in_track > 0:
-        #     bad_branches = 0
-        #     for piece in track:
-        #         if not isinstance(piece, Junction):
-        #             continue
-                
-        #         # Check degrees at junction location and both endpoints
-        #         junction_degree = degree_counts.get(piece.location, 0)
-        #         straight_end_degree = degree_counts.get(piece.straight.getEnd(), 0)
-        #         curve_end_degree = degree_counts.get(piece.curve.getEnd(), 0)
-                
-        #         if verbose:
-        #             print(f"Junction at {piece.location}: center_deg={junction_degree}, straight_end_deg={straight_end_degree}, curve_end_deg={curve_end_degree}")
-                
-        #         # A good junction should have:
-        #         # - degree 2 or 3 at center (2 for root junction, 3 for regular with incoming)
-        #         # - degree >= 2 at both endpoints (the junction piece + at least one continuing piece)
-        #         # If an endpoint has degree 1, it's a dead end
-        #         if junction_degree < 2 or junction_degree > 3 or straight_end_degree < 2 or curve_end_degree < 2:
-        #             bad_branches += 1
-        #             if verbose:
-        #                 print(f"  → BAD BRANCH")
-
-        #     mismatch_ratio = bad_branches / junc_in_track if junc_in_track > 0 else 0
-        #     partially_used_junction_penalty = mismatch_ratio * partiallyUsedJunctionMultiplier
-        #     score -= partially_used_junction_penalty
-
         if verbose:
-            print(f"Track percentage:\t\t{(len(track) / total_pieces) * 100:.2f}%\t{len(track)} / {total_pieces}")
-            print(f"Branch percentage:\t\t{branchPercentage * 100:.2f}%\t1 - ({len(branchPoints) if branchPoints is not None else 0} / {2 + junc_counter})")
-            print(f"Loop percentage:\t\t{loopPercentage * 100:.2f}%\t{loop_lengths:.2f} / {total_length:.2f}")
-            print(f"Score before penalties:\t\t{score_pre_penalties:.2f}")
-            print(f"Partially used junction penalty:\t-{partially_used_junction_penalty:.2f}\t{bad_branches} partially used junctions out of {junc_in_track} total junctions")
-            print(f"Score after penalties:\t\t{score:.2f}")
+            print("Track %: ", trackPercentage * trackMultiplier)
+            print("Branch%: ", branchPercentage * branchMultiplier)
+            print("loop % : ", loopPercentage * loopMultiplier, " | ", loop_lengths, " / ", max(1, total_length))
+            print("score : ", score)
 
         return score
                 
     @staticmethod
     def find_best_track() -> list[MCTSNode]:
         """
-        Traverses the MCTS tree to find the best track based on the highest level (longest path from root) and then tie-breaking by reward and visits.
+        Traverses the MCTS tree to find the best track while prioritizing depth
+        (using all available pieces) and then tie-breaking by score.
 
         :return: A list of MCTSNodes representing the path to the best track found in the MCTS tree.
         :rtype: list[MCTSNode]
         """
-        # choose the node with the largest level, then tie-break by reward and visits
+        # Prefer complete tracks (uses all pieces). If none exist, prefer deepest track.
+        # Tie-break with average score and then visit count.
         best_node: MCTSNode | None = None
+        best_is_complete = False
         max_level = -1
         max_value = -float("inf")
+        max_visits = -1
+
+        target_depth = len(MCTS.pieces)
 
         agenda = [MCTS.root]
         while agenda:
@@ -571,11 +554,19 @@ class MCTS:
 
             agenda.extend(node.children)
             node_value = node.reward / node.visits if node.visits > 0 else 0
-            if (node.level > max_level
-                or (node.level == max_level and node_value > max_value)):
+            node_is_complete = (target_depth >= 0 and node.level >= target_depth)
+
+            if (
+                (node_is_complete and not best_is_complete)
+                or (node_is_complete == best_is_complete and node.level > max_level)
+                or (node_is_complete == best_is_complete and node.level == max_level and node_value > max_value)
+                or (node_is_complete == best_is_complete and node.level == max_level and node_value == max_value and node.visits > max_visits)
+            ):
                 best_node = node
+                best_is_complete = node_is_complete
                 max_level = node.level
                 max_value = node_value
+                max_visits = node.visits
 
         if best_node is None:
             return []

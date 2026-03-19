@@ -36,6 +36,7 @@ def main(config_yaml_path: str) -> None:
       exploration parameters, including:
 
       - ``c_val`` (float, default: ``math.sqrt(2)``)
+      - ``c_min`` (float or None, default: ``None`` -> 25% of ``c_val``)
       - ``track_multiplier`` (int, default: 10)
       - ``branch_multiplier`` (int, default: 10)
       - ``loop_multiplier`` (int, default: 80)
@@ -65,7 +66,8 @@ def main(config_yaml_path: str) -> None:
     dot_file_name = config.get("dot_file_name", None)
     pieces_config = config.get("pieces", {"straights": 4, "curves": 4, "junctions": 0})
     MCTS_config : dict = config.get("MCTS_values", {})
-    c_val = MCTS_config.get("c_val", math.sqrt(2))
+    c_max = MCTS_config.get("c_max", math.sqrt(2))
+    c_min = MCTS_config.get("c_min", None)
     track_multiplier = MCTS_config.get("track_multiplier", 10)
     branch_multiplier = MCTS_config.get("branch_multiplier", 10)
     loop_multiplier = MCTS_config.get("loop_multiplier", 80)
@@ -84,7 +86,8 @@ def main(config_yaml_path: str) -> None:
     print(f"Straights: {pieces_config['straights']}, Curves: {pieces_config['curves']}, Junctions: {pieces_config['junctions']}\n")
 
     MCTS.build_values(pieces, 
-                      c_val=c_val, 
+                      c_max=c_max, 
+                      c_min=c_min,
                       track_multiplier=track_multiplier, 
                       branch_multiplier=branch_multiplier, 
                       loop_multiplier=loop_multiplier, 
@@ -99,6 +102,7 @@ def main(config_yaml_path: str) -> None:
         return
 
     print("\nTrack found with length:", len(best_track_node_path))
+    print(f"{MCTS.root.count_states(include_root=False)} total states explored.")
 
     best_track = [node.piece for node in best_track_node_path if node.piece is not None]
 
@@ -111,7 +115,7 @@ def main(config_yaml_path: str) -> None:
 
     if profiler_file_name:
         profiler.disable()
-        prof_base_path = f'ProfilerResults/Modified/'
+        prof_base_path = f'Profiling/Modified/'
         
         # Count existing .prof files and create numbered filename, so we don't overwrite
         prof_files = [f for f in os.listdir(prof_base_path) if f.endswith('.prof')]
@@ -123,12 +127,13 @@ def main(config_yaml_path: str) -> None:
 
     if dot_file_name:
         def export_dot_file():
-            print(f"\nExporting search tree to Graphviz .dot file: {dot_file_name}")
+            print(f"\nExporting search tree to Graphviz .dot file: {dot_file_name}. This make take a moment for large trees...")
             chosen_path = best_track_node_path[-1].path if best_track_node_path else None
             MCTS.root.write_tree_to_dot(output_path=os.path.join("GraphViz/", dot_file_name), highlight_path=chosen_path)
         
-        # Use a separate thread as the dot file export can be slow for large trees and we don't want to block the main thread which shows the track
-        dot_thread = threading.Thread(target=export_dot_file, daemon=True)
+        # Use a separate thread as the dot file export can be slow for large trees and we don't want to block the main thread which shows the track.
+        # Keep it non-daemon so the process waits for SVG conversion to complete on exit.
+        dot_thread = threading.Thread(target=export_dot_file)
         dot_thread.start()
     
     show_track(just_pieces)

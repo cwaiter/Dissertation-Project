@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import matplotlib.cbook as cbook
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch, Circle
-from .track_display_utilities import * 
+from track_display_utilities import * 
 
 
 # constants
@@ -660,6 +660,19 @@ class MCTSNode:
         self.visits += 1
         self.wins += result
 
+    def count_states(self, include_root: bool = True) -> int:
+        """Count all nodes (states) reachable from this node."""
+        count = 0
+        stack = [self]
+        while stack:
+            node = stack.pop()
+            count += 1
+            stack.extend(node.children)
+
+        if include_root:
+            return count
+        return max(0, count - 1)
+    
     def __str__(self):
         ppiece = None
         if self.parent is not None and self.parent.piece is not None:
@@ -1187,7 +1200,7 @@ def main(pieces):
     # empty list will crash bc of the show_track function
 
     mcts = MCTS(pieces)
-    mcts.search()
+    mcts.search(30000)
     best_track = mcts.find_best_track()
     print("best track!")
     just_pieces = []
@@ -1199,6 +1212,7 @@ def main(pieces):
 
     print_track(just_pieces)
     print(mcts.evaluate_track(just_pieces, branchPoints=best_track[-1].branchPoints, verbose=True))
+    print(f"{mcts.root.count_states()} total nodes in tree")
     show_track(just_pieces)
     
 def print_track(track):

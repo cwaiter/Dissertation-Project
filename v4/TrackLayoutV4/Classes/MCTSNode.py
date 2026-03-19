@@ -2,6 +2,7 @@
 import math
 import json
 import os
+import random
 import shutil
 import subprocess
 from Classes.Action import Action
@@ -95,14 +96,20 @@ class MCTSNode:
         return False
         
     def ucb_select(self) -> "MCTSNode":
-        best_child = None
+        best_children: list["MCTSNode"] = []
         best_ucb = -float('inf')
         for child in self.children:
             ucb = child.ucb_calc()
             if ucb > best_ucb:
                 best_ucb = ucb
-                best_child = child
-        return best_child
+                best_children = [child]
+            elif math.isclose(ucb, best_ucb, rel_tol=1e-12, abs_tol=1e-12):
+                best_children.append(child)
+
+        if not best_children:
+            return None
+
+        return random.choice(best_children)
 
     ## this was adapted from the 310 lecture slides
     def ucb_calc(self) -> float:
@@ -114,7 +121,7 @@ class MCTSNode:
         parent_total = self.parent.visits + self.parent.unobservedVisits
         node_total = self.visits + self.unobservedVisits
 
-        C = MCTS.c_val
+        C = MCTS.get_c_for_level(self.level)
 
         # If it has not been visited, set to inf, else, apply formula
         if self.visits == 0:
@@ -241,7 +248,19 @@ class MCTSNode:
         
         base, _ = os.path.splitext(output_path)
         svg_path = base + ".svg"
-        subprocess.run([dot_path, "-Tsvg", output_path, "-o", svg_path], check=False)
+        result = subprocess.run(
+            [dot_path, "-Tsvg", output_path, "-o", svg_path],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+
+        if result.returncode != 0:
+            stderr_text = result.stderr.strip() if result.stderr else "unknown error"
+            print(f"Graphviz SVG export failed ({result.returncode}): {stderr_text}")
+            return
+
+        print(f"Graphviz SVG export complete: {svg_path}")
 
     def incomplete_update(self):
         """Incomplete update tracks the unobserved samples (Algorithm 2 in the WU-UCT paper)"""
@@ -261,6 +280,19 @@ class MCTSNode:
 
         if self.parent is not None:
             self.parent.complete_update(reward)
+
+    def count_states(self, include_root: bool = True) -> int:
+        """Count all nodes (states) reachable from this node."""
+        count = 0
+        stack = [self]
+        while stack:
+            node = stack.pop()
+            count += 1
+            stack.extend(node.children)
+
+        if include_root:
+            return count
+        return max(0, count - 1)
 
     def __str__(self):
         return json.dumps(self.node_to_dict(), indent=2)
