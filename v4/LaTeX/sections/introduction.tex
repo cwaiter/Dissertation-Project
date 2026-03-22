@@ -31,15 +31,16 @@
 % Provide a `map' of your dissertation. For example: Section \ref{backg} reviews the background literature that was reviewed to inform this project. Then Section 
 % \ref{process}.....
 
-Designing a model railway layout seems simple, just add pieces until you run out, but this approach rarely produces a good track. Random assembly leads to collisions, dead ends, 
+Designing a model railway layout seems simple, just add pieces until you run out, but this approach rarely produces a good track. Random assembly can lead to collisions, dead ends, 
 and missing loops, while the number of possible placements and rotations grows rapidly, especially with junctions. This makes finding a high-quality layout by chance extremely 
-unlikely. Even careful manual design involves significant trial and error, and early decisions can limit later outcomes. An algorithmic approach is better suited to this problem, 
-as a computer can test thousands of layouts in the time it takes a person to create one, greatly reducing design time.
+unlikely. Even careful manual design can involve significant trial and error, and early decisions can limit later outcomes. An algorithmic approach is arguably better suited to this
+problem, as a computer can test thousands of layouts in the time it takes a person to create one, greatly reducing design time.
 
 An effective way to build a layout generator is to model it as a graph search. Each track state is a node, and each possible move creates child nodes, forming a search tree from 
 an empty starting state. Depth-first search explores one path fully, while breadth-first search evaluates level by level. Both can find optimal layouts but are impractical due to 
-the vast search space. Monte Carlo Tree Search addresses this by simulating random completions from each node. Repeating these simulations refines a node's estimated value, which 
-is then backpropagated through the tree. After enough iterations, the best layout is chosen by following the path with the highest estimated value.
+the vast search space. MCTS \cite{Kocsis2006-BanditMonteCarlo} addresses this by simulating random completions from each node. Repeating these simulations 
+refines a node's estimated value, which is then backpropagated through the tree. After enough iterations, the best layout is chosen by following the path with the highest estimated
+value.
 
 As mentioned above, this project is based on a previous project \cite{Quinn2024-Dissertation}, which implemented the basic track layout generator. This generator would take in
 a list of track pieces (straights, 90$^{\circ}$ curves, and junctions that are made up of a single straight and curve), and produces a track layout using all of the 
@@ -94,7 +95,7 @@ project.
     to debug issues with the search algorithm. Performance profiling will also be used to measure and analyse the speed of the improved generator. 
 \end{description}
 
-Section~\ref{backg} of this report contains the background literature review. This goes into the specifics of the Monte Carlo method, and its application in the Monte Carlo Tree Search
+Section~\ref{backg} of this report contains the background literature review. This goes into the specifics of the Monte Carlo method, and its application in the MCTS
 algorithm. It also explores the existing generator that this report will be improving, as well as any other similar applications that have been developed. 
 
 Section~\ref{process} details the specification of the project, as well as the design decisions that were made to fulfill them. 

@@ -12,21 +12,21 @@
 
 % This section will reference literature like this \cite{turing1950computing}. Sloppy referencing will (1) take time and effort, and (2) lose you marks if you don't do it.
 
-\subsection{History of Monte Carlo Tree Search}
+\subsection{History of MCTS}
 The Monte Carlo Method, which MCTS is based upon, was created by Nicholas Metropolis and Stanisław Ulam in 1949 \cite{MetropolisUlam1949-MonteCarlo}.
 The method is based fundamentally on the Law of Large Numbers. This states that the result obtained from a large number of independent random samples tends toward the mean \cite{Dekking2005-IntroStats}. 
 Take the game of solitaire for example. The aim of the game is to organise the cards from a 52 card deck into piles of their suits, in descending order from top to bottom. Calculating the exact odds of winning 
-a game from a randomly shuffled deck is infeasible, as there are 52! ($\approx 8.07 \times 10^{67}$) possible outcomes. This is impossible for even modern computers to process, never mind 1949's computers. 
-This was the problem that faced Ulam, and he came up with the Monte Carlo Method to solve this. His insight was to use the Law of Large Numbers to approximate the true odds of winning, without having to check 
-every permutation. A random sample, in this case a dealt deck, is taken and then played out that hand until either completion or defeat. This is then repeated say 10,000 times. Dividing the number of wins by 
-the total number of games gives the approximate odds. Through the Law of Large Numbers, increasing the samples taken increases the confidence that the value is close to the true value. (33.0\% over 2,898,974
+a game from a randomly shuffled deck is infeasible, as there are 52! ($\approx 8.07 \times 10^{67}$) possible outcomes. This problem is computationally infeasible for modern computing systems, and would have 
+been entirely impractical given the capabilities of computers in 1949. This was the problem that faced Ulam, and he came up with the Monte Carlo Method to solve this. His insight was to use the Law of Large
+Numbers to approximate the true odds of winning, without having to check every permutation. A random sample, in this case a dealt deck, is taken and then played out that hand until either completion or defeat. 
+This is then repeated say 10,000 times. Dividing the number of wins by the total number of games gives the approximate odds. Through the Law of Large Numbers, increasing the samples taken increases the confidence that the value is close to the true value. (33.0\% over 2,898,974
 games of the most popular variant of solitaire \cite{Taparia2023-cg}).
 
 The name "Monte Carlo Method" was a suggestion from Metropolis, as Ulam often mentioned his uncle frequently asked for money from relatives because he "just had to go to Monte Carlo" \cite{Metropolis1987-Beginning}. 
 
 R{\'e}mi Coulom proposed using the Monte Carlo Method in tree searching for improving programs that play the ancient board game go \cite{Coulom2007-MCTS}. There are 4 steps in the MCTS Algorithm: 
 
-\subsubsection{Selection}
+\subsubsection{Selection}\label{selection}
 In this step, the algorithm starts at the root node. It then chooses child nodes until it reaches a leaf node. A leaf node is a node which has not been simulated before. There is a central issue in this step,
 how does the algorithm choose the most promising child nodes to select? If it only chooses to exploit the nodes with the highest score, then it can get stuck in branches that had promising beginnings, but ultimately
 lead to sub optimal results. On the other hand, the algorithm can choose to focus on exploring nodes on the tree that are less frequently chosen. This would then lead a large amount of processing time being 
@@ -55,12 +55,14 @@ UCT algorithm, this is $\sqrt{2}$. This is taken by factoring out the 2 from UCB
 The left side of the equation is the exploitation pressure. This is the term that makes the algorithm favour nodes with higher observed rewards.
 \begin{equation}
     exploitation = \frac{W_{node}}{n_{node}}
+\label{eq:exploitation}    
 \end{equation}
 
 The right side is the exploration pressure. This makes the algorithm favour nodes that have been visited less often, and therefore its value is still uncertain. The numerator is the $parent$ exploitation 
 pressure, and the denominator is the $node$ exploitation pressure.
 \begin{equation}
 	exploration = \sqrt{\frac{\ln N_{parent}}{n_{node}}}
+\label{eq:exploration}    
 \end{equation}
 
 \subsubsection{Expansion}
@@ -87,7 +89,7 @@ sufficient number of iterations have been completed can produce suboptimal resul
 
 \subsection{Existing MCTS Model Railway Generator}
 
-This work builds upon Alfred Quinn's bachelor's project from the previous year \cite{Quinn2024-Dissertation}, which provided valuable insights into Monte Carlo Tree Search (MCTS) 
+This work builds upon Alfred Quinn's bachelor's project from the previous year \cite{Quinn2024-Dissertation}, which provided valuable insights into MCTS
 and the existing generator. The focus of this project is therefore on improving the implementation of the generator rather than its underlying methodology.  
 
 The original version of the generator operates as follows: it receives a hard-coded list of track pieces, executes the MCTS algorithm for a fixed number of iterations, and 

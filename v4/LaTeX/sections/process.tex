@@ -14,15 +14,15 @@
 
 \subsection{Methodology}
 % Which methodology did you choose?
-The Waterfall Methodology was chosen for this project. This involves a rigid process where each stage is started only after the proceeding stage is completed. These stages are \cite{Atlassian2025-bc}: 
+The Waterfall Methodology was chosen for this project. This involves a rigid process where each stage is started only after the proceeding stage is completed. These stages are \cite{Atlassian2025}: 
 
 \begin{description}
   \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussion with The Supervisor was used to generate some requirements
   that were not able to be added to the previous version. The second method was evaluating the previous version. This was approached from a user perspective, and requirements were added where there were improvements that
   could have been made.  
 
-  \item[Design:] One major design decision that was made was to focus on configurability and testing. A key useability limitation of the previous version described in \cite{Quinn2024-Dissertation} was the difficulty modifying
-  parameters or variables. This limited a user's ability to generate tracks that matched their specific requirements. 
+  \item[Design:] One major design decision that was made was to focus on configurability and testing. A key useability limitation of the previous version \cite{Quinn2024-Dissertation} was 
+  the difficulty modifying parameters or variables. This limited a user's ability to generate tracks that matched their specific requirements. 
   
   In addition, the code was very tightly coupled. This means that components were heavily dependant on one another. As a result, even small modifications were time consuming, while being very likely to introduce errors in 
   seemingly unrelated portions of the codebase. 
@@ -31,11 +31,11 @@ The Waterfall Methodology was chosen for this project. This involves a rigid pro
   and modular as possible. All important configuration values were also moved to a single place, making it dramatically easier for users to fine tune the generator to their specific requirements.
 
   \item[Implementation:] The generator was written entirely in Python with Visual Studio Code as the integrated development environment. Python was chosen as it was 
-  compatible with the previous version of the project described in \cite{Quinn2024-Dissertation}, allowing for the reuse of portions of the previous version as needed.
+  compatible with the previous version of the project \cite{Quinn2024-Dissertation}, allowing for the reuse of portions of the previous version as needed.
   
-  GraphViz was also employed during development to generate visual representations of the MCTS search tree. GraphViz is a widely used open-source tool for creating structured 
-  diagrams of graphs, where nodes represent states or objects and edges represent relationships or transitions between them. In the context of the MCTS generator, each node 
-  corresponds to a track state, and edges indicate the possible moves leading from one state to another.  
+  GraphViz \cite{ellson2001graphviz} was also used during development to generate visual representations of the MCTS search tree. GraphViz is a widely used open-source tool 
+  for creating structured diagrams of graphs, where nodes represent states or objects and edges represent relationships or transitions between them. In the context of the MCTS generator,
+  each node corresponds to a track state, and edges indicate the possible moves leading from one state to another.  
 
   These visualisations allowed the structure of the search tree to be inspected at a glance, highlighting patterns, anomalies, or dead ends that were not immediately apparent from 
   examining raw data or logs. By representing the tree graphically, it became significantly easier to identify inefficiencies, unreachable states, and unexpected branching behaviors. 
@@ -156,20 +156,13 @@ diagnostic features remain available without complicating the default workflow f
 % Entity Relationship diagram
 As this project does not use a database, no entity-relationship diagrams were produced.
 
-Below are the UML Diagrams for the improved version of the generator.
+Figure \ref{fig:classes} is the UML Diagrams for the improved version of the generator.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figs/classes_TrackLayoutV4.pdf}
-    \caption{Class diagram.}
+    \includegraphics[width=\textwidth]{figs/UML-Diagram.png}
+    \caption{Class UML diagram.}
     \label{fig:classes}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figs/packages_TrackLayoutV4.pdf}
-    \caption{Packages diagram.}
-    \label{fig:packages}
 \end{figure}
 
 The system architecture follows a modular Python design with clear separation between orchestration, search logic, domain modelling, and visualisation.
@@ -193,7 +186,11 @@ parallelization of rollouts. The full WU-UCT algorithm in the notation of this p
 This improves throughput for larger searches and aligns with the non-functional requirement for reasonable runtime. The architecture was deliberately designed so that scoring
 heuristics, available piece sets, and execution parameters can be modified independently. 
 
-C Value narrowing was implemented. The C Value starts off high (promoting exploration), before decreasing (promoting exploitation) as the algorithm progresses deeper into the search tree. 
+C value narrowing was implemented. Recall section \ref{selection}. The C value controls the weighting between the exploitation term, (\ref{eq:exploitation}) and the exploration term, 
+(\ref{eq:exploration}). Increasing C means the UCT algorithm favours exploration of less visited nodes when selecting for expansion. Conversely, decreasing C means the UCT selection 
+favours nodes that already have strong estimated value. C value narrowing is the process of changing the C value over time. In this case, the C value is changed as the algorithm
+explores deeper into the search tree. Narrowing in this context means the C value starts of high, promoting early exploration, then decreases as the algorithm traverses deeper into
+the tree, promoting exploitation of tracks with strong overall value.
 This ensures the algorithm does not only focus on nodes with strong starts, and ensures that nodes that start off weaker but improve deeper in the tree are considered. This 
 decreasing of the C Value is done through the below function. 
 
