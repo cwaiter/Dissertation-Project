@@ -2,15 +2,16 @@ iterations: 30000
 profiler_file_name: null
 dot_file_name: null
 pieces:
-    straights: 9
-    curves: 9
-    junctions: 4
+    straights: 8
+    curves: 8
+    junctions: 2
 MCTS_values:
-    c_max: 8
+    c_max: 9
     c_min: 2
-    track_multiplier: 10
-    branch_multiplier: 10
-    loop_multiplier: 80
-    partially_used_junction_multiplier: 5
+    track_multiplier: 25
+    branch_multiplier: 25
+    loop_multiplier: 50
+    partial_junction_penalty: 5
     max_children_per_node: null
     num_of_simulation_workers: 4
+ 

@@ -1,7 +1,7 @@
 from Classes.TrackPiece import TrackPiece
 
 class Junction:
-    def __init__(self, type: str, straight: TrackPiece, curve: TrackPiece, location, rotation):
+    def __init__(self, type: str, straight: TrackPiece, curve: TrackPiece, location: tuple[float, float], rotation: float):
         self.type = type
         self.straight = straight
         self.curve = curve
@@ -9,10 +9,10 @@ class Junction:
         self.rotation = rotation
         self._cached_bounding_box = None
 
-    def getEnds(self):
+    def getEnds(self) -> list[tuple[float, float]]:
         return [self.straight.getEnd(), self.curve.getEnd()]
     
-    def getEnd(self):
+    def getEnd(self) -> tuple[float, float]:
         # return the end of the straight piece for compatibility
         return self.straight.getEnd()
 

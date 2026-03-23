@@ -71,9 +71,9 @@ def main(config_yaml_path: str) -> None:
     track_multiplier = MCTS_config.get("track_multiplier", 10)
     branch_multiplier = MCTS_config.get("branch_multiplier", 10)
     loop_multiplier = MCTS_config.get("loop_multiplier", 80)
-    partially_used_junction_multiplier = MCTS_config.get("partially_used_junction_multiplier", 5)
-    max_children_per_node = MCTS_config.get("max_children_per_node", 10)
-    num_of_simulation_workers = MCTS_config.get("num_of_simulation_workers", 10)
+    partial_junction_penalty = MCTS_config.get("partial_junction_penalty", 5)
+    max_children_per_node = MCTS_config.get("max_children_per_node", None)
+    num_of_simulation_workers = MCTS_config.get("num_of_simulation_workers", 4)
 
     if profiler_file_name:
         profiler = cProfile.Profile()
@@ -91,7 +91,7 @@ def main(config_yaml_path: str) -> None:
                       track_multiplier=track_multiplier, 
                       branch_multiplier=branch_multiplier, 
                       loop_multiplier=loop_multiplier, 
-                      partially_used_junction_multiplier=partially_used_junction_multiplier, 
+                      partial_junction_penalty=partial_junction_penalty, 
                       max_children_per_node=max_children_per_node,
                       num_of_simulation_workers=num_of_simulation_workers)
     

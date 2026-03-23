@@ -17,43 +17,48 @@
 The Waterfall Methodology was chosen for this project. This involves a rigid process where each stage is started only after the proceeding stage is completed. These stages are \cite{Atlassian2025}: 
 
 \begin{description}
-  \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussion with The Supervisor was used to generate some requirements
-  that were not able to be added to the previous version. The second method was evaluating the previous version. This was approached from a user perspective, and requirements were added where there were improvements that
-  could have been made.  
+    \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussion with The Supervisor was used to generate some requirements
+    that were not able to be added to the previous version. The second method was evaluating the previous version. This was approached from a user perspective, and requirements were added where there were improvements that
+    could have been made.  
 
-  \item[Design:] One major design decision that was made was to focus on configurability and testing. A key useability limitation of the previous version \cite{Quinn2024-Dissertation} was 
-  the difficulty modifying parameters or variables. This limited a user's ability to generate tracks that matched their specific requirements. 
-  
-  In addition, the code was very tightly coupled. This means that components were heavily dependant on one another. As a result, even small modifications were time consuming, while being very likely to introduce errors in 
-  seemingly unrelated portions of the codebase. 
+    \item[Design:] One major design decision that was made was to focus on configurability and testing. A key useability limitation of the previous version \cite{Quinn2024-Dissertation} was 
+    the difficulty modifying parameters or variables. This limited a user's ability to generate tracks that matched their specific requirements. 
 
-  To mitigate these issues going forward, the new version of the generator was designed with a specific focus on flexibility and configurability. At every stage, each component was specifically designed to be as independent
-  and modular as possible. All important configuration values were also moved to a single place, making it dramatically easier for users to fine tune the generator to their specific requirements.
+    In addition, the code was very tightly coupled. This means that components were heavily dependant on one another. As a result, even small modifications were time consuming, while being very likely to introduce errors in 
+    seemingly unrelated portions of the codebase. 
 
-  \item[Implementation:] The generator was written entirely in Python with Visual Studio Code as the integrated development environment. Python was chosen as it was 
-  compatible with the previous version of the project \cite{Quinn2024-Dissertation}, allowing for the reuse of portions of the previous version as needed.
-  
-  GraphViz \cite{ellson2001graphviz} was also used during development to generate visual representations of the MCTS search tree. GraphViz is a widely used open-source tool 
-  for creating structured diagrams of graphs, where nodes represent states or objects and edges represent relationships or transitions between them. In the context of the MCTS generator,
-  each node corresponds to a track state, and edges indicate the possible moves leading from one state to another.  
+    To mitigate these issues going forward, the new version of the generator was designed with a specific focus on flexibility and configurability. At every stage, each component was specifically designed to be as independent
+    and modular as possible. All important configuration values were also moved to a single place, making it dramatically easier for users to fine tune the generator to their specific requirements.
 
-  These visualisations allowed the structure of the search tree to be inspected at a glance, highlighting patterns, anomalies, or dead ends that were not immediately apparent from 
-  examining raw data or logs. By representing the tree graphically, it became significantly easier to identify inefficiencies, unreachable states, and unexpected branching behaviors. 
-  This insight facilitated debugging and refinement of the generator, as developers could quickly trace how the algorithm explored different layouts and ensure that the MCTS logic 
-  produced the intended outcomes.  
+    \item[Implementation:] The generator was written entirely in Python with Visual Studio Code as the integrated development environment. Python was chosen as it was 
+    compatible with the previous version of the project \cite{Quinn2024-Dissertation}, allowing for the reuse of portions of the previous version as needed.
 
-  \item[Verification:] The verification process focused on ensuring the updated generator satisfied both the requirements for the new version, as well as the requirements
-  for the previous version. Testing was carried out to ensure the generator behaved correctly, and that changes to any of the parameters were correctly applied and the output
-  of the generator was as expected. 
+    GraphViz \cite{ellson2001graphviz} was also used during development to generate visual representations of the MCTS search tree. GraphViz is a widely used open-source tool 
+    for creating structured diagrams of graphs, where nodes represent states or objects and edges represent relationships or transitions between them. In the context of the MCTS generator,
+    each node corresponds to a track state, and edges indicate the possible moves leading from one state to another.  
 
-  A key part of the verification was generating multiple tracks, each with different parameters. These were then analysed and compared to ensure the tracks were high quality.
-  GraphViz was used to render the search tree into a graph for each of the tracks, allowing for the easier identification of issues with the searching algorithm. 
+    These visualisations allowed the structure of the search tree to be inspected at a glance, highlighting patterns, anomalies, or dead ends that were not immediately apparent from 
+    examining raw data or logs. By representing the tree graphically, it became significantly easier to identify inefficiencies, unreachable states, and unexpected branching behaviors. 
+    This insight facilitated debugging and refinement of the generator, as developers could quickly trace how the algorithm explored different layouts and ensure that the MCTS logic 
+    produced the intended outcomes.  
 
-  Through this process, errors in the track generation process were identified and fixed, ensuring the final system performed as expected and produced high quality tracks.
+    When optimising the performance of the generator, Python's inbuilt performance profiler, \texttt{cProfile}~\cite{cProfile}, was used to systematically measure the execution
+    time of individual functions and identify bottlenecks within the code. By collecting detailed statistics on function call frequency and cumulative runtime, \texttt{cProfile}
+    enabled the identification of inefficient code sections. This information guided targeted optimisation efforts, such as refactoring code for parallel execution and 
+    eliminating unnecessary data transfers, ultimately resulting in a significant improvement in the generator's overall performance.
 
-  \item[Maintenance:] While long-term maintenance was outwith the scope of the project, The Supervisor expressed the desire for this project to be worked upon in future years. 
-  With this in mind, the project was designed in such a way that ensures future projects can modify and extend this work in whatever way necessary. This was achieved in part
-  by reducing the coupling of components in the codebase. This ensures that future projects can amend or swap out components with minimal refactoring required.
+    \item[Verification:] The verification process focused on ensuring the updated generator satisfied both the requirements for the new version, as well as the requirements
+    for the previous version. Testing was carried out to ensure the generator behaved correctly, and that changes to any of the parameters were correctly applied and the output
+    of the generator was as expected. 
+
+    A key part of the verification was generating multiple tracks, each with different parameters. These were then analysed and compared to ensure the tracks were high quality.
+    GraphViz was used to render the search tree into a graph for each of the tracks, allowing for the easier identification of issues with the searching algorithm. 
+
+    Through this process, errors in the track generation process were identified and fixed, ensuring the final system performed as expected and produced high quality tracks.
+
+    \item[Maintenance:] While long-term maintenance was outwith the scope of the project, The Supervisor expressed the desire for this project to be worked upon in future years. 
+    With this in mind, the project was designed in such a way that ensures future projects can modify and extend this work in whatever way necessary. This was achieved in part
+    by reducing the coupling of components in the codebase. This ensures that future projects can amend or swap out components with minimal refactoring required.
 \end{description}
 
 \subsection{Analysis}

@@ -25,7 +25,7 @@ class MCTS:
         return MCTS.c_max - (MCTS.c_max - MCTS.c_min) * depth_progress
 
     @staticmethod
-    def build_values(pieces: list[str], c_max=10, c_min: float | None = None, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partially_used_junction_multiplier=5, max_children_per_node: int | None = 10, num_of_simulation_workers=10) -> None:
+    def build_values(pieces: list[str], c_max=10, c_min: float | None = None, track_multiplier=10, branch_multiplier=10, loop_multiplier=80, partial_junction_penalty=5, max_children_per_node: int | None = 10, num_of_simulation_workers=10) -> None:
         """
         Initialises the MCTS tree with the given pieces and parameters. This should be called before starting the search.
 
@@ -41,8 +41,8 @@ class MCTS:
         :type branch_multiplier: int
         :param loop_multiplier: Multiplier for the loop score.
         :type loop_multiplier: int
-        :param partially_used_junction_multiplier: Multiplier penalty for partially used junctions.
-        :type partially_used_junction_multiplier: int
+        :param partial_junction_penalty: Penalty for partially used junctions.
+        :type partial_junction_penalty: int
         :param max_children_per_node: Maximum number of child nodes for each MCTS node.
             If set to 0 or None, no child cap is applied.
         :type max_children_per_node: int | None
@@ -55,7 +55,7 @@ class MCTS:
         MCTS.track_multiplier = track_multiplier
         MCTS.branch_multiplier = branch_multiplier
         MCTS.loop_multiplier = loop_multiplier
-        MCTS.partially_used_junction_multiplier = partially_used_junction_multiplier
+        MCTS.partial_junction_penalty = partial_junction_penalty
         if max_children_per_node is None or max_children_per_node <= 0:
             MCTS.max_children_per_node = None
         else:
@@ -70,7 +70,7 @@ class MCTS:
         print(f"track_multiplier: {MCTS.track_multiplier}")
         print(f"branch_multiplier: {MCTS.branch_multiplier}")
         print(f"loop_multiplier: {MCTS.loop_multiplier}")
-        print(f"partially_used_junction_multiplier: {MCTS.partially_used_junction_multiplier}")
+        print(f"partial_junction_penalty: {MCTS.partial_junction_penalty}")
         print(f"max_children_per_node: {MCTS.max_children_per_node}")
         print(f"num_of_simulation_workers: {MCTS.num_of_simulation_workers}\n")
 
@@ -111,7 +111,7 @@ class MCTS:
         # Keep expansion synchronous, parallelize only simulation rollouts.
         num_simulation_workers = MCTS.num_of_simulation_workers
         max_pending_simulations = num_simulation_workers * 4
-        simulation_worker = WorkerPool(num_simulation_workers, MCTS.simulation, "Simulation Workers", [MCTS.pieces, (MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partially_used_junction_multiplier)])
+        simulation_worker = WorkerPool(num_simulation_workers, MCTS.simulation, "Simulation Workers", [MCTS.pieces, (MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partial_junction_penalty)])
 
         completed_simulations = 0
         pending_simulations = 0
@@ -513,7 +513,7 @@ class MCTS:
             trackMultiplier = MCTS.track_multiplier
             branchMultiplier = MCTS.branch_multiplier
             loopMultiplier = MCTS.loop_multiplier
-            partiallyUsedJunctionMultiplier = MCTS.partially_used_junction_multiplier
+            partiallyUsedJunctionMultiplier = MCTS.partial_junction_penalty
         score += trackPercentage * trackMultiplier
         score += branchPercentage * branchMultiplier
         score += loopPercentage * loopMultiplier

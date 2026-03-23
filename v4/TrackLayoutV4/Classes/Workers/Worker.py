@@ -9,11 +9,11 @@ class Worker(Process):
     """
     def __init__(self, input_queue: Queue, output_queue: Queue, action: Callable, parameters: list[Any] | None = None):
         super().__init__()
-        self._queue = input_queue
-        self._result_queue = output_queue
-        self._unclaimed_results = {}
-        self._action_params = parameters if parameters is not None else []
-        self._action = action
+        self.queue = input_queue
+        self.result_queue = output_queue
+        self.unclaimed_results = {}
+        self.action_params = parameters if parameters is not None else []
+        self.action = action
         self.daemon = True
         self._active_workers = Value('i', 0)  # Shared integer count
         self.start()
@@ -39,7 +39,7 @@ class Worker(Process):
         try:
             while True:
                 try:
-                    item = self._queue.get(timeout=1)
+                    item = self.queue.get(timeout=1)
                     if item is None:
                         break
                     self.active_workers += 1
@@ -53,9 +53,9 @@ class Worker(Process):
                     continue
 
                 try:
-                    result = self._action(item, *self._action_params)
+                    result = self.action(item, *self.action_params)
 
-                    self._result_queue.put({
+                    self.result_queue.put({
                         "task_id": task_id,
                         "result": result,
                     })
@@ -75,13 +75,13 @@ class Worker(Process):
 
     def get_result(self):
         """Get a result from the queue and decrement ``active_workers`` count"""
-        result = self._result_queue.get()
+        result = self.result_queue.get()
         self.active_workers -= 1
         return result
 
     def shutdown(self) -> None:
         """Gracefully shutdown the worker process"""
-        self._queue.put(None)
+        self.queue.put(None)
         self.join(timeout=2)
         if self.is_alive():
             self.terminate()

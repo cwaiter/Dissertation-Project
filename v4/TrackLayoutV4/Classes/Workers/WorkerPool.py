@@ -57,7 +57,7 @@ class WorkerPool:
         self.active_count -= 1
         return result
     
-    def batch_get_results(self, max_results: int = None) -> list:
+    def batch_get_results(self, max_results: int | None = None) -> list:
         """
         Get multiple results from the output queue.
 

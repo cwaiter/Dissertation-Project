@@ -27,9 +27,9 @@ benefit, and then actively worsens performance. For reference, these results wer
 
 \subsubsection{Generated Track Layouts}
 
-Figures~\ref{fig:tracks-a} and~\ref{fig:tracks-b} demonstrate that the generator can produce multiple valid layouts from the same input configuration. Both layouts are complete and
-contain closed loops, indicating that the constraints of the problem are satisfied. Additionally, the structural differences between the layouts suggest that the MCTS algorithm
-effectively explores the search space rather than converging prematurely on a single solution.
+Figures~\ref{fig:tracks-a} through~\ref{fig:tracks-d} demonstrate that the generator can produce valid layouts from the multiple input configurations. All of these layouts are
+complete and contain closed loops, indicating that the constraints of the problem are satisfied. Additionally, the structural differences between the layouts suggest that the MCTS 
+algorithm effectively explores the search space rather than converging prematurely on a single solution.
 
 \begin{figure}[H]
     \centering
@@ -87,7 +87,8 @@ prioritised based on their estimated value. This behaviour is consistent with th
     \label{fig:largetree}
 \end{figure}
 
-When optimising the performance, a profiler was used to compare the before and after, guiding the process. 
+When optimising the performance, performance profiling was performed at each stage. These were then compared using a utility script that was developed, which allows for the comparison
+of the top functions, sorted by their cumulative time. The output of this script is seen in figure \ref{fig:profiler}. 
 
 \begin{figure}[H]
     \centering
@@ -104,12 +105,55 @@ This section evaluates whether the objectives defined in the introduction were a
 
 This objective has been achieved through the addition of a config YAML file. This provides a more user friendly way of modifying the parameters, without having to make code changes.
 
-\begin{figure}[H]
+\begin{table}[H]
     \centering
-    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/Config.png}
-    \caption{The config file for the generator.}
-    \label{fig:config}
-\end{figure}
+    \begin{tabularx}{\textwidth}{|l|X|l|}
+        \hline
+        \textbf{Name} & \textbf{Explanation} & \textbf{Default Value} \\
+        \hline
+        \texttt{iterations} & Number of MCTS iterations performed during search. & 30000 \\
+        \hline
+        \texttt{profiler\_file\_name} & Filename to save the profiler results to. If null, no profiling is performed. & \texttt{null} \\
+        \hline
+        \texttt{dot\_file\_name} & Filename to save the GraphViz file to. If null, no graphs are saved. & \texttt{null} \\
+        \hline
+        \texttt{pieces.straights} & Number of straight track pieces available. & 4 \\
+        \hline
+        \texttt{pieces.curves} & Number of curved track pieces available. & 4 \\
+        \hline
+        \texttt{pieces.junctions} & Number of junction track pieces available. & 0 \\
+        \hline
+    \end{tabularx}
+    \caption{General configuration parameters for the generator.}
+    \label{tab:config-general}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|l|}
+        \hline
+        \textbf{Name} & \textbf{Explanation} & \textbf{Default Value} \\
+        \hline
+        \texttt{c\_max} & Maximum exploration constant used at the root of the tree. & $\sqrt{2}$ \\
+        \hline
+        \texttt{c\_min} & Minimum exploration constant used at deeper levels. If null, then no C value narrowing is performed. & \texttt{null} \\
+        \hline
+        \texttt{track\_multiplier} & Weight applied to completed track length in the evaluation function. & 10 \\
+        \hline
+        \texttt{branch\_multiplier} & Weight applied to branching structures in the evaluation function. & 10 \\
+        \hline
+        \texttt{loop\_multiplier} & Weight applied to loops in the generated track. & 80 \\
+        \hline
+        \texttt{partial\_junction\_penalty} & Weight applied to partially utilised junctions. & 5 \\
+        \hline
+        \texttt{max\_children\_per\_node} & Maximum number of child nodes expanded per node. If null, no limit is applied. & \texttt{null} \\
+        \hline
+        \texttt{num\_of\_simulation\_workers} & Number of parallel workers used during simulation. & 4 \\
+        \hline
+    \end{tabularx}
+    \caption{MCTS-specific configuration parameters.}
+    \label{tab:config-mcts}
+\end{table}
 
 \subsubsection{Objective 2: Impliment parallel programming to improve the speed of the generator.}
 This objective was successfully achieved. The introduction of parallel workers resulted in a significant reduction in execution time, with improvements of up to 84\% observed 
