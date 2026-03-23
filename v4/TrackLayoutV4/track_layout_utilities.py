@@ -30,6 +30,15 @@ LEFT  = (-1, 0)
 RIGHT = (+1, 0)
 
 def removeFromPieces(pieces_left: list[str], piece: TrackPiece | Junction) -> None:
+    """Remove all occurrences of a piece type from the remaining-piece pool.
+
+    :param pieces_left: Mutable list of piece-type names still available.
+    :param piece: Piece instance whose type should be removed.
+    :type pieces_left: list[str]
+    :type piece: TrackPiece | Junction
+    :returns: ``None``. The input list is modified in place.
+    :rtype: None
+    """
     #function for removing the type from pieces left
     while pieces_left != []:
         if isinstance(piece, Junction):
@@ -38,11 +47,25 @@ def removeFromPieces(pieces_left: list[str], piece: TrackPiece | Junction) -> No
             pieces_left.remove(piece.type)
 
 def draw_straight(piece: TrackPiece) -> tuple[list[tuple[float, float]], list[int]]:
+    """Build Matplotlib path data for a straight track segment.
+
+    :param piece: Straight track piece to convert into drawing primitives.
+    :type piece: TrackPiece
+    :returns: Tuple ``(verts, codes)`` for a ``matplotlib.path.Path``.
+    :rtype: tuple[list[tuple[float, float]], list[int]]
+    """
     # return draw codes for a straight piece
     # returns the verts and codes for a straight piece
     return [piece.location, piece.getEnd()], [Path.MOVETO, Path.LINETO]
 
 def draw_curve(piece: TrackPiece) -> tuple[list[tuple[float, float]], list[int]]:
+    """Build Matplotlib path data for a curved track segment.
+
+    :param piece: Curved track piece to convert into drawing primitives.
+    :type piece: TrackPiece
+    :returns: Tuple ``(verts, codes)`` containing quadratic curve control data.
+    :rtype: tuple[list[tuple[float, float]], list[int]]
+    """
     #return draw codes for a curve piece
     verts = [piece.location]
     codes = [Path.MOVETO]
@@ -57,6 +80,15 @@ def draw_curve(piece: TrackPiece) -> tuple[list[tuple[float, float]], list[int]]
     return verts, codes
 
 def draw_dividers(piece: TrackPiece) -> tuple[list[tuple[float, float]], list[int]]:
+    """Create lane-divider line segments for a piece.
+
+    Junctions are unpacked and processed piece-by-piece.
+
+    :param piece: Track piece or junction to generate divider strokes for.
+    :type piece: TrackPiece | Junction
+    :returns: Tuple ``(verts, codes)`` for divider drawing commands.
+    :rtype: tuple[list[tuple[float, float]], list[int]]
+    """
 
     # if it is a junction unpack and rerun function with values
     if isinstance(piece, Junction):
@@ -95,6 +127,13 @@ def draw_dividers(piece: TrackPiece) -> tuple[list[tuple[float, float]], list[in
 
 # rudimentary function for displaying a track
 def show_track(track: list[TrackPiece | Junction]) -> None:
+    """Render a full track layout in a Matplotlib window.
+
+    :param track: Ordered list of track elements to draw.
+    :type track: list[TrackPiece | Junction]
+    :returns: ``None``.
+    :rtype: None
+    """
 
     if len(track) == 0:
         # no track to show!
@@ -171,6 +210,15 @@ def show_track(track: list[TrackPiece | Junction]) -> None:
 
 
 def checkOverlap(new_piece: TrackPiece | Junction, current_track: list[TrackPiece | Junction]) -> bool:
+    """Check whether a proposed piece overlaps any piece in the track.
+
+    :param new_piece: Candidate piece to place.
+    :param current_track: Existing placed track pieces.
+    :type new_piece: TrackPiece | Junction
+    :type current_track: list[TrackPiece | Junction]
+    :returns: ``True`` if an invalid overlap/clipping is found, else ``False``.
+    :rtype: bool
+    """
 
     # if proposed piece is a junction unpack to check for individual parts
     if isinstance(new_piece, Junction):
@@ -188,6 +236,18 @@ def checkOverlap(new_piece: TrackPiece | Junction, current_track: list[TrackPiec
 
 
 def checkClipping(new_piece: TrackPiece | Junction, track_piece: TrackPiece | Junction) -> bool:
+    """Validate pairwise geometric compatibility of two pieces.
+
+    Intersections that represent legal end-to-end connections are allowed;
+    all other intersections are treated as clipping.
+
+    :param new_piece: Candidate piece being placed.
+    :param track_piece: Existing piece already on the track.
+    :type new_piece: TrackPiece | Junction
+    :type track_piece: TrackPiece | Junction
+    :returns: ``True`` if pieces clip illegally, else ``False``.
+    :rtype: bool
+    """
 
     # if we are checking against a junction un-pack and check each part seperately
     if isinstance(track_piece, Junction):
@@ -238,6 +298,13 @@ def checkClipping(new_piece: TrackPiece | Junction, track_piece: TrackPiece | Ju
 
 
 def getStartRotation(track_piece: TrackPiece | Junction) -> float:
+    """Compute the entry direction of a track piece.
+
+    :param track_piece: Piece or junction whose start-facing rotation is needed.
+    :type track_piece: TrackPiece | Junction
+    :returns: Entry rotation in degrees in ``[0, 360]``.
+    :rtype: float
+    """
     # this function is for calculating the entry direction for a track piece
     if isinstance(track_piece, Junction):
         if track_piece.type == SPLIT or track_piece.type == STRAIGHT:
@@ -256,6 +323,13 @@ def getStartRotation(track_piece: TrackPiece | Junction) -> float:
 
 
 def getCurveMidPoint(track_piece: TrackPiece) -> tuple[float, float]:
+    """Return the quadratic-curve midpoint/control point for a curve piece.
+
+    :param track_piece: Curved track piece.
+    :type track_piece: TrackPiece
+    :returns: Midpoint/control-point coordinate used when drawing the curve.
+    :rtype: tuple[float, float]
+    """
     # must be a curve!
     if track_piece.type != CURVE or isinstance(track_piece, Junction):
         print("track piece is not a curve! - cannot get midpoint")
@@ -265,6 +339,17 @@ def getCurveMidPoint(track_piece: TrackPiece) -> tuple[float, float]:
 
 #### ------------------------------------------- next states ------------------------------------------------------------
 def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], current_track: list[TrackPiece | Junction]) -> list[Action]:
+    """Enumerate valid next actions from a branch point.
+
+    :param branchPoint: Branch location and orientation to expand from.
+    :param c_pieces_left: Piece-type inventory still available.
+    :param current_track: Track built so far.
+    :type branchPoint: BranchPoint | None
+    :type c_pieces_left: list[str]
+    :type current_track: list[TrackPiece | Junction]
+    :returns: List of valid actions (piece placement plus resulting branches).
+    :rtype: list[Action]
+    """
 
     # create a list of all possible moves accompanied with branching points (array of tuple (new_move->TrackPiece, branchpoints->[BranchPoints]))
 
@@ -279,30 +364,16 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
     location = branchPoint.location
     rotation = branchPoint.rotation
 
-    last_piece_type = current_track[-1].type
-    second_last_piece_type = current_track[-2].type if len(current_track) > 1 else None
-
-    def score_action(action: Action) -> float:
-        # Favor fewer new branches and endpoints closer to existing track points.
-        score = -len(action.branchPoints)
-        track_points: list[tuple[float, float]] = []
-        for piece in current_track:
-            if isinstance(piece, Junction):
-                track_points.append(piece.straight.location)
-                track_points.append(piece.straight.getEnd())
-                track_points.append(piece.curve.location)
-                track_points.append(piece.curve.getEnd())
-            else:
-                track_points.append(piece.location)
-                track_points.append(piece.getEnd())
-        if track_points and action.branchPoints:
-            distances = []
-            for bp in action.branchPoints:
-                distances.append(min(math.dist(bp.location, p) for p in track_points))
-            score -= sum(distances) / len(distances)
-        return score
-
     def add_move_if_no_overlap(proposed_piece: TrackPiece | Junction, current_track: list[TrackPiece | Junction]) -> None:
+        """Append a move if it is valid and not a duplicate signature.
+
+        :param proposed_piece: Candidate piece to evaluate.
+        :param current_track: Existing track state for collision checks.
+        :type proposed_piece: TrackPiece | Junction
+        :type current_track: list[TrackPiece | Junction]
+        :returns: ``None``. Appends to ``new_moves`` when valid.
+        :rtype: None
+        """
         if checkOverlap(proposed_piece, current_track) is False:
             branches = createBranches(proposed_piece, current_track)
             action = Action(proposed_piece, branches)
@@ -422,6 +493,13 @@ def next_moves(branchPoint: BranchPoint | None, c_pieces_left: list[str], curren
 
 
 def get_starter_moves(pieces: list[str]) -> list[Action]:
+    """Build the initial action set for the root of the search tree.
+
+    :param pieces: Available piece-type names.
+    :type pieces: list[str]
+    :returns: Starter actions that seed MCTS expansion.
+    :rtype: list[Action]
+    """
     # this function is for establishing all the starter moves and branching points possible 
     # for the search algorithm. We will start with just each piece type facing north to save
     # time hard coding everything.
@@ -436,7 +514,13 @@ def get_starter_moves(pieces: list[str]) -> list[Action]:
         return starter_moves
 
     def add_starter_if_unique(action: Action) -> None:
-        """Add starter move if its signature hasn't been seen before"""
+        """Add a starter action when its piece signature is unique.
+
+        :param action: Starter action candidate.
+        :type action: Action
+        :returns: ``None``. Mutates ``starter_moves`` and ``seen_signatures``.
+        :rtype: None
+        """
         sig = action.piece.get_piece_signature()
         if sig not in seen_signatures:
             seen_signatures.add(sig)
@@ -536,6 +620,15 @@ def get_starter_moves(pieces: list[str]) -> list[Action]:
 
 
 def createBranches(new_piece: TrackPiece | Junction, current_track: list[TrackPiece | Junction]) -> list[BranchPoint]:
+    """Compute newly exposed branch points after placing a piece.
+
+    :param new_piece: Recently placed piece.
+    :param current_track: Track state before adding follow-up expansions.
+    :type new_piece: TrackPiece | Junction
+    :type current_track: list[TrackPiece | Junction]
+    :returns: Branch points that remain open for future placements.
+    :rtype: list[BranchPoint]
+    """
     # create an array of branches based off how many ends of are free (no piece there)
     # start by getting all available ends then checking if they are free
     # by checking the point off all existing points
@@ -576,6 +669,15 @@ def createBranches(new_piece: TrackPiece | Junction, current_track: list[TrackPi
 
 
 def pointLookUp(point: tuple[float, float], track: list[TrackPiece | Junction]) -> TrackPiece | Junction | None:
+    """Find the first piece in the track that touches a point.
+
+    :param point: Coordinate to search for.
+    :param track: Track pieces to inspect.
+    :type point: tuple[float, float]
+    :type track: list[TrackPiece | Junction]
+    :returns: Matching piece/junction if found, otherwise ``None``.
+    :rtype: TrackPiece | Junction | None
+    """
     # search every piece for a certain point
     # if you get a hit return the piece otherwise return none
     for piece in track:
@@ -602,6 +704,13 @@ def pointLookUp(point: tuple[float, float], track: list[TrackPiece | Junction]) 
 #### --------------------------------------------------------------------------------------------------------------
     
 def print_track(track: list):
+    """Print each element of the track in order.
+
+    :param track: Sequence of pieces/junctions to print.
+    :type track: list
+    :returns: ``None``.
+    :rtype: None
+    """
     for p in track:
         print(p)
 
@@ -611,19 +720,54 @@ def print_track(track: list):
 
 # translate the angle into a direction vector (of length one)
 def translate(angle: float) -> tuple[int, int]:
+    """Convert an angle in degrees to a unit grid direction vector.
+
+    :param angle: Rotation in degrees.
+    :type angle: float
+    :returns: Integer vector ``(dx, dy)`` with components in ``{-1, 0, 1}``.
+    :rtype: tuple[int, int]
+    """
     return (round(math.sin(math.radians(angle))), round(math.cos(math.radians(angle))))
 
 def translateV(point: tuple[float, float]) -> float:
+    """Convert a vector into a heading angle in degrees.
+
+    :param point: Vector represented as ``(x, y)``.
+    :type point: tuple[float, float]
+    :returns: Rotation in degrees normalized to ``[0, 360]``.
+    :rtype: float
+    """
     (x, y) = point
     return math.degrees(math.atan2(x, y)) % 360
     
 def flip(angle: float) -> float:
+    """Return the opposite direction of an angle.
+
+    :param angle: Rotation in degrees.
+    :type angle: float
+    :returns: Angle rotated by 180 degrees, normalized to ``[0, 360]``.
+    :rtype: float
+    """
     return (angle + 180) % 360
 
 def isHorizontal(rotation: float) -> bool:
+    """Check whether a rotation points horizontally.
+
+    :param rotation: Rotation in degrees.
+    :type rotation: float
+    :returns: ``True`` for east/west headings (90 or 270), else ``False``.
+    :rtype: bool
+    """
     return rotation == 90 or rotation == 270
 
 def getAngleAsString(rotation: float) -> str:
+    """Map a cardinal rotation to a direction label.
+
+    :param rotation: Rotation in degrees.
+    :type rotation: float
+    :returns: One of ``'N'``, ``'E'``, ``'S'``, ``'W'``, or ``''`` when non-cardinal.
+    :rtype: str
+    """
     if rotation == 0 or rotation == 360:
         return 'N'
     elif rotation == 90:
@@ -637,30 +781,77 @@ def getAngleAsString(rotation: float) -> str:
 
 # function for adding tuples together
 def add(t1: tuple[float, float], t2: tuple[float, float]) -> tuple[float, float]:
+    """Add two 2D vectors component-wise.
+
+    :param t1: First vector.
+    :param t2: Second vector.
+    :type t1: tuple[float, float]
+    :type t2: tuple[float, float]
+    :returns: Component-wise sum ``(x1 + x2, y1 + y2)``.
+    :rtype: tuple[float, float]
+    """
     (x1, y1) = t1
     (x2, y2) = t2
     return (x1+x2, y1+y2)
 
 # function for subtracting tuples
 def sub(t1: tuple[float, float], t2: tuple[float, float]) -> tuple[float, float]:
+    """Subtract one 2D vector from another component-wise.
+
+    :param t1: Minuend vector.
+    :param t2: Subtrahend vector.
+    :type t1: tuple[float, float]
+    :type t2: tuple[float, float]
+    :returns: Component-wise difference ``(x1 - x2, y1 - y2)``.
+    :rtype: tuple[float, float]
+    """
     (x1, y1) = t1
     (x2, y2) = t2
     return (x1-x2, y1-y2)
 
 # function for calculating the distance between two points
 def calc_distance(t1: tuple[float, float], t2: tuple[float, float]) -> float:
+    """Compute Euclidean distance between two points.
+
+    :param t1: First point.
+    :param t2: Second point.
+    :type t1: tuple[float, float]
+    :type t2: tuple[float, float]
+    :returns: Euclidean distance.
+    :rtype: float
+    """
     (x1, y1) = t1
     (x2, y2) = t2
     return math.sqrt((x2-x1)**2 + (y2-y1)**2)
 
 # function for calculating manhattan distance between points
 def manhattan_dist(p1: tuple[float, float], p2: tuple[float, float]) -> float:
+    """Compute Manhattan (L1) distance between two points.
+
+    :param p1: First point.
+    :param p2: Second point.
+    :type p1: tuple[float, float]
+    :type p2: tuple[float, float]
+    :returns: ``|x1 - x2| + |y1 - y2|``.
+    :rtype: float
+    """
     (x1, y1) = p1
     (x2, y2) = p2
     return abs(x1 - x2) + abs(y1 - y2)
 
 # checks if point q lies on line segment pr
 def onSegment(p: tuple[float, float], q: tuple[float, float], r: tuple[float, float]) -> bool: 
+    """Check whether point ``q`` lies on segment ``pr``.
+
+    :param p: Segment start point.
+    :param q: Candidate point.
+    :param r: Segment end point.
+    :type p: tuple[float, float]
+    :type q: tuple[float, float]
+    :type r: tuple[float, float]
+    :returns: ``True`` if ``q`` is on the closed segment, else ``False``.
+    :rtype: bool
+    """
     (px, py) = p
     (qx, qy) = q
     (rx, ry) = r
@@ -670,6 +861,17 @@ def onSegment(p: tuple[float, float], q: tuple[float, float], r: tuple[float, fl
     return False
 
 def orientation(p: tuple[float, float], q: tuple[float, float], r: tuple[float, float]) -> int: 
+    """Determine orientation of the ordered triplet ``(p, q, r)``.
+
+    :param p: First point.
+    :param q: Second point.
+    :param r: Third point.
+    :type p: tuple[float, float]
+    :type q: tuple[float, float]
+    :type r: tuple[float, float]
+    :returns: ``0`` for collinear, ``1`` for clockwise, ``2`` for counterclockwise.
+    :rtype: int
+    """
     # to find the orientation of an ordered triplet (p,q,r) 
     # function returns the following values: 
     # 0 : Collinear points 
@@ -694,6 +896,19 @@ def orientation(p: tuple[float, float], q: tuple[float, float], r: tuple[float, 
 # The main function that returns true if  
 # the line segment 'p1q1' and 'p2q2' intersect. 
 def doIntersect(p1: tuple[float, float], q1: tuple[float, float], p2: tuple[float, float], q2: tuple[float, float]) -> bool: 
+    """Check whether two line segments intersect.
+
+    :param p1: Segment 1 start point.
+    :param q1: Segment 1 end point.
+    :param p2: Segment 2 start point.
+    :param q2: Segment 2 end point.
+    :type p1: tuple[float, float]
+    :type q1: tuple[float, float]
+    :type p2: tuple[float, float]
+    :type q2: tuple[float, float]
+    :returns: ``True`` when segments intersect under general or collinear cases.
+    :rtype: bool
+    """
       
     o1 = orientation(p1, q1, p2) 
     o2 = orientation(p1, q1, q2) 
@@ -721,5 +936,13 @@ def doIntersect(p1: tuple[float, float], q1: tuple[float, float], p2: tuple[floa
     return False
 
 def do_bounding_boxes_intersect(bounding_box1, bounding_box2) -> bool:
-    """Fast AABB intersection check"""
+    """Perform a fast axis-aligned bounding-box intersection test.
+
+    :param bounding_box1: First AABB as ``(min_x, min_y, max_x, max_y)``.
+    :param bounding_box2: Second AABB as ``(min_x, min_y, max_x, max_y)``.
+    :type bounding_box1: tuple[float, float, float, float]
+    :type bounding_box2: tuple[float, float, float, float]
+    :returns: ``True`` when boxes overlap, else ``False``.
+    :rtype: bool
+    """
     return not (bounding_box1[2] < bounding_box2[0] or bounding_box1[0] > bounding_box2[2] or bounding_box1[3] < bounding_box2[1] or bounding_box1[1] > bounding_box2[3])

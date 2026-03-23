@@ -12,7 +12,22 @@ from Classes.BranchPoint import BranchPoint
 import uuid
 
 class MCTSNode:
+    """Represent a node in the Monte Carlo Tree Search tree."""
+
     def __init__(self, pieces_left: list[str], piece: TrackPiece | Junction | None, branchPoints: list[BranchPoint] | None = None, parent: "MCTSNode | None"=None):
+        """Initialize an MCTS node.
+
+        :param pieces_left: Remaining piece types available from this state.
+        :param piece: Piece placed at this node, or ``None`` for root.
+        :param branchPoints: Open branch points for future expansion.
+        :param parent: Parent node in the search tree.
+        :type pieces_left: list[str]
+        :type piece: TrackPiece | Junction | None
+        :type branchPoints: list[BranchPoint] | None
+        :type parent: MCTSNode | None
+        :returns: ``None``.
+        :rtype: None
+        """
         self.piece = piece
         self.pieces_left = pieces_left
         self.branchPoints = branchPoints
@@ -32,9 +47,21 @@ class MCTSNode:
             self.level = parent.level + 1
 
     def add_child(self, child_node: "MCTSNode") -> None:
+        """Append a child node to this node.
+
+        :param child_node: Child node to attach.
+        :type child_node: MCTSNode
+        :returns: ``None``.
+        :rtype: None
+        """
         self.children.append(child_node)
 
     def getTrackSoFar(self) -> list[TrackPiece | Junction]:
+        """Collect the track pieces from root to this node's parent.
+
+        :returns: Ordered list of pieces up to but excluding this node's piece.
+        :rtype: list[TrackPiece | Junction]
+        """
         # takes the current node and collects all track 
         # pieces up to but NOT including the current node
 
@@ -51,6 +78,11 @@ class MCTSNode:
         return track
 
     def is_terminal_node(self) -> bool:
+        """Determine whether this node has no valid future moves.
+
+        :returns: ``True`` when no branch point can produce a next move.
+        :rtype: bool
+        """
         from track_layout_utilities import next_moves
 
         if self._is_terminal is not None:
@@ -82,6 +114,11 @@ class MCTSNode:
         return self._is_terminal
 
     def is_fully_expanded(self) -> bool:
+        """Check whether this node has exhausted all expansion actions.
+
+        :returns: ``True`` when terminal or all generated actions are consumed.
+        :rtype: bool
+        """
         # if the node is terminal it cannot be expanded
         if self.is_terminal_node():
             #print("Node is terminal, cannot be expanded")
@@ -96,6 +133,11 @@ class MCTSNode:
         return False
         
     def ucb_select(self) -> "MCTSNode":
+        """Select a child with maximal UCB score, breaking ties randomly.
+
+        :returns: Selected child node, or ``None`` if no children exist.
+        :rtype: MCTSNode | None
+        """
         best_children: list["MCTSNode"] = []
         best_ucb = -float('inf')
         for child in self.children:
@@ -113,6 +155,11 @@ class MCTSNode:
 
     ## this was adapted from the 310 lecture slides
     def ucb_calc(self) -> float:
+        """Compute and cache this node's UCB score.
+
+        :returns: UCB value, or ``math.inf`` when unvisited.
+        :rtype: float
+        """
         if self._ucb_cache is not None:
             return self._ucb_cache
         
@@ -131,13 +178,22 @@ class MCTSNode:
         return self._ucb_cache
 
     def get_root_node(self) -> "MCTSNode":
+        """Return the root ancestor for this node.
+
+        :returns: Root node of the current search tree.
+        :rtype: MCTSNode
+        """
         current_node = self
         while current_node.parent is not None:
             current_node = current_node.parent
         return current_node
 
     def node_to_dict(self) -> dict:
-        """Convert node to dict with all properties."""
+        """Convert this node and descendants into a serializable dict.
+
+        :returns: Nested dictionary representation of the subtree.
+        :rtype: dict
+        """
         return {
             "level": self.level,
             "piece": str(self.piece) if self.piece else None,
@@ -153,7 +209,11 @@ class MCTSNode:
         }
 
     def write_tree_to_json(self) -> None:
-        """Write all nodes in the tree to a JSON file with hierarchical structure."""
+        """Write the full tree rooted at this node to ``tree.json``.
+
+        :returns: ``None``.
+        :rtype: None
+        """
         root = self.get_root_node()
         tree_data = root.node_to_dict()
         
@@ -161,19 +221,30 @@ class MCTSNode:
             json.dump(tree_data, f, indent=2)
 
     def write_tree_to_dot(self, output_path: str = "tree.dot", max_depth: int | None = None, min_visits: int = 0, highlight_path: list[int] | None = None) -> None:
-        """Write the tree to a Graphviz DOT file.
+        """Write the tree to a Graphviz DOT file and optional SVG.
 
-        Args:
-            output_path: DOT file path to write.
-            max_depth: Optional max depth to include (root=0).
-            min_visits: Skip nodes with visits below this value.
-            highlight_path: Optional node path (e.g. [2, 5, 1]) to highlight from root.
-                If None, highlights the greedy most-visited path from root.
+        :param output_path: DOT file path to write.
+        :param max_depth: Optional maximum depth to include (root is depth 0).
+        :param min_visits: Skip nodes with visits less than or equal to this value.
+        :param highlight_path: Optional root-relative child-index path to highlight.
+        :type output_path: str
+        :type max_depth: int | None
+        :type min_visits: int
+        :type highlight_path: list[int] | None
+        :returns: ``None``.
+        :rtype: None
         """
         root = self.get_root_node()
         lines = ["digraph MCTS {", "  rankdir=TB;", "  node [shape=box, fontsize=9];"]
 
         def iter_nodes(node: "MCTSNode"):
+            """Iterate depth-first over all nodes in a subtree.
+
+            :param node: Subtree root node.
+            :type node: MCTSNode
+            :returns: Iterator over nodes in depth-first order.
+            :rtype: Iterator[MCTSNode]
+            """
             stack = [node]
             while stack:
                 current = stack.pop()
@@ -182,15 +253,34 @@ class MCTSNode:
                     stack.append(child)
 
         def node_id(node: "MCTSNode") -> str:
+            """Build a DOT-safe node identifier from a node path.
+
+            :param node: Node to identify.
+            :type node: MCTSNode
+            :returns: Identifier string suitable for Graphviz nodes.
+            :rtype: str
+            """
             if node.path is None or len(node.path) == 0:
                 return "root"
             return "n_" + "_".join(str(p) for p in node.path)
 
         def build_label(node: "MCTSNode") -> str:
+            """Build an escaped DOT label for a node.
+
+            :param node: Node whose label is generated.
+            :type node: MCTSNode
+            :returns: Escaped label string.
+            :rtype: str
+            """
             label = f"w={node.reward:.0f}\nn={node.visits}"
             return label.replace("\"", "\\\"")
 
         def compute_highlight_node_paths() -> set[tuple[int, ...]]:
+            """Compute node paths to highlight in the DOT visualization.
+
+            :returns: Set of tuple paths from root to highlighted nodes.
+            :rtype: set[tuple[int, ...]]
+            """
             if highlight_path is not None:
                 paths: set[tuple[int, ...]] = {()}
                 current: list[int] = []
@@ -263,7 +353,11 @@ class MCTSNode:
         print(f"Graphviz SVG export complete: {svg_path}")
 
     def incomplete_update(self):
-        """Incomplete update tracks the unobserved samples (Algorithm 2 in the WU-UCT paper)"""
+        """Apply an incomplete update for in-flight simulations.
+
+        :returns: ``None``.
+        :rtype: None
+        """
         self.unobservedVisits += 1
         self._ucb_cache = None  # Invalidate UCB cache
         
@@ -271,7 +365,13 @@ class MCTSNode:
             self.parent.incomplete_update()
 
     def complete_update(self, reward: float):
-        """Complete update tracks the observed samples (Algorithm 3 in the WU-UCT paper)"""
+        """Apply a complete update for a finished simulation result.
+
+        :param reward: Reward propagated from a completed rollout.
+        :type reward: float
+        :returns: ``None``.
+        :rtype: None
+        """
         if self.unobservedVisits > 0:
             self.unobservedVisits -= 1
         self.visits += 1
@@ -282,7 +382,13 @@ class MCTSNode:
             self.parent.complete_update(reward)
 
     def count_states(self, include_root: bool = True) -> int:
-        """Count all nodes (states) reachable from this node."""
+        """Count nodes reachable from this node.
+
+        :param include_root: Whether to include this node in the count.
+        :type include_root: bool
+        :returns: Number of reachable states.
+        :rtype: int
+        """
         count = 0
         stack = [self]
         while stack:
@@ -295,12 +401,27 @@ class MCTSNode:
         return max(0, count - 1)
 
     def __str__(self):
+        """Return a formatted JSON string for this node subtree.
+
+        :returns: Pretty-printed JSON representation.
+        :rtype: str
+        """
         return json.dumps(self.node_to_dict(), indent=2)
     
     def __repr__(self):
+        """Return the official string representation.
+
+        :returns: Same as :meth:`__str__`.
+        :rtype: str
+        """
         return self.__str__()
     
     def __getstate__(self):
+        """Return a reduced state dictionary for pickling.
+
+        :returns: Serializable state without expensive transient fields.
+        :rtype: dict
+        """
         # Return only what should be pickled
         state = self.__dict__.copy()
         # Exclude expensive attributes
@@ -308,6 +429,13 @@ class MCTSNode:
         return state
 
     def __setstate__(self, state):
+        """Restore pickled state and rebuild excluded attributes.
+
+        :param state: Unpickled instance state.
+        :type state: dict
+        :returns: ``None``.
+        :rtype: None
+        """
         # Restore state when unpickling
         self.__dict__.update(state)
         # Rebuild any excluded attributes with defaults

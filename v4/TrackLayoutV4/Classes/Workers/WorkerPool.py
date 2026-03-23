@@ -5,9 +5,26 @@ from Classes.Workers.Worker import Worker
 
 
 class WorkerPool:
-    """Manages a pool of workers. Idea taken from WU-UCT GitHub repository."""
+    """Manage a pool of background worker processes.
+
+    The pool accepts tasks, tracks active work count, and provides blocking and
+    non-blocking result retrieval helpers.
+    """
     
     def __init__(self, num_workers: int, action: Callable, pool_name: str, parameters: list[Any] | None = None):
+        """Create and start worker processes for this pool.
+
+        :param num_workers: Number of worker processes to create.
+        :param action: Callable each worker executes per task.
+        :param pool_name: Human-readable pool label for logs.
+        :param parameters: Optional extra positional args passed to ``action``.
+        :type num_workers: int
+        :type action: Callable
+        :type pool_name: str
+        :type parameters: list[Any] | None
+        :returns: ``None``.
+        :rtype: None
+        """
         self.input_queue = Queue()
         self.output_queue = Queue()
         self.workers: list[Worker] = []
@@ -27,7 +44,8 @@ class WorkerPool:
         :type task: Any
         :param task_id: A unique identifier for the task, used for tracking results.
         :type task_id: str
-        :return: None
+        :returns: ``None``.
+        :rtype: None
         """
         self.input_queue.put((task, task_id))
         self.active_count += 1
@@ -36,7 +54,7 @@ class WorkerPool:
         """
         Get a result from the output queue and decrement the active worker count.
 
-        :return: The result from the output queue.
+        :returns: The result from the output queue.
         :rtype: Any
         """
         result = self.output_queue.get()
@@ -47,7 +65,7 @@ class WorkerPool:
         """
         Try to get a result from the output queue without blocking. If no result is available, return None.
 
-        :return: The result from the output queue or None.
+        :returns: The result from the output queue or ``None``.
         :rtype: Any | None
         """
         try:
@@ -63,7 +81,7 @@ class WorkerPool:
 
         :param max_results: The maximum number of results to retrieve.
         :type max_results: int | None
-        :return: A list of results from the output queue.
+        :returns: A list of results from the output queue.
         :rtype: list
         """
         results = []
@@ -83,7 +101,7 @@ class WorkerPool:
         """
         Check if all workers are currently occupied with tasks.
 
-        :return: True if all workers are occupied, False otherwise.
+        :returns: ``True`` if all workers are occupied, otherwise ``False``.
         :rtype: bool
         """
         return self.active_count == self.num_workers
@@ -93,7 +111,7 @@ class WorkerPool:
         """
         Check if there are results available without blocking.
 
-        :return: True if there are results available, False otherwise.
+        :returns: ``True`` if there are results available, otherwise ``False``.
         :rtype: bool
         """
         return not self.output_queue.empty()
@@ -102,7 +120,8 @@ class WorkerPool:
         """
         Gracefully shut down all worker processes by sending a termination signal and waiting for them to finish.
 
-        :return: None
+        :returns: ``None``.
+        :rtype: None
         """
         print(f"\nShutting down {self.pool_name} pool...")
 

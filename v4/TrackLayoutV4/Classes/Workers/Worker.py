@@ -4,10 +4,25 @@ from queue import Empty
 import traceback
 
 class Worker(Process):
-    """
-    A worker process for handling tasks in a parallel processing setup.
+    """Worker process that consumes tasks and emits results.
+
+    Each instance reads work items from an input queue, applies the configured
+    action callable, and writes structured outputs to the result queue.
     """
     def __init__(self, input_queue: Queue, output_queue: Queue, action: Callable, parameters: list[Any] | None = None):
+        """Initialize and start a worker process.
+
+        :param input_queue: Queue used to receive work items.
+        :param output_queue: Queue used to publish completed task results.
+        :param action: Callable executed for each queued work item.
+        :param parameters: Optional extra positional parameters passed to ``action``.
+        :type input_queue: Queue
+        :type output_queue: Queue
+        :type action: Callable
+        :type parameters: list[Any] | None
+        :returns: ``None``.
+        :rtype: None
+        """
         super().__init__()
         self.queue = input_queue
         self.result_queue = output_queue
@@ -20,17 +35,32 @@ class Worker(Process):
 
     @property
     def active_workers(self) -> int:
-        """Get the active worker count from shared memory"""
+        """Get the active worker count from shared memory.
+
+        :returns: Current active-worker count.
+        :rtype: int
+        """
         return self._active_workers.value
     
     @active_workers.setter
     def active_workers(self, value: int) -> None:
-        """Set the active worker count in shared memory"""
+        """Set the active worker count in shared memory.
+
+        :param value: New active-worker count.
+        :type value: int
+        :returns: ``None``.
+        :rtype: None
+        """
         self._active_workers.value = value
     
     def run(self) -> None:
-        """
-        The main execution loop for the worker process.
+        """Execute the worker event loop until shutdown.
+
+        Pulls tasks from the input queue, invokes the configured action, and
+        pushes completed results to the output queue.
+
+        :returns: ``None``.
+        :rtype: None
         """
         # Start profiling with cProfile
         # profiler = cProfile.Profile()
@@ -74,13 +104,21 @@ class Worker(Process):
             self.active_workers -= 1
 
     def get_result(self):
-        """Get a result from the queue and decrement ``active_workers`` count"""
+        """Fetch one completed result and update worker counters.
+
+        :returns: Next available result object from the result queue.
+        :rtype: Any
+        """
         result = self.result_queue.get()
         self.active_workers -= 1
         return result
 
     def shutdown(self) -> None:
-        """Gracefully shutdown the worker process"""
+        """Gracefully shut down the worker process.
+
+        :returns: ``None``.
+        :rtype: None
+        """
         self.queue.put(None)
         self.join(timeout=2)
         if self.is_alive():

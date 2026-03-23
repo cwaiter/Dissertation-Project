@@ -12,6 +12,7 @@ from Classes.MCTSNode import MCTSNode
 from Classes.Workers.WorkerPool import WorkerPool
 
 class MCTS:
+    """Monte Carlo Tree Search orchestration and scoring utilities."""
 
     @staticmethod
     def get_c_for_level(level: int) -> float:
@@ -19,6 +20,11 @@ class MCTS:
         Returns a depth-scaled exploration constant.
 
         Exploration starts higher near the root and narrows as depth increases.
+
+        :param level: Current node depth in the search tree.
+        :type level: int
+        :returns: Exploration constant for the given depth.
+        :rtype: float
         """
         max_depth = max(1, len(MCTS.pieces))
         depth_progress = min(1.0, max(0.0, level / max_depth))
@@ -48,7 +54,8 @@ class MCTS:
         :type max_children_per_node: int | None
         :param num_of_simulation_workers: Number of simulation workers for the MCTS search.
         :type num_of_simulation_workers: int
-        :return: None
+        :returns: ``None``.
+        :rtype: None
         """
         MCTS.c_max = c_max
         MCTS.c_min = c_min if c_min is not None else (c_max * 0.25)
@@ -107,6 +114,11 @@ class MCTS:
             else continue
             t ← t + 1
         end while
+
+        :param iterations: Number of MCTS iterations to execute.
+        :type iterations: int
+        :returns: Path of nodes representing the best discovered track.
+        :rtype: list[MCTSNode]
         """
         # Keep expansion synchronous, parallelize only simulation rollouts.
         num_simulation_workers = MCTS.num_of_simulation_workers
@@ -117,6 +129,17 @@ class MCTS:
         pending_simulations = 0
 
         def merge_simulation_result(result: dict, pending_simulations: int, completed_simulations: int) -> tuple[int, int]:
+            """Merge one finished rollout result back into the real tree.
+
+            :param result: Worker result payload containing a simulated node.
+            :param pending_simulations: Number of currently queued simulations.
+            :param completed_simulations: Number of completed simulations.
+            :type result: dict
+            :type pending_simulations: int
+            :type completed_simulations: int
+            :returns: Updated ``(pending_simulations, completed_simulations)`` counters.
+            :rtype: tuple[int, int]
+            """
             simulated_node: MCTSNode = result["result"]
             real_node = MCTS.root
             for index in simulated_node.path:
@@ -127,6 +150,19 @@ class MCTS:
             return pending_simulations, completed_simulations
 
         def enqueue_simulation(target_node: MCTSNode, task_id: str, pending_simulations: int, completed_simulations: int) -> tuple[int, int]:
+            """Schedule a rollout task while honoring the pending-work cap.
+
+            :param target_node: Node to simulate from.
+            :param task_id: Identifier for correlating async results.
+            :param pending_simulations: Number of currently queued simulations.
+            :param completed_simulations: Number of completed simulations.
+            :type target_node: MCTSNode
+            :type task_id: str
+            :type pending_simulations: int
+            :type completed_simulations: int
+            :returns: Updated ``(pending_simulations, completed_simulations)`` counters.
+            :rtype: tuple[int, int]
+            """
             while pending_simulations >= max_pending_simulations:
                 pending_simulations, completed_simulations = merge_simulation_result(simulation_worker.get_result(), pending_simulations, completed_simulations)
             simulation_worker.add_task(target_node, task_id)
@@ -195,7 +231,7 @@ class MCTS:
         
         :param node: The current MCTSNode to start selection from.
         :type node: MCTSNode
-        :return: The selected MCTSNode for expansion or simulation.
+        :returns: The selected MCTSNode for expansion or simulation.
         :rtype: MCTSNode
         """
         while not node.is_terminal_node() and node.is_fully_expanded():
@@ -210,7 +246,7 @@ class MCTS:
         
         :param node: The MCTSNode to expand.
         :type node: MCTSNode
-        :return: A dictionary containing the updated node, and the new child node.
+        :returns: Dictionary containing the parent node and an optional new child node.
         :rtype: dict
         """
         from track_layout_utilities import next_moves, JUNCTION
@@ -277,12 +313,12 @@ class MCTS:
         :param node: The MCTSNode to simulate from.
         :type node: MCTSNode
         :param root_pieces: The original list of pieces available at the root of the MCTS tree, used for scoring.
-        :type root_pieces: list[str]
+        :type root_pieces: list[str] | None
         :param config: The configuration parameters for the simulation.
-        :type config: tuple[float, float, float, float]
+        :type config: tuple[float, float, float, float] | None
         :param show: Whether to display the track during simulation.
         :type show: bool
-        :return: The MCTSNode with the updated reward after simulation.
+        :returns: The MCTSNode with the updated reward after simulation.
         :rtype: MCTSNode
         """
         from track_layout_utilities import show_track, next_moves, print_track, JUNCTION
@@ -408,14 +444,14 @@ class MCTS:
         :param track: The list of track pieces and junctions forming the track.
         :type track: Sequence[TrackPiece | Junction]
         :param root_pieces: The original list of pieces available at the root of the MCTS tree, used for scoring.
-        :type root_pieces: list[str]
+        :type root_pieces: list[str] | None
         :param config: The configuration parameters for the evaluation.
-        :type config: tuple[float, float, float, float]
+        :type config: tuple[float, float, float, float] | None
         :param branchPoints: The list of branch points in the track.
-        :type branchPoints: list[BranchPoint]
+        :type branchPoints: list[BranchPoint] | None
         :param verbose: Whether to display detailed evaluation information.
         :type verbose: bool
-        :return: The evaluated score of the track.
+        :returns: The evaluated score of the track.
         :rtype: float
         """
         from track_layout_utilities import JUNCTION
@@ -532,7 +568,7 @@ class MCTS:
         Traverses the MCTS tree to find the best track while prioritizing depth
         (using all available pieces) and then tie-breaking by score.
 
-        :return: A list of MCTSNodes representing the path to the best track found in the MCTS tree.
+        :returns: Path of nodes describing the best track found in the search tree.
         :rtype: list[MCTSNode]
         """
         # Prefer complete tracks (uses all pieces). If none exist, prefer deepest track.
