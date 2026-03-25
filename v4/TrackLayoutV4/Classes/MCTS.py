@@ -1,4 +1,3 @@
-from collections import defaultdict
 import math
 import random
 from typing import Sequence
@@ -501,20 +500,11 @@ class MCTS:
                 }
             return {piece.location, piece.getEnd()}
 
-        def count_connected_junction_points(junction: Junction, all_pieces: Sequence[TrackPiece | Junction]) -> int:
-            """Count how many of a junction's three endpoints connect to other pieces."""
-            connected_count = 0
-            for connection_point in get_junction_connection_points(junction):
-                has_external_connection = False
-                for other_piece in all_pieces:
-                    if other_piece is junction:
-                        continue
-                    if connection_point in get_piece_connection_points(other_piece):
-                        has_external_connection = True
-                        break
-                if has_external_connection:
-                    connected_count += 1
-            return connected_count
+        # Precompute how many pieces touch each endpoint so junction connectivity checks are O(1).
+        endpoint_touch_counts: dict[tuple[float, float], int] = {}
+        for piece in track:
+            for point in get_piece_connection_points(piece):
+                endpoint_touch_counts[point] = endpoint_touch_counts.get(point, 0) + 1
 
         trackPercentage = (len(track) / total_pieces)
 
@@ -524,7 +514,11 @@ class MCTS:
         for piece in track:
             if isinstance(piece, Junction):
                 junc_in_track += 1
-                connected_points = count_connected_junction_points(piece, track)
+                connected_points = sum(
+                    1
+                    for point in get_junction_connection_points(piece)
+                    if endpoint_touch_counts.get(point, 0) > 1
+                )
                 if connected_points < 3:
                     partially_used_junctions += 1
 
@@ -536,57 +530,39 @@ class MCTS:
 
         # if the number of branchpoints is less than the amount of branchpoints in the track there must be a cycle
         if branchPoints is not None and len(branchPoints) < 2 + junc_in_track:
-
-            graph = defaultdict(set)
             edges = []
+            edge_lengths: dict[tuple[tuple[float, float], tuple[float, float]], float] = {}
+
+            def normalize_edge(a: tuple[float, float], b: tuple[float, float]) -> tuple[tuple[float, float], tuple[float, float]]:
+                return (a, b) if a <= b else (b, a)
 
             # build a graph of coordinates
             for piece in track:
                 if isinstance(piece, TrackPiece):
-                    graph[piece.location].add(piece.getEnd())
-                    graph[piece.getEnd()].add(piece.location)
                     edges.append((piece.location, piece.getEnd()))
-                    total_length += math.dist(piece.location, piece.getEnd())
+                    segment_length = math.dist(piece.location, piece.getEnd())
+                    total_length += segment_length
+                    edge_lengths[normalize_edge(piece.location, piece.getEnd())] = segment_length
                 else:
-                    graph[piece.straight.location].add(piece.straight.getEnd())
-                    graph[piece.straight.getEnd()].add(piece.straight.location)
                     edges.append((piece.straight.location, piece.straight.getEnd()))
-                    total_length += math.dist(piece.straight.location, piece.straight.getEnd())
-                    graph[piece.curve.location].add(piece.curve.getEnd())
-                    graph[piece.curve.getEnd()].add(piece.curve.location)
+                    straight_length = math.dist(piece.straight.location, piece.straight.getEnd())
+                    total_length += straight_length
+                    edge_lengths[normalize_edge(piece.straight.location, piece.straight.getEnd())] = straight_length
                     edges.append((piece.curve.location, piece.curve.getEnd()))
-                    total_length += math.dist(piece.curve.location, piece.curve.getEnd())
+                    curve_length = math.dist(piece.curve.location, piece.curve.getEnd())
+                    total_length += curve_length
+                    edge_lengths[normalize_edge(piece.curve.location, piece.curve.getEnd())] = curve_length
 
-            # Convert to a NetworkX graph to find cycles
-            G = nx.Graph()
-            G.add_edges_from(edges)
-            loops = list(nx.cycle_basis(G))
-
-            # loop rewards and conditions
-            loop_threshold = 4
-            loop_penalty_threshold = 1
-            loop_exponent = 1.2
-            small_loop_count = 0
-            loop_scores = []
-
-            #calculate the length of these loops and add them to the metric
-            for loop in loops:
-                if len(loop) >= loop_threshold:
-                    perimeter = 0
-                    for i in range(1, len(loop)):
-                        perimeter += math.dist(loop[i-1], loop[i])
-                    loop_scores.append(perimeter)
-                # include the distance from end to start to complete loop
-
-            if len(loop_scores) > 0:
-                # calculate the average loop length
-                loop_lengths = sum(loop_scores) / len(loop_scores)
-            else:
-                loop_lengths = 0
+            # Convert to a NetworkX graph and compute edge cycle coverage.
+            # In an undirected graph, an edge is part of at least one cycle iff it is not a bridge.
+            if len(edges) >= 3:
+                G = nx.Graph()
+                G.add_edges_from(edges)
+                bridge_edges = {normalize_edge(a, b) for a, b in nx.bridges(G)}
+                loop_lengths = sum(length for edge, length in edge_lengths.items() if edge not in bridge_edges)
 
         loopPercentage = loop_lengths / max(1, total_length)
-
-        # score manipulations (all add up to 100)
+        
         if config:
             trackMultiplier, branchMultiplier, loopMultiplier, partiallyUsedJunctionMultiplier = config
         else:
@@ -600,11 +576,17 @@ class MCTS:
         score -= partially_used_junctions * partiallyUsedJunctionMultiplier
 
         if verbose:
-            print("Track %: ", trackPercentage * trackMultiplier)
-            print("Branch%: ", branchPercentage * branchMultiplier)
-            print("loop % : ", loopPercentage * loopMultiplier, " | ", loop_lengths, " / ", max(1, total_length))
-            print("Partial junction penalty: ", partially_used_junctions * partiallyUsedJunctionMultiplier, " | ", partially_used_junctions, "junctions")
-            print("score : ", score)
+            branch_count = len(branchPoints) if branchPoints is not None else 0
+            print()
+            print("Metric                    | Score      | Details          ")
+            print("--------------------------+------------+------------------")
+            print(f"{'Track Score':<25} | {trackPercentage * trackMultiplier:>10.2f} | {f'{len(track)} / {total_pieces}':<16}")
+            print(f"{'Branch Score':<25} | {branchPercentage * branchMultiplier:>10.2f} | {f'{branch_count} / {2 + junc_in_track}':<16}")
+            print(f"{'Loop Score':<25} | {loopPercentage * loopMultiplier:>10.2f} | {f'{loop_lengths:.2f} / {max(1, total_length):.2f}':<16}")
+            if junc_in_track > 0:
+                print(f"{'Partial Junction Penalty':<25} | {partially_used_junctions * partiallyUsedJunctionMultiplier:>10.2f} | {f'{partially_used_junctions} junctions':<16}")
+            print("--------------------------+------------+------------------")
+            print(f"{'Total Score':<25} | {score:>10.2f} | {'':<16}")
 
         return score
                 
