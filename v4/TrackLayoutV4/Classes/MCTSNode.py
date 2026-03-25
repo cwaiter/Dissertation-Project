@@ -38,7 +38,6 @@ class MCTSNode:
         self.reward = 0.0
         self.untried_actions: list[Action] = []
         self._is_terminal = None
-        self._ucb_cache = None
 
         if piece is None or parent is None:
             self.level = 0
@@ -155,14 +154,11 @@ class MCTSNode:
 
     ## this was adapted from the 310 lecture slides
     def ucb_calc(self) -> float:
-        """Compute and cache this node's UCB score.
+        """Compute this node's UCB score from current tree statistics.
 
         :returns: UCB value, or ``math.inf`` when unvisited.
         :rtype: float
         """
-        if self._ucb_cache is not None:
-            return self._ucb_cache
-        
         from Classes.MCTS import MCTS
         # get the root visits and define our constant
         parent_total = self.parent.visits + self.parent.unobservedVisits
@@ -173,9 +169,10 @@ class MCTSNode:
         # If it has not been visited, set to inf, else, apply formula
         if self.visits == 0:
             return math.inf
-        
-        self._ucb_cache = (self.reward / self.visits) + C * (math.sqrt(math.log(parent_total)/int(node_total)))
-        return self._ucb_cache
+
+        parent_total = max(1, parent_total)
+        node_total = max(1, node_total)
+        return (self.reward / self.visits) + C * (math.sqrt(math.log(parent_total) / node_total))
 
     def get_root_node(self) -> "MCTSNode":
         """Return the root ancestor for this node.
@@ -359,7 +356,6 @@ class MCTSNode:
         :rtype: None
         """
         self.unobservedVisits += 1
-        self._ucb_cache = None  # Invalidate UCB cache
         
         if self.parent is not None:
             self.parent.incomplete_update()
@@ -376,7 +372,6 @@ class MCTSNode:
             self.unobservedVisits -= 1
         self.visits += 1
         self.reward += reward
-        self._ucb_cache = None  # Invalidate UCB cache
 
         if self.parent is not None:
             self.parent.complete_update(reward)

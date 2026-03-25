@@ -62,14 +62,14 @@ class TrackPiece:
         :returns: Signature tuple for this piece.
         :rtype: tuple
         """
-        if self.type == "straight":
-            # For straight pieces, normalize opposite rotations (N/S and E/W are equivalent)
-            # 0° and 180° (N/S) both mod 180 → 0
-            # 90° and 270° (E/W) both mod 180 → 90
-            normalized_rotation = self.rotation % 180
-            return (self.type, normalized_rotation)
-        
-        return (self.type, self.rotation)
+        start = self.location
+        end = self.getEnd()
+
+        # Straight segments are undirected for dedupe purposes.
+        if self.type == "straight" and end < start:
+            start, end = end, start
+
+        return (self.type, start, end)
     
     def __eq__(self, other):
         """Check equality against another object.

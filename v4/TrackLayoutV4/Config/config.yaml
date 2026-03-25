@@ -2,14 +2,14 @@ iterations: 30000
 profiler_file_name: null
 dot_file_name: null
 pieces:
-    straights: 8
-    curves: 8
-    junctions: 0
+    straights: 10
+    curves: 10
+    junctions: 2
 MCTS_values:
-    c_max: 9
-    c_min: 2
-    track_multiplier: 10
-    branch_multiplier: 10
+    c_max: 15
+    c_min: 0.05
+    track_multiplier: 15
+    branch_multiplier: 5
     loop_multiplier: 80
     partial_junction_penalty: 10
     max_children_per_node: null

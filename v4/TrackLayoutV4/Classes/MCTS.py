@@ -193,13 +193,13 @@ class MCTS:
                 if new_child_node is not None:
                     pending_simulations, completed_simulations = enqueue_simulation(new_child_node, str(iteration), pending_simulations, completed_simulations)
                 elif node.is_terminal_node():
-                    node.complete_update(0.0)
+                    node.complete_update(0)
                     completed_simulations += 1
             else:
                 if not node.is_terminal_node():
                     pending_simulations, completed_simulations = enqueue_simulation(node, str(iteration), pending_simulations, completed_simulations)
                 else:
-                    node.complete_update(0.0)
+                    node.complete_update(0)
                     completed_simulations += 1
             
             # Process completed simulations as they arrive
@@ -210,11 +210,8 @@ class MCTS:
                 pending_simulations, completed_simulations = merge_simulation_result(result, pending_simulations, completed_simulations)
 
             if iteration % (iterations // 10) == 0:
-                current_time = time.time()
-                elapsed_time = current_time - start_time
                 fraction_complete = (iteration / iterations)
-                time_left = (elapsed_time / fraction_complete) - elapsed_time if fraction_complete > 0 else 0
-                print(f"Iteration {iteration}/{iterations} ({fraction_complete * 100}%) complete. Est time remaining: {time_left:.0f}s. Completed simulations: {completed_simulations}")
+                print(f"Iteration {iteration}/{iterations} ({fraction_complete * 100}%) complete. Completed simulations: {completed_simulations}")
 
         #Process any remaining simulation results
         print(f"Processing remaining simulations. Pending: {pending_simulations}")
@@ -226,6 +223,8 @@ class MCTS:
                 pending_simulations, completed_simulations = merge_simulation_result(result, pending_simulations, completed_simulations)
             if pending_simulations % (iterations // 10) == 0 or pending_simulations < 10:
                 print(f"Processing remaining simulations: {completed_simulations}/{completed_simulations + pending_simulations}")
+
+        print(f"\nSearch complete. Total time: {time.time() - start_time:.2f}s")
 
         simulation_worker.shutdown()
 
@@ -274,6 +273,7 @@ class MCTS:
                 node.untried_actions = next_moves(None, node.pieces_left, current_track)
             else:
                 seen_signatures: set[tuple] = set()
+                candidate_actions = []
                 for bps in node.branchPoints:
                     actions = next_moves(bps, node.pieces_left, current_track)
                     for action in actions:
@@ -281,11 +281,15 @@ class MCTS:
                         if sig in seen_signatures:
                             continue
                         seen_signatures.add(sig)
-                        node.untried_actions.append(action)
-                        if MCTS.max_children_per_node is not None and len(node.untried_actions) >= MCTS.max_children_per_node:
-                            break
-                    if MCTS.max_children_per_node is not None and len(node.untried_actions) >= MCTS.max_children_per_node:
-                        break
+                        candidate_actions.append(action)
+
+                if (
+                    MCTS.max_children_per_node is not None
+                    and len(candidate_actions) > MCTS.max_children_per_node
+                ):
+                    node.untried_actions = random.sample(candidate_actions, MCTS.max_children_per_node)
+                else:
+                    node.untried_actions = candidate_actions
 
         if MCTS.max_children_per_node is not None and len(node.children) >= MCTS.max_children_per_node:
             node.untried_actions = []
@@ -584,7 +588,7 @@ class MCTS:
             print(f"{'Branch Score':<25} | {branchPercentage * branchMultiplier:>10.2f} | {f'{branch_count} / {2 + junc_in_track}':<16}")
             print(f"{'Loop Score':<25} | {loopPercentage * loopMultiplier:>10.2f} | {f'{loop_lengths:.2f} / {max(1, total_length):.2f}':<16}")
             if junc_in_track > 0:
-                print(f"{'Partial Junction Penalty':<25} | {partially_used_junctions * partiallyUsedJunctionMultiplier:>10.2f} | {f'{partially_used_junctions} junctions':<16}")
+                print(f"{'Partial Junction Penalty':<25} | {-partially_used_junctions * partiallyUsedJunctionMultiplier:>10.2f} | {f'{partially_used_junctions} junctions':<16}")
             print("--------------------------+------------+------------------")
             print(f"{'Total Score':<25} | {score:>10.2f} | {'':<16}")
 
