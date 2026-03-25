@@ -475,20 +475,48 @@ class MCTS:
         # empty track has a score of 0
         if len(track) == 0:
             return score
-        
-        junc_counter = 0
-        #print(self.root.pieces_left)
-        for piece in root_pieces:
-            if piece == JUNCTION:
-                junc_counter += 1
+
+        partially_used_junctions = 0
+
+        def get_junction_connection_points(junction: Junction) -> list[tuple[float, float]]:
+            """Return the three expected connection points for a junction piece."""
+            from track_layout_utilities import SPLIT, STRAIGHT, CURVE
+
+            if junction.type == SPLIT:
+                return [junction.location, junction.straight.getEnd(), junction.curve.getEnd()]
+            if junction.type == STRAIGHT:
+                return [junction.location, junction.straight.getEnd(), junction.curve.location]
+            if junction.type == CURVE:
+                return [junction.location, junction.straight.location, junction.curve.getEnd()]
+            return [junction.location, junction.straight.getEnd(), junction.curve.getEnd()]
+
+        def get_piece_connection_points(piece: TrackPiece | Junction) -> set[tuple[float, float]]:
+            """Return all endpoints where a piece can connect to another piece."""
+            if isinstance(piece, Junction):
+                return {
+                    piece.straight.location,
+                    piece.straight.getEnd(),
+                    piece.curve.location,
+                    piece.curve.getEnd(),
+                }
+            return {piece.location, piece.getEnd()}
+
+        def count_connected_junction_points(junction: Junction, all_pieces: Sequence[TrackPiece | Junction]) -> int:
+            """Count how many of a junction's three endpoints connect to other pieces."""
+            connected_count = 0
+            for connection_point in get_junction_connection_points(junction):
+                has_external_connection = False
+                for other_piece in all_pieces:
+                    if other_piece is junction:
+                        continue
+                    if connection_point in get_piece_connection_points(other_piece):
+                        has_external_connection = True
+                        break
+                if has_external_connection:
+                    connected_count += 1
+            return connected_count
 
         trackPercentage = (len(track) / total_pieces)
-
-        branchPercentage = 0
-        if branchPoints != None:
-            total_branches = 2 + junc_counter
-            # (inverse, less branches == higher score)
-            branchPercentage = 1 - (len(branchPoints) / total_branches)
 
         loop_lengths = 0
         total_length = 0
@@ -496,6 +524,15 @@ class MCTS:
         for piece in track:
             if isinstance(piece, Junction):
                 junc_in_track += 1
+                connected_points = count_connected_junction_points(piece, track)
+                if connected_points < 3:
+                    partially_used_junctions += 1
+
+        branchPercentage = 0
+        if branchPoints != None:
+            total_branches = 2 + junc_in_track
+            # (inverse, less branches == higher score)
+            branchPercentage = 1 - (len(branchPoints) / total_branches)
 
         # if the number of branchpoints is less than the amount of branchpoints in the track there must be a cycle
         if branchPoints is not None and len(branchPoints) < 2 + junc_in_track:
@@ -560,11 +597,13 @@ class MCTS:
         score += trackPercentage * trackMultiplier
         score += branchPercentage * branchMultiplier
         score += loopPercentage * loopMultiplier
+        score -= partially_used_junctions * partiallyUsedJunctionMultiplier
 
         if verbose:
             print("Track %: ", trackPercentage * trackMultiplier)
             print("Branch%: ", branchPercentage * branchMultiplier)
             print("loop % : ", loopPercentage * loopMultiplier, " | ", loop_lengths, " / ", max(1, total_length))
+            print("Partial junction penalty: ", partially_used_junctions * partiallyUsedJunctionMultiplier, " | ", partially_used_junctions, "junctions")
             print("score : ", score)
 
         return score
