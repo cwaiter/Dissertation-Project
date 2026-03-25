@@ -127,11 +127,12 @@ class MCTS:
 
         completed_simulations = 0
         pending_simulations = 0
+        pending_task_paths: dict[str, list[int]] = {}
 
         def merge_simulation_result(result: dict, pending_simulations: int, completed_simulations: int) -> tuple[int, int]:
             """Merge one finished rollout result back into the real tree.
 
-            :param result: Worker result payload containing a simulated node.
+            :param result: Worker result payload containing a rollout reward.
             :param pending_simulations: Number of currently queued simulations.
             :param completed_simulations: Number of completed simulations.
             :type result: dict
@@ -140,11 +141,18 @@ class MCTS:
             :returns: Updated ``(pending_simulations, completed_simulations)`` counters.
             :rtype: tuple[int, int]
             """
-            simulated_node: MCTSNode = result["result"]
+            reward: float = result["result"]
+            task_id: str = result["task_id"]
+            path = pending_task_paths.pop(task_id, None)
+            if path is None:
+                pending_simulations -= 1
+                completed_simulations += 1
+                return pending_simulations, completed_simulations
+
             real_node = MCTS.root
-            for index in simulated_node.path:
+            for index in path:
                 real_node = real_node.children[index]
-            real_node.complete_update(simulated_node.reward)
+            real_node.complete_update(reward)
             completed_simulations += 1
             pending_simulations -= 1
             return pending_simulations, completed_simulations
@@ -165,6 +173,7 @@ class MCTS:
             """
             while pending_simulations >= max_pending_simulations:
                 pending_simulations, completed_simulations = merge_simulation_result(simulation_worker.get_result(), pending_simulations, completed_simulations)
+            pending_task_paths[task_id] = target_node.path.copy()
             simulation_worker.add_task(target_node, task_id)
             target_node.incomplete_update()
             return pending_simulations + 1, completed_simulations
@@ -306,9 +315,9 @@ class MCTS:
         return {"parent": node, "child": child}
 
     @staticmethod
-    def simulation(node: MCTSNode, root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, show: bool = False) -> MCTSNode:
+    def simulation(node: MCTSNode, root_pieces: list[str] =None, config: tuple[float, float, float, float] =None, show: bool = False) -> float:
         """
-        Simulates a random rollout from the given MCTSNode and returns the node with the updated reward.
+        Simulates a random rollout from the given MCTSNode and returns the rollout reward.
 
         :param node: The MCTSNode to simulate from.
         :type node: MCTSNode
@@ -318,8 +327,8 @@ class MCTS:
         :type config: tuple[float, float, float, float] | None
         :param show: Whether to display the track during simulation.
         :type show: bool
-        :returns: The MCTSNode with the updated reward after simulation.
-        :rtype: MCTSNode
+        :returns: Rollout reward score.
+        :rtype: float
         """
         from track_layout_utilities import show_track, next_moves, print_track, JUNCTION
 
@@ -327,8 +336,7 @@ class MCTS:
         track: list[TrackPiece | Junction] = node.getTrackSoFar()
 
         if (node.piece is None or node.branchPoints is None):
-            node.reward += MCTS.evaluate_track(track, root_pieces, config)
-            return node
+            return MCTS.evaluate_track(track, root_pieces, config)
 
         pieces_left = node.pieces_left.copy()
         branchPoints = node.branchPoints.copy()
@@ -433,8 +441,7 @@ class MCTS:
             print("tracks score: ", MCTS.evaluate_track(track, root_pieces, config, branchPoints))
             show_track(track)
         
-        node.reward += MCTS.evaluate_track(track, root_pieces, config, branchPoints)
-        return node
+        return MCTS.evaluate_track(track, root_pieces, config, branchPoints)
     
     @staticmethod
     def evaluate_track(track: Sequence[TrackPiece | Junction], root_pieces: list[str] = None, config: tuple[float, float, float, float] = None, branchPoints=None, verbose: bool = False) -> float:
