@@ -193,13 +193,13 @@ class MCTS:
                 if new_child_node is not None:
                     pending_simulations, completed_simulations = enqueue_simulation(new_child_node, str(iteration), pending_simulations, completed_simulations)
                 elif node.is_terminal_node():
-                    node.complete_update(0)
+                    node.complete_update(MCTS.evaluate_track(node.getTrackSoFar(), MCTS.pieces, (MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partial_junction_penalty)))
                     completed_simulations += 1
             else:
                 if not node.is_terminal_node():
                     pending_simulations, completed_simulations = enqueue_simulation(node, str(iteration), pending_simulations, completed_simulations)
                 else:
-                    node.complete_update(0)
+                    node.complete_update(MCTS.evaluate_track(node.getTrackSoFar(), MCTS.pieces, (MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partial_junction_penalty)))
                     completed_simulations += 1
             
             # Process completed simulations as they arrive
@@ -603,38 +603,47 @@ class MCTS:
         :returns: Path of nodes describing the best track found in the search tree.
         :rtype: list[MCTSNode]
         """
-        # Prefer complete tracks (uses all pieces). If none exist, prefer deepest track.
-        # Tie-break with average score and then visit count.
+        # Prefer complete tracks (uses all pieces). If none exist, prefer deepest tracks.
+        # Within a group, prioritize visit count before average value so one lucky rollout
+        # does not dominate the final selection.
         best_node: MCTSNode | None = None
-        best_is_complete = False
-        max_level = -1
-        max_value = -float("inf")
-        max_visits = -1
 
         target_depth = len(MCTS.pieces)
+        complete_nodes: list[MCTSNode] = []
+        incomplete_nodes: list[MCTSNode] = []
 
         agenda = [MCTS.root]
         while agenda:
             node = agenda.pop()
+            agenda.extend(node.children)
+
             if node is MCTS.root:
-                agenda.extend(node.children)
                 continue
 
-            agenda.extend(node.children)
-            node_value = node.reward / node.visits if node.visits > 0 else 0
-            node_is_complete = (target_depth >= 0 and node.level >= target_depth)
+            if target_depth >= 0 and node.level >= target_depth:
+                complete_nodes.append(node)
+            else:
+                incomplete_nodes.append(node)
 
-            if (
-                (node_is_complete and not best_is_complete)
-                or (node_is_complete == best_is_complete and node.level > max_level)
-                or (node_is_complete == best_is_complete and node.level == max_level and node_value > max_value)
-                or (node_is_complete == best_is_complete and node.level == max_level and node_value == max_value and node.visits > max_visits)
-            ):
-                best_node = node
-                best_is_complete = node_is_complete
-                max_level = node.level
-                max_value = node_value
-                max_visits = node.visits
+        if complete_nodes:
+            best_node = max(
+                complete_nodes,
+                key=lambda n: (
+                    n.visits,
+                    n.reward / max(1, n.visits),
+                    n.level,
+                ),
+            )
+        elif incomplete_nodes:
+            deepest_level = max(node.level for node in incomplete_nodes)
+            deepest_nodes = [node for node in incomplete_nodes if node.level == deepest_level]
+            best_node = max(
+                deepest_nodes,
+                key=lambda n: (
+                    n.visits,
+                    n.reward / max(1, n.visits),
+                ),
+            )
 
         if best_node is None:
             return []

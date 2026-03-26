@@ -131,7 +131,7 @@ class MCTSNode:
         #print("Node is not fully expanded")
         return False
         
-    def ucb_select(self) -> "MCTSNode":
+    def ucb_select(self) -> "MCTSNode | None":
         """Select a child with maximal UCB score, breaking ties randomly.
 
         :returns: Selected child node, or ``None`` if no children exist.
@@ -166,13 +166,16 @@ class MCTSNode:
 
         C = MCTS.get_c_for_level(self.level)
 
-        # If it has not been visited, set to inf, else, apply formula
-        if self.visits == 0:
+        # Observed and unobserved visits are both considered for the exploration term, but only observed visits contribute to exploitation and determining when a node is effectively unvisited.
+        if node_total == 0:
             return math.inf
 
         parent_total = max(1, parent_total)
         node_total = max(1, node_total)
-        return (self.reward / self.visits) + C * (math.sqrt(math.log(parent_total) / node_total))
+        observed_visits = max(1, self.visits)
+        exploitation = self.reward / observed_visits
+        exploration = C * (math.sqrt(math.log(parent_total) / node_total))
+        return exploitation + exploration
 
     def get_root_node(self) -> "MCTSNode":
         """Return the root ancestor for this node.
