@@ -629,9 +629,8 @@ class MCTS:
             best_node = max(
                 complete_nodes,
                 key=lambda n: (
+                    MCTS.evaluate_track(n.getTrackSoFar(), MCTS.pieces, (MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partial_junction_penalty)),
                     n.visits,
-                    n.reward / max(1, n.visits),
-                    n.level,
                 ),
             )
         elif incomplete_nodes:
@@ -640,8 +639,8 @@ class MCTS:
             best_node = max(
                 deepest_nodes,
                 key=lambda n: (
+                    MCTS.evaluate_track(n.getTrackSoFar(), MCTS.pieces, (MCTS.track_multiplier, MCTS.branch_multiplier, MCTS.loop_multiplier, MCTS.partial_junction_penalty)),
                     n.visits,
-                    n.reward / max(1, n.visits),
                 ),
             )
 
