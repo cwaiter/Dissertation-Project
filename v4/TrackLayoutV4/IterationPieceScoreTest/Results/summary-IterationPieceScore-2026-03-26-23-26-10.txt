@@ -1,0 +1,77 @@
+Score Summary Report
+======================================================================
+Source file: IterationPieceScoreTest/Results\IterationPieceScore-2026-03-26-23-26-10.json
+Bad-track threshold: score < 40.0
+
+
+10 Pieces
+----------------------------------------------------------------------
+Mean score: 71.14
+Standard deviation: 27.50
+Bad-track rate: 28.00% (14 out of 50 runs)
+
+Per-Iteration Details:
+  Iterations:  1000 | Runs: 5 | Mean:  39.99 | Std:   0.00 | Min:  39.99 | Max:  39.99 | Median:  39.99
+  Iterations:  3000 | Runs: 5 | Mean:  51.99 | Std:  26.84 | Min:  39.99 | Max: 100.00 | Median:  39.99
+  Iterations:  5000 | Runs: 5 | Mean:  39.99 | Std:   0.00 | Min:  39.99 | Max:  39.99 | Median:  39.99
+  Iterations: 10000 | Runs: 5 | Mean:  70.41 | Std:  27.01 | Min:  49.99 | Max: 100.00 | Median:  51.04
+  Iterations: 15000 | Runs: 5 | Mean:  90.21 | Std:  21.90 | Min:  51.04 | Max: 100.00 | Median: 100.00
+  Iterations: 20000 | Runs: 5 | Mean:  84.42 | Std:  21.34 | Min:  61.04 | Max: 100.00 | Median: 100.00
+  Iterations: 25000 | Runs: 5 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00
+  Iterations: 30000 | Runs: 5 | Mean:  92.21 | Std:  17.42 | Min:  61.04 | Max: 100.00 | Median: 100.00
+  Iterations: 35000 | Runs: 5 | Mean:  82.21 | Std:  24.68 | Min:  49.99 | Max: 100.00 | Median: 100.00
+  Iterations: 40000 | Runs: 5 | Mean:  59.99 | Std:  22.36 | Min:  49.99 | Max: 100.00 | Median:  49.99
+
+14 Pieces
+----------------------------------------------------------------------
+Mean score: 80.96
+Standard deviation: 23.06
+Bad-track rate: 18.00% (9 out of 50 runs)
+
+Per-Iteration Details:
+  Iterations:  1000 | Runs: 5 | Mean:  78.99 | Std:  25.30 | Min:  34.02 | Max:  91.88 | Median:  91.88
+  Iterations:  3000 | Runs: 5 | Mean:  54.31 | Std:  29.95 | Min:  32.18 | Max:  91.72 | Median:  33.39
+  Iterations:  5000 | Runs: 5 | Mean:  54.82 | Std:  31.06 | Min:  32.18 | Max:  91.72 | Median:  32.18
+  Iterations: 10000 | Runs: 5 | Mean:  69.56 | Std:  34.29 | Min:  32.18 | Max: 100.00 | Median:  91.72
+  Iterations: 15000 | Runs: 5 | Mean:  93.37 | Std:   3.70 | Min:  91.72 | Max: 100.00 | Median:  91.72
+  Iterations: 20000 | Runs: 5 | Mean:  91.72 | Std:   0.00 | Min:  91.72 | Max:  91.72 | Median:  91.72
+  Iterations: 25000 | Runs: 5 | Mean:  91.72 | Std:   0.00 | Min:  91.72 | Max:  91.72 | Median:  91.72
+  Iterations: 30000 | Runs: 5 | Mean:  91.72 | Std:   0.00 | Min:  91.72 | Max:  91.72 | Median:  91.72
+  Iterations: 35000 | Runs: 5 | Mean:  91.72 | Std:   0.00 | Min:  91.72 | Max:  91.72 | Median:  91.72
+  Iterations: 40000 | Runs: 5 | Mean:  91.72 | Std:   0.00 | Min:  91.72 | Max:  91.72 | Median:  91.72
+
+18 Pieces
+----------------------------------------------------------------------
+Mean score: 71.18
+Standard deviation: 24.84
+Bad-track rate: 26.00% (13 out of 50 runs)
+
+Per-Iteration Details:
+  Iterations:  1000 | Runs: 5 | Mean:  51.53 | Std:  28.27 | Min:  30.73 | Max:  90.00 | Median:  31.62
+  Iterations:  3000 | Runs: 5 | Mean:  51.07 | Std:  26.44 | Min:  28.22 | Max:  84.11 | Median:  37.29
+  Iterations:  5000 | Runs: 5 | Mean:  70.91 | Std:  21.18 | Min:  35.22 | Max:  91.65 | Median:  77.49
+  Iterations: 10000 | Runs: 5 | Mean:  82.38 | Std:   2.31 | Min:  79.02 | Max:  84.00 | Median:  84.00
+  Iterations: 15000 | Runs: 5 | Mean:  75.37 | Std:  23.86 | Min:  34.12 | Max:  95.71 | Median:  84.00
+  Iterations: 20000 | Runs: 5 | Mean:  75.89 | Std:  27.94 | Min:  27.47 | Max: 100.00 | Median:  84.00
+  Iterations: 25000 | Runs: 5 | Mean:  51.19 | Std:  29.59 | Min:  27.50 | Max:  85.93 | Median:  34.12
+  Iterations: 30000 | Runs: 5 | Mean:  88.53 | Std:   7.03 | Min:  84.00 | Max: 100.00 | Median:  84.00
+  Iterations: 35000 | Runs: 5 | Mean:  75.90 | Std:  27.93 | Min:  27.50 | Max: 100.00 | Median:  84.00
+  Iterations: 40000 | Runs: 5 | Mean:  89.07 | Std:   7.33 | Min:  84.00 | Max: 100.00 | Median:  84.00
+
+22 Pieces
+----------------------------------------------------------------------
+Mean score: 76.56
+Standard deviation: 26.34
+Bad-track rate: 22.00% (11 out of 50 runs)
+
+Per-Iteration Details:
+  Iterations:  1000 | Runs: 5 | Mean:  38.48 | Std:  19.09 | Min:  28.60 | Max:  72.59 | Median:  30.94
+  Iterations:  3000 | Runs: 5 | Mean:  70.39 | Std:  24.77 | Min:  27.46 | Max:  91.59 | Median:  77.45
+  Iterations:  5000 | Runs: 5 | Mean:  74.53 | Std:  24.14 | Min:  32.51 | Max:  93.25 | Median:  80.71
+  Iterations: 10000 | Runs: 5 | Mean:  87.28 | Std:   9.46 | Min:  70.99 | Max:  94.48 | Median:  88.94
+  Iterations: 15000 | Runs: 5 | Mean:  79.05 | Std:  28.95 | Min:  29.89 | Max: 100.00 | Median:  92.70
+  Iterations: 20000 | Runs: 5 | Mean:  79.32 | Std:  29.31 | Min:  30.10 | Max:  98.64 | Median:  94.87
+  Iterations: 25000 | Runs: 5 | Mean:  68.02 | Std:  34.68 | Min:  29.89 | Max:  96.46 | Median:  90.74
+  Iterations: 30000 | Runs: 5 | Mean:  90.87 | Std:  12.00 | Min:  72.74 | Max: 100.00 | Median:  98.64
+  Iterations: 35000 | Runs: 5 | Mean:  95.58 | Std:   4.24 | Min:  90.74 | Max: 100.00 | Median:  94.48
+  Iterations: 40000 | Runs: 5 | Mean:  82.03 | Std:  30.37 | Min:  29.89 | Max: 100.00 | Median: 100.00

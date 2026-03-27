@@ -42,6 +42,19 @@
                 "PYTHONPATH": "${workspaceFolder}"
             },
             "preLaunchTask": "Install dependencies"
+        },
+        {
+            "name": "Python: Run iteration piece score test",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "IterationPieceScoreTest.iteration_piece_score_test",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "preLaunchTask": "Install dependencies"
         }
     ]
 }   
