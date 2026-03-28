@@ -50,7 +50,7 @@ def available_pieces_test(epochs=5):
 
     for straights in range(1, MAX_PIECES + 1):
         for curves in range(1, MAX_PIECES + 1): 
-            pieces = [STRAIGHT] * straights + [CURVE] * curves + [JUNCTION]
+            pieces = [STRAIGHT] * straights + [CURVE] * curves + 4 * [JUNCTION]
             print(f"Testing {straights} straights and {curves} curves...")
             for i in range(epochs):
                 print(f"  Epoch {i+1}/{epochs}")

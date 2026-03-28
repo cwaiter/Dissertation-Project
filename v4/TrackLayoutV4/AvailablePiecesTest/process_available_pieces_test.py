@@ -81,11 +81,11 @@ def process_heatmap_results(filename):
 
 
 if __name__ == "__main__":
-    # Find the latest results file
+    # Find and process all results files
     results_dir = "AvailablePiecesTest/Results"
     files = [f for f in os.listdir(results_dir) if f.startswith("heatmap_data-") and f.endswith(".json")]
     if not files:
         print("No heatmap data files found.")
     else:
-        latest_file = max(files, key=lambda f: os.path.getmtime(os.path.join(results_dir, f)))
-        process_heatmap_results(os.path.join(results_dir, latest_file))
+        for result_file in sorted(files):
+            process_heatmap_results(os.path.join(results_dir, result_file))

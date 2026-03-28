@@ -13,5 +13,5 @@ MCTS_values:
     loop_multiplier: 80
     partial_junction_penalty: 10
     max_children_per_node: null
-    num_of_simulation_workers: 4
+    num_of_simulation_workers: 8
  

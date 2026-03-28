@@ -1,0 +1,2227 @@
+{
+  "number_of_pieces": 20,
+  "results": {
+    "1": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 5.421161
+          },
+          {
+            "elapsed_time": 5.418234
+          },
+          {
+            "elapsed_time": 4.861073
+          },
+          {
+            "elapsed_time": 5.032606
+          },
+          {
+            "elapsed_time": 4.982594
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 8.450897
+          },
+          {
+            "elapsed_time": 8.888654
+          },
+          {
+            "elapsed_time": 8.73688
+          },
+          {
+            "elapsed_time": 8.934297
+          },
+          {
+            "elapsed_time": 8.295086
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 9.509873
+          },
+          {
+            "elapsed_time": 13.937332
+          },
+          {
+            "elapsed_time": 12.212075
+          },
+          {
+            "elapsed_time": 9.448906
+          },
+          {
+            "elapsed_time": 13.190848
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 10.470185
+          },
+          {
+            "elapsed_time": 12.169626
+          },
+          {
+            "elapsed_time": 17.378726
+          },
+          {
+            "elapsed_time": 13.609716
+          },
+          {
+            "elapsed_time": 11.338361
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 14.501381
+          },
+          {
+            "elapsed_time": 15.159782
+          },
+          {
+            "elapsed_time": 19.597845
+          },
+          {
+            "elapsed_time": 16.065722
+          },
+          {
+            "elapsed_time": 15.852356
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 16.918758
+          },
+          {
+            "elapsed_time": 18.427946
+          },
+          {
+            "elapsed_time": 19.071524
+          },
+          {
+            "elapsed_time": 17.180393
+          },
+          {
+            "elapsed_time": 21.277581
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 18.731329
+          },
+          {
+            "elapsed_time": 23.688283
+          },
+          {
+            "elapsed_time": 20.247324
+          },
+          {
+            "elapsed_time": 21.414045
+          },
+          {
+            "elapsed_time": 24.248565
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 29.976838
+          },
+          {
+            "elapsed_time": 27.025566
+          },
+          {
+            "elapsed_time": 26.553825
+          },
+          {
+            "elapsed_time": 26.506217
+          },
+          {
+            "elapsed_time": 26.116357
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 37.868504
+          },
+          {
+            "elapsed_time": 43.267139
+          },
+          {
+            "elapsed_time": 24.902073
+          },
+          {
+            "elapsed_time": 30.752948
+          },
+          {
+            "elapsed_time": 35.873237
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 38.166465
+          },
+          {
+            "elapsed_time": 38.854895
+          },
+          {
+            "elapsed_time": 45.759853
+          },
+          {
+            "elapsed_time": 39.372892
+          },
+          {
+            "elapsed_time": 39.094827
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 3.723885
+          },
+          {
+            "elapsed_time": 3.33226
+          },
+          {
+            "elapsed_time": 3.149663
+          },
+          {
+            "elapsed_time": 3.518224
+          },
+          {
+            "elapsed_time": 3.358778
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 5.910503
+          },
+          {
+            "elapsed_time": 4.735184
+          },
+          {
+            "elapsed_time": 5.148109
+          },
+          {
+            "elapsed_time": 6.071324
+          },
+          {
+            "elapsed_time": 4.589836
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 10.472763
+          },
+          {
+            "elapsed_time": 9.336774
+          },
+          {
+            "elapsed_time": 7.489375
+          },
+          {
+            "elapsed_time": 9.401499
+          },
+          {
+            "elapsed_time": 10.07379
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 10.136205
+          },
+          {
+            "elapsed_time": 8.065911
+          },
+          {
+            "elapsed_time": 7.800092
+          },
+          {
+            "elapsed_time": 10.003207
+          },
+          {
+            "elapsed_time": 9.091115
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 11.953167
+          },
+          {
+            "elapsed_time": 7.945802
+          },
+          {
+            "elapsed_time": 13.037265
+          },
+          {
+            "elapsed_time": 10.652833
+          },
+          {
+            "elapsed_time": 10.797587
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 10.652112
+          },
+          {
+            "elapsed_time": 15.634941
+          },
+          {
+            "elapsed_time": 15.628136
+          },
+          {
+            "elapsed_time": 11.500515
+          },
+          {
+            "elapsed_time": 11.504076
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 15.701228
+          },
+          {
+            "elapsed_time": 18.343041
+          },
+          {
+            "elapsed_time": 14.667575
+          },
+          {
+            "elapsed_time": 13.972418
+          },
+          {
+            "elapsed_time": 14.65149
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 20.747234
+          },
+          {
+            "elapsed_time": 18.875547
+          },
+          {
+            "elapsed_time": 21.985428
+          },
+          {
+            "elapsed_time": 18.111921
+          },
+          {
+            "elapsed_time": 19.704842
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 23.509253
+          },
+          {
+            "elapsed_time": 22.920508
+          },
+          {
+            "elapsed_time": 19.528429
+          },
+          {
+            "elapsed_time": 23.663221
+          },
+          {
+            "elapsed_time": 21.527122
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 30.103196
+          },
+          {
+            "elapsed_time": 28.129742
+          },
+          {
+            "elapsed_time": 27.48988
+          },
+          {
+            "elapsed_time": 28.314287
+          },
+          {
+            "elapsed_time": 19.056933
+          }
+        ]
+      }
+    ],
+    "4": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 2.737815
+          },
+          {
+            "elapsed_time": 2.744854
+          },
+          {
+            "elapsed_time": 2.694681
+          },
+          {
+            "elapsed_time": 2.497962
+          },
+          {
+            "elapsed_time": 2.735038
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 3.722403
+          },
+          {
+            "elapsed_time": 3.515618
+          },
+          {
+            "elapsed_time": 3.752392
+          },
+          {
+            "elapsed_time": 3.538219
+          },
+          {
+            "elapsed_time": 3.510018
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 4.375302
+          },
+          {
+            "elapsed_time": 5.413646
+          },
+          {
+            "elapsed_time": 5.429473
+          },
+          {
+            "elapsed_time": 4.15216
+          },
+          {
+            "elapsed_time": 4.344843
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 4.690375
+          },
+          {
+            "elapsed_time": 6.43538
+          },
+          {
+            "elapsed_time": 6.619106
+          },
+          {
+            "elapsed_time": 5.979623
+          },
+          {
+            "elapsed_time": 7.330021
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 7.140614
+          },
+          {
+            "elapsed_time": 6.594994
+          },
+          {
+            "elapsed_time": 6.222277
+          },
+          {
+            "elapsed_time": 7.243783
+          },
+          {
+            "elapsed_time": 6.742267
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 8.330431
+          },
+          {
+            "elapsed_time": 10.541584
+          },
+          {
+            "elapsed_time": 8.79138
+          },
+          {
+            "elapsed_time": 9.405101
+          },
+          {
+            "elapsed_time": 8.978196
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 12.300727
+          },
+          {
+            "elapsed_time": 11.477708
+          },
+          {
+            "elapsed_time": 10.395075
+          },
+          {
+            "elapsed_time": 10.810957
+          },
+          {
+            "elapsed_time": 11.693694
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 14.223941
+          },
+          {
+            "elapsed_time": 14.029901
+          },
+          {
+            "elapsed_time": 15.074808
+          },
+          {
+            "elapsed_time": 13.864749
+          },
+          {
+            "elapsed_time": 13.820478
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 18.53561
+          },
+          {
+            "elapsed_time": 19.079799
+          },
+          {
+            "elapsed_time": 19.191705
+          },
+          {
+            "elapsed_time": 20.332856
+          },
+          {
+            "elapsed_time": 17.732458
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 19.21999
+          },
+          {
+            "elapsed_time": 20.31789
+          },
+          {
+            "elapsed_time": 21.597105
+          },
+          {
+            "elapsed_time": 19.455546
+          },
+          {
+            "elapsed_time": 19.262379
+          }
+        ]
+      }
+    ],
+    "6": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 2.497151
+          },
+          {
+            "elapsed_time": 2.502884
+          },
+          {
+            "elapsed_time": 2.525863
+          },
+          {
+            "elapsed_time": 2.874258
+          },
+          {
+            "elapsed_time": 2.515793
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 3.107403
+          },
+          {
+            "elapsed_time": 3.149127
+          },
+          {
+            "elapsed_time": 3.131458
+          },
+          {
+            "elapsed_time": 3.341251
+          },
+          {
+            "elapsed_time": 3.145059
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 3.671206
+          },
+          {
+            "elapsed_time": 3.73193
+          },
+          {
+            "elapsed_time": 3.952676
+          },
+          {
+            "elapsed_time": 4.142466
+          },
+          {
+            "elapsed_time": 4.158296
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 5.001666
+          },
+          {
+            "elapsed_time": 4.764496
+          },
+          {
+            "elapsed_time": 4.746086
+          },
+          {
+            "elapsed_time": 5.029008
+          },
+          {
+            "elapsed_time": 4.744242
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 5.396793
+          },
+          {
+            "elapsed_time": 5.542854
+          },
+          {
+            "elapsed_time": 5.980695
+          },
+          {
+            "elapsed_time": 5.770654
+          },
+          {
+            "elapsed_time": 5.584118
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 6.541401
+          },
+          {
+            "elapsed_time": 7.411304
+          },
+          {
+            "elapsed_time": 7.432205
+          },
+          {
+            "elapsed_time": 7.411038
+          },
+          {
+            "elapsed_time": 7.20934
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 8.808822
+          },
+          {
+            "elapsed_time": 8.15186
+          },
+          {
+            "elapsed_time": 8.817285
+          },
+          {
+            "elapsed_time": 8.592095
+          },
+          {
+            "elapsed_time": 8.581698
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 12.083237
+          },
+          {
+            "elapsed_time": 11.82473
+          },
+          {
+            "elapsed_time": 12.009194
+          },
+          {
+            "elapsed_time": 12.183454
+          },
+          {
+            "elapsed_time": 12.003866
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 15.305888
+          },
+          {
+            "elapsed_time": 15.465752
+          },
+          {
+            "elapsed_time": 14.616565
+          },
+          {
+            "elapsed_time": 15.673644
+          },
+          {
+            "elapsed_time": 14.365982
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 18.575138
+          },
+          {
+            "elapsed_time": 18.701662
+          },
+          {
+            "elapsed_time": 16.465066
+          },
+          {
+            "elapsed_time": 18.514453
+          },
+          {
+            "elapsed_time": 18.595233
+          }
+        ]
+      }
+    ],
+    "8": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 2.545325
+          },
+          {
+            "elapsed_time": 2.782801
+          },
+          {
+            "elapsed_time": 2.573412
+          },
+          {
+            "elapsed_time": 2.59718
+          },
+          {
+            "elapsed_time": 2.5828
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 3.1353
+          },
+          {
+            "elapsed_time": 3.170103
+          },
+          {
+            "elapsed_time": 3.186447
+          },
+          {
+            "elapsed_time": 3.19903
+          },
+          {
+            "elapsed_time": 3.172856
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 4.018592
+          },
+          {
+            "elapsed_time": 3.908539
+          },
+          {
+            "elapsed_time": 3.998435
+          },
+          {
+            "elapsed_time": 3.985622
+          },
+          {
+            "elapsed_time": 4.003497
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 4.750931
+          },
+          {
+            "elapsed_time": 4.834387
+          },
+          {
+            "elapsed_time": 4.75852
+          },
+          {
+            "elapsed_time": 4.803032
+          },
+          {
+            "elapsed_time": 4.781745
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 5.777752
+          },
+          {
+            "elapsed_time": 5.572782
+          },
+          {
+            "elapsed_time": 5.64518
+          },
+          {
+            "elapsed_time": 5.794543
+          },
+          {
+            "elapsed_time": 5.646194
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 7.433824
+          },
+          {
+            "elapsed_time": 7.255328
+          },
+          {
+            "elapsed_time": 7.4938
+          },
+          {
+            "elapsed_time": 7.017716
+          },
+          {
+            "elapsed_time": 7.399008
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 9.258479
+          },
+          {
+            "elapsed_time": 8.874626
+          },
+          {
+            "elapsed_time": 9.008799
+          },
+          {
+            "elapsed_time": 8.651549
+          },
+          {
+            "elapsed_time": 8.839209
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 11.233255
+          },
+          {
+            "elapsed_time": 12.117347
+          },
+          {
+            "elapsed_time": 12.038579
+          },
+          {
+            "elapsed_time": 11.70378
+          },
+          {
+            "elapsed_time": 12.444462
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 15.328077
+          },
+          {
+            "elapsed_time": 15.33758
+          },
+          {
+            "elapsed_time": 14.8962
+          },
+          {
+            "elapsed_time": 15.684262
+          },
+          {
+            "elapsed_time": 15.295277
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 18.763993
+          },
+          {
+            "elapsed_time": 18.533519
+          },
+          {
+            "elapsed_time": 19.149611
+          },
+          {
+            "elapsed_time": 18.507192
+          },
+          {
+            "elapsed_time": 15.391142
+          }
+        ]
+      }
+    ],
+    "10": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 2.592163
+          },
+          {
+            "elapsed_time": 2.608653
+          },
+          {
+            "elapsed_time": 2.796621
+          },
+          {
+            "elapsed_time": 2.787385
+          },
+          {
+            "elapsed_time": 2.654151
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 3.235607
+          },
+          {
+            "elapsed_time": 3.218006
+          },
+          {
+            "elapsed_time": 3.22485
+          },
+          {
+            "elapsed_time": 3.210162
+          },
+          {
+            "elapsed_time": 3.218035
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 4.183301
+          },
+          {
+            "elapsed_time": 4.265214
+          },
+          {
+            "elapsed_time": 4.223324
+          },
+          {
+            "elapsed_time": 4.271903
+          },
+          {
+            "elapsed_time": 4.062873
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 5.28445
+          },
+          {
+            "elapsed_time": 5.042451
+          },
+          {
+            "elapsed_time": 4.860071
+          },
+          {
+            "elapsed_time": 4.752689
+          },
+          {
+            "elapsed_time": 4.774177
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 5.847822
+          },
+          {
+            "elapsed_time": 5.631758
+          },
+          {
+            "elapsed_time": 6.021808
+          },
+          {
+            "elapsed_time": 6.02812
+          },
+          {
+            "elapsed_time": 5.667354
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 7.448479
+          },
+          {
+            "elapsed_time": 7.671377
+          },
+          {
+            "elapsed_time": 7.45923
+          },
+          {
+            "elapsed_time": 7.664635
+          },
+          {
+            "elapsed_time": 7.253965
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 9.498544
+          },
+          {
+            "elapsed_time": 9.677375
+          },
+          {
+            "elapsed_time": 9.223414
+          },
+          {
+            "elapsed_time": 9.039735
+          },
+          {
+            "elapsed_time": 8.630645
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 12.534533
+          },
+          {
+            "elapsed_time": 12.523593
+          },
+          {
+            "elapsed_time": 12.943794
+          },
+          {
+            "elapsed_time": 12.441707
+          },
+          {
+            "elapsed_time": 12.342907
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 15.845625
+          },
+          {
+            "elapsed_time": 13.607442
+          },
+          {
+            "elapsed_time": 14.299853
+          },
+          {
+            "elapsed_time": 15.783423
+          },
+          {
+            "elapsed_time": 15.525446
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 19.764222
+          },
+          {
+            "elapsed_time": 18.997852
+          },
+          {
+            "elapsed_time": 19.36913
+          },
+          {
+            "elapsed_time": 19.620476
+          },
+          {
+            "elapsed_time": 18.884416
+          }
+        ]
+      }
+    ],
+    "12": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 2.83198
+          },
+          {
+            "elapsed_time": 2.860864
+          },
+          {
+            "elapsed_time": 2.854523
+          },
+          {
+            "elapsed_time": 2.779099
+          },
+          {
+            "elapsed_time": 2.814295
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 3.653979
+          },
+          {
+            "elapsed_time": 3.39391
+          },
+          {
+            "elapsed_time": 3.435659
+          },
+          {
+            "elapsed_time": 3.26088
+          },
+          {
+            "elapsed_time": 3.277546
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 4.243968
+          },
+          {
+            "elapsed_time": 4.321626
+          },
+          {
+            "elapsed_time": 4.275155
+          },
+          {
+            "elapsed_time": 4.317993
+          },
+          {
+            "elapsed_time": 4.326914
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 5.095363
+          },
+          {
+            "elapsed_time": 4.848834
+          },
+          {
+            "elapsed_time": 5.053817
+          },
+          {
+            "elapsed_time": 5.08058
+          },
+          {
+            "elapsed_time": 5.310666
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 5.642554
+          },
+          {
+            "elapsed_time": 5.868799
+          },
+          {
+            "elapsed_time": 6.133446
+          },
+          {
+            "elapsed_time": 6.053569
+          },
+          {
+            "elapsed_time": 6.195649
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 7.84563
+          },
+          {
+            "elapsed_time": 6.909899
+          },
+          {
+            "elapsed_time": 7.711135
+          },
+          {
+            "elapsed_time": 7.257494
+          },
+          {
+            "elapsed_time": 6.709963
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 9.316067
+          },
+          {
+            "elapsed_time": 9.051358
+          },
+          {
+            "elapsed_time": 9.343958
+          },
+          {
+            "elapsed_time": 9.291788
+          },
+          {
+            "elapsed_time": 9.291599
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 11.421629
+          },
+          {
+            "elapsed_time": 12.750228
+          },
+          {
+            "elapsed_time": 13.130744
+          },
+          {
+            "elapsed_time": 12.740946
+          },
+          {
+            "elapsed_time": 12.682007
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 15.441998
+          },
+          {
+            "elapsed_time": 15.761773
+          },
+          {
+            "elapsed_time": 15.912924
+          },
+          {
+            "elapsed_time": 16.200546
+          },
+          {
+            "elapsed_time": 15.806497
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 19.522685
+          },
+          {
+            "elapsed_time": 19.19681
+          },
+          {
+            "elapsed_time": 18.986744
+          },
+          {
+            "elapsed_time": 19.815765
+          },
+          {
+            "elapsed_time": 19.326871
+          }
+        ]
+      }
+    ],
+    "14": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 2.844028
+          },
+          {
+            "elapsed_time": 2.895272
+          },
+          {
+            "elapsed_time": 2.897437
+          },
+          {
+            "elapsed_time": 2.908933
+          },
+          {
+            "elapsed_time": 2.915598
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 3.652841
+          },
+          {
+            "elapsed_time": 3.508922
+          },
+          {
+            "elapsed_time": 3.517616
+          },
+          {
+            "elapsed_time": 3.536957
+          },
+          {
+            "elapsed_time": 3.53435
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 4.516336
+          },
+          {
+            "elapsed_time": 4.309509
+          },
+          {
+            "elapsed_time": 4.327413
+          },
+          {
+            "elapsed_time": 4.06479
+          },
+          {
+            "elapsed_time": 4.448991
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 5.302108
+          },
+          {
+            "elapsed_time": 5.399265
+          },
+          {
+            "elapsed_time": 5.089576
+          },
+          {
+            "elapsed_time": 5.332399
+          },
+          {
+            "elapsed_time": 5.506177
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 6.199592
+          },
+          {
+            "elapsed_time": 5.861401
+          },
+          {
+            "elapsed_time": 6.365981
+          },
+          {
+            "elapsed_time": 6.159007
+          },
+          {
+            "elapsed_time": 6.048733
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 7.537092
+          },
+          {
+            "elapsed_time": 7.719272
+          },
+          {
+            "elapsed_time": 7.349888
+          },
+          {
+            "elapsed_time": 7.573907
+          },
+          {
+            "elapsed_time": 7.295276
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 9.616279
+          },
+          {
+            "elapsed_time": 9.08048
+          },
+          {
+            "elapsed_time": 9.566527
+          },
+          {
+            "elapsed_time": 8.747682
+          },
+          {
+            "elapsed_time": 9.460569
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 13.165705
+          },
+          {
+            "elapsed_time": 13.274054
+          },
+          {
+            "elapsed_time": 11.214417
+          },
+          {
+            "elapsed_time": 12.629555
+          },
+          {
+            "elapsed_time": 12.360658
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 14.038969
+          },
+          {
+            "elapsed_time": 15.73198
+          },
+          {
+            "elapsed_time": 16.35154
+          },
+          {
+            "elapsed_time": 16.265823
+          },
+          {
+            "elapsed_time": 16.372187
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 20.217187
+          },
+          {
+            "elapsed_time": 16.65259
+          },
+          {
+            "elapsed_time": 19.45244
+          },
+          {
+            "elapsed_time": 19.944865
+          },
+          {
+            "elapsed_time": 19.820219
+          }
+        ]
+      }
+    ],
+    "16": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 3.065318
+          },
+          {
+            "elapsed_time": 3.013792
+          },
+          {
+            "elapsed_time": 3.406873
+          },
+          {
+            "elapsed_time": 3.16577
+          },
+          {
+            "elapsed_time": 2.973816
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 3.563924
+          },
+          {
+            "elapsed_time": 3.675049
+          },
+          {
+            "elapsed_time": 3.634715
+          },
+          {
+            "elapsed_time": 3.751604
+          },
+          {
+            "elapsed_time": 3.709764
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 4.361887
+          },
+          {
+            "elapsed_time": 4.601798
+          },
+          {
+            "elapsed_time": 4.420966
+          },
+          {
+            "elapsed_time": 4.614132
+          },
+          {
+            "elapsed_time": 4.601084
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 5.802382
+          },
+          {
+            "elapsed_time": 5.547146
+          },
+          {
+            "elapsed_time": 5.589576
+          },
+          {
+            "elapsed_time": 5.391561
+          },
+          {
+            "elapsed_time": 5.468209
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 6.195283
+          },
+          {
+            "elapsed_time": 6.199613
+          },
+          {
+            "elapsed_time": 5.873603
+          },
+          {
+            "elapsed_time": 6.396073
+          },
+          {
+            "elapsed_time": 6.302021
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 7.096554
+          },
+          {
+            "elapsed_time": 8.071968
+          },
+          {
+            "elapsed_time": 7.988793
+          },
+          {
+            "elapsed_time": 8.190577
+          },
+          {
+            "elapsed_time": 7.964309
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 9.886205
+          },
+          {
+            "elapsed_time": 9.642052
+          },
+          {
+            "elapsed_time": 9.804541
+          },
+          {
+            "elapsed_time": 9.683888
+          },
+          {
+            "elapsed_time": 9.688913
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 12.983015
+          },
+          {
+            "elapsed_time": 12.632132
+          },
+          {
+            "elapsed_time": 12.988984
+          },
+          {
+            "elapsed_time": 13.266194
+          },
+          {
+            "elapsed_time": 13.024154
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 16.698396
+          },
+          {
+            "elapsed_time": 15.081093
+          },
+          {
+            "elapsed_time": 16.431842
+          },
+          {
+            "elapsed_time": 16.609288
+          },
+          {
+            "elapsed_time": 16.227566
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 20.365186
+          },
+          {
+            "elapsed_time": 20.695673
+          },
+          {
+            "elapsed_time": 20.06524
+          },
+          {
+            "elapsed_time": 20.427917
+          },
+          {
+            "elapsed_time": 20.100418
+          }
+        ]
+      }
+    ],
+    "18": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 3.261635
+          },
+          {
+            "elapsed_time": 3.172433
+          },
+          {
+            "elapsed_time": 3.188652
+          },
+          {
+            "elapsed_time": 3.369088
+          },
+          {
+            "elapsed_time": 3.168801
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 4.150282
+          },
+          {
+            "elapsed_time": 3.838234
+          },
+          {
+            "elapsed_time": 3.954272
+          },
+          {
+            "elapsed_time": 3.811075
+          },
+          {
+            "elapsed_time": 3.939728
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 4.868051
+          },
+          {
+            "elapsed_time": 4.998916
+          },
+          {
+            "elapsed_time": 4.582892
+          },
+          {
+            "elapsed_time": 4.808774
+          },
+          {
+            "elapsed_time": 4.806897
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 5.576525
+          },
+          {
+            "elapsed_time": 5.580873
+          },
+          {
+            "elapsed_time": 5.373226
+          },
+          {
+            "elapsed_time": 6.010062
+          },
+          {
+            "elapsed_time": 5.738661
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 7.233665
+          },
+          {
+            "elapsed_time": 6.623322
+          },
+          {
+            "elapsed_time": 6.690575
+          },
+          {
+            "elapsed_time": 7.054954
+          },
+          {
+            "elapsed_time": 6.716016
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 8.263167
+          },
+          {
+            "elapsed_time": 8.247606
+          },
+          {
+            "elapsed_time": 8.382991
+          },
+          {
+            "elapsed_time": 7.759413
+          },
+          {
+            "elapsed_time": 8.324058
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 9.962995
+          },
+          {
+            "elapsed_time": 10.466316
+          },
+          {
+            "elapsed_time": 8.327081
+          },
+          {
+            "elapsed_time": 10.251556
+          },
+          {
+            "elapsed_time": 10.103292
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 13.563532
+          },
+          {
+            "elapsed_time": 13.541601
+          },
+          {
+            "elapsed_time": 13.272788
+          },
+          {
+            "elapsed_time": 12.344724
+          },
+          {
+            "elapsed_time": 13.513023
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 16.558903
+          },
+          {
+            "elapsed_time": 17.162413
+          },
+          {
+            "elapsed_time": 16.537075
+          },
+          {
+            "elapsed_time": 17.116726
+          },
+          {
+            "elapsed_time": 17.013056
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 20.914308
+          },
+          {
+            "elapsed_time": 20.38092
+          },
+          {
+            "elapsed_time": 20.715364
+          },
+          {
+            "elapsed_time": 20.766548
+          },
+          {
+            "elapsed_time": 20.106021
+          }
+        ]
+      }
+    ],
+    "20": [
+      {
+        "iterations": 1000,
+        "epochs": [
+          {
+            "elapsed_time": 3.477406
+          },
+          {
+            "elapsed_time": 3.337746
+          },
+          {
+            "elapsed_time": 3.438473
+          },
+          {
+            "elapsed_time": 3.476117
+          },
+          {
+            "elapsed_time": 3.450791
+          }
+        ]
+      },
+      {
+        "iterations": 2500,
+        "epochs": [
+          {
+            "elapsed_time": 4.244589
+          },
+          {
+            "elapsed_time": 4.095844
+          },
+          {
+            "elapsed_time": 4.117296
+          },
+          {
+            "elapsed_time": 3.924745
+          },
+          {
+            "elapsed_time": 4.087419
+          }
+        ]
+      },
+      {
+        "iterations": 5000,
+        "epochs": [
+          {
+            "elapsed_time": 5.081019
+          },
+          {
+            "elapsed_time": 5.215224
+          },
+          {
+            "elapsed_time": 5.095947
+          },
+          {
+            "elapsed_time": 4.86773
+          },
+          {
+            "elapsed_time": 5.163201
+          }
+        ]
+      },
+      {
+        "iterations": 7500,
+        "epochs": [
+          {
+            "elapsed_time": 5.920044
+          },
+          {
+            "elapsed_time": 5.827045
+          },
+          {
+            "elapsed_time": 6.162963
+          },
+          {
+            "elapsed_time": 5.918389
+          },
+          {
+            "elapsed_time": 5.905126
+          }
+        ]
+      },
+      {
+        "iterations": 10000,
+        "epochs": [
+          {
+            "elapsed_time": 6.354553
+          },
+          {
+            "elapsed_time": 6.6566
+          },
+          {
+            "elapsed_time": 6.559362
+          },
+          {
+            "elapsed_time": 6.835414
+          },
+          {
+            "elapsed_time": 7.031218
+          }
+        ]
+      },
+      {
+        "iterations": 15000,
+        "epochs": [
+          {
+            "elapsed_time": 8.771454
+          },
+          {
+            "elapsed_time": 8.266688
+          },
+          {
+            "elapsed_time": 8.092933
+          },
+          {
+            "elapsed_time": 8.436024
+          },
+          {
+            "elapsed_time": 8.047292
+          }
+        ]
+      },
+      {
+        "iterations": 20000,
+        "epochs": [
+          {
+            "elapsed_time": 9.747626
+          },
+          {
+            "elapsed_time": 10.393331
+          },
+          {
+            "elapsed_time": 10.379941
+          },
+          {
+            "elapsed_time": 10.359324
+          },
+          {
+            "elapsed_time": 10.248618
+          }
+        ]
+      },
+      {
+        "iterations": 30000,
+        "epochs": [
+          {
+            "elapsed_time": 13.866019
+          },
+          {
+            "elapsed_time": 14.30553
+          },
+          {
+            "elapsed_time": 13.661009
+          },
+          {
+            "elapsed_time": 13.270038
+          },
+          {
+            "elapsed_time": 13.807794
+          }
+        ]
+      },
+      {
+        "iterations": 40000,
+        "epochs": [
+          {
+            "elapsed_time": 17.567604
+          },
+          {
+            "elapsed_time": 17.518565
+          },
+          {
+            "elapsed_time": 17.641984
+          },
+          {
+            "elapsed_time": 17.206058
+          },
+          {
+            "elapsed_time": 17.333993
+          }
+        ]
+      },
+      {
+        "iterations": 50000,
+        "epochs": [
+          {
+            "elapsed_time": 21.210705
+          },
+          {
+            "elapsed_time": 20.582022
+          },
+          {
+            "elapsed_time": 21.194133
+          },
+          {
+            "elapsed_time": 21.704689
+          },
+          {
+            "elapsed_time": 20.680919
+          }
+        ]
+      }
+    ]
+  }
+}

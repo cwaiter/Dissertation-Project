@@ -31,7 +31,7 @@ def main():
         plt.figure(figsize=(8, 6))
         sns.heatmap(
             heatmap_data,
-            cmap="YlOrRd",
+            cmap="RdYlGn_r",
             annot=True,
             fmt=".2f"
         )
