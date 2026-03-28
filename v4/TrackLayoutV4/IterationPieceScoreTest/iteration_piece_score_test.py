@@ -6,18 +6,6 @@ from Classes.MCTS import MCTS
 from Classes.MCTSNode import MCTSNode
 from track_layout_utilities import CURVE, JUNCTION, STRAIGHT
 
-
-twenty_two_pieces = pieces = 10 * [STRAIGHT] + 10 * [CURVE] + 2 * [JUNCTION]
-
-eighteen_pieces = pieces = 8 * [STRAIGHT] + 8 * [CURVE] + 2 * [JUNCTION]
-
-fourteen_pieces = pieces = 6 * [STRAIGHT] + 6 * [CURVE] + 2 * [JUNCTION]
-
-ten_pieces = pieces = 4 * [STRAIGHT] + 4 * [CURVE] + 2 * [JUNCTION]
-
-piece_sets = [twenty_two_pieces, eighteen_pieces, fourteen_pieces, ten_pieces]
-iterations = [1000, 3000, 5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000]
-
 MCTS_C_MAX = 15
 MCTS_C_MIN = 0.05
 MCTS_TRACK_MULTIPLIER = 15
@@ -54,9 +42,8 @@ def write_results(
         json.dump(data, file, indent=2)
 
 
-def iteration_piece_score_test(runs_per_config: int = 5) -> str:
-    timestamp = datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
-    filename = f"IterationPieceScoreTest/Results/IterationPieceScore-{timestamp}.json"
+def iteration_piece_score_test(piece_sets: list[list[str]], iterations: list[int], name: str, runs_per_config: int = 5) -> str:
+    filename = f"IterationPieceScoreTest/Results/{name}.json"
     results: list[dict] = []
     total_configs = len(piece_sets) * len(iterations)
     completed_configs = 0
@@ -100,5 +87,26 @@ def iteration_piece_score_test(runs_per_config: int = 5) -> str:
 
 
 if __name__ == "__main__":
-    output_file = iteration_piece_score_test(runs_per_config=5)
-    print(f"Wrote score benchmark results to: {output_file}")
+    # twenty_pieces = 10 * [STRAIGHT] + 10 * [CURVE]
+
+    # sixteen_pieces = 8 * [STRAIGHT] + 8 * [CURVE]
+
+    # twelve_pieces = 6 * [STRAIGHT] + 6 * [CURVE] 
+
+    # piece_sets = [twenty_pieces, sixteen_pieces, twelve_pieces]
+
+    # iterations = [1600, 3200, 4800, 6400, 8000, 9600, 11200, 12800, 14400, 16000]
+
+    # output_file = iteration_piece_score_test(piece_sets, iterations, "no-junctions", runs_per_config=10)
+
+    twenty_pieces = 8 * [STRAIGHT] + 8 * [CURVE] + 4 * [JUNCTION]
+
+    sixteen_pieces = 6 * [STRAIGHT] + 6 * [CURVE] + 4 * [JUNCTION]
+
+    twelve_pieces = 4 * [STRAIGHT] + 4 * [CURVE]  + 4 * [JUNCTION]
+
+    piece_sets = [twenty_pieces, sixteen_pieces, twelve_pieces]
+
+    iterations = [1000, 2500, 5000, 7500, 10000, 15000, 20000, 30000, 40000, 50000]
+
+    output_file = iteration_piece_score_test(piece_sets, iterations, "with-junctions", runs_per_config=10)

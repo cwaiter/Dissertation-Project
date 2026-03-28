@@ -6,71 +6,19 @@ from track_layout_utilities import STRAIGHT, CURVE, JUNCTION
 
 # run track generator for x amount of times, collect results and output them to a file
 
-twenty_pieces = [
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    CURVE,
-    CURVE,
-    CURVE,
-    CURVE,
-    CURVE,
-    CURVE,
-    CURVE,
-    CURVE,
-    JUNCTION,
-    JUNCTION,
-    JUNCTION,
-    JUNCTION,
-]
+MCTS_C_MAX = 15
+MCTS_C_MIN = 0.05
+MCTS_TRACK_MULTIPLIER = 15
+MCTS_BRANCH_MULTIPLIER = 5
+MCTS_LOOP_MULTIPLIER = 80
+MCTS_PARTIAL_JUNCTION_PENALTY = 10
+MCTS_MAX_CHILDREN_PER_NODE = None
 
-fifteen_pieces = [
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    CURVE,
-    CURVE,
-    CURVE,
-    CURVE,
-    CURVE,
-    CURVE,
-    JUNCTION,
-    JUNCTION,
-    JUNCTION,
-]
+twenty_pieces = 8 * [STRAIGHT] + 8 * [CURVE] + 4 * [JUNCTION]
 
-ten_pieces = [
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    STRAIGHT,
-    CURVE,
-    CURVE,
-    CURVE,
-    CURVE,
-    JUNCTION,
-    JUNCTION,
-]
+pieces = [twenty_pieces]
 
-five_pieces = [
-    STRAIGHT,
-    STRAIGHT,
-    CURVE,
-    CURVE,
-    JUNCTION,
-]
-
-pieces = [twenty_pieces, fifteen_pieces, ten_pieces, five_pieces]
-
-iterations = [5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000]
+iterations = [1000, 2500, 5000, 7500, 10000, 15000, 20000, 30000, 40000, 50000]
 
 number_of_workers = [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
 
@@ -120,7 +68,17 @@ def timing_test(pieces, epochs=10):
     for num_workers in number_of_workers:
         for iteration_num in iterations: 
             for _ in range(epochs):
-                MCTS.build_values(pieces, num_of_simulation_workers=num_workers)
+                MCTS.build_values(
+                    pieces,
+                    c_max=MCTS_C_MAX,
+                    c_min=MCTS_C_MIN,
+                    track_multiplier=MCTS_TRACK_MULTIPLIER,
+                    branch_multiplier=MCTS_BRANCH_MULTIPLIER,
+                    loop_multiplier=MCTS_LOOP_MULTIPLIER,
+                    partial_junction_penalty=MCTS_PARTIAL_JUNCTION_PENALTY,
+                    max_children_per_node=MCTS_MAX_CHILDREN_PER_NODE,
+                    num_of_simulation_workers=num_workers,
+                )                
                 start_time = datetime.datetime.now()
                 MCTS.search(iteration_num)
                 end_time = datetime.datetime.now()

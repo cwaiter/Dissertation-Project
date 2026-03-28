@@ -96,6 +96,8 @@ def generate_box_plots(json_file_path: str, output_directory: str) -> None:
             jitter=0.15,
             ax=ax,
         )
+        ax.axhline(y=40, color="#c0392b", linestyle=":", linewidth=1.5)
+        ax.axhline(y=80, color="#1e8449", linestyle=":", linewidth=1.5)
         ax.set_ylim(0, 105)
         ax.set_ylabel(f"Score ({int(piece_count)} pieces)")
         if row_idx < n_rows - 1:
@@ -103,8 +105,7 @@ def generate_box_plots(json_file_path: str, output_directory: str) -> None:
 
     axes[-1][0].set_xlabel("MCTS Iterations")
     fig.suptitle(
-        "Score Distribution Per Iteration by Piece Count\n"
-        "(consistent center with occasional low-score outliers)",
+        "Score Distribution Per Iteration by Piece Count",
         y=1.02,
     )
     plt.tight_layout()
@@ -124,6 +125,7 @@ def generate_summary_report(json_file_path: str, output_directory: str) -> None:
     input_basename = os.path.basename(json_file_path)
     root_name = os.path.splitext(input_basename)[0]
     bad_threshold = 40.0
+    good_threshold = 80.0
 
     piece_counts = sorted(run_df["number_of_pieces"].dropna().unique())
 
@@ -131,30 +133,56 @@ def generate_summary_report(json_file_path: str, output_directory: str) -> None:
     with open(txt_output, "w") as report_file:
         report_file.write("Score Summary Report\n")
         report_file.write("=" * 70 + "\n")
-        report_file.write(f"Source file: {json_file_path}\n")
         report_file.write(f"Bad-track threshold: score < {bad_threshold:.1f}\n\n")
-
+        report_file.write(f"Good-run threshold: score >= {good_threshold:.1f}\n")
+        report_file.write(
+            f"Middling range: {bad_threshold:.1f} <= score < {good_threshold:.1f}\n\n"
+        )
         for piece_count in piece_counts:
-            piece_df : pd.DataFrame = run_df[run_df["number_of_pieces"] == piece_count]
+            piece_df: pd.DataFrame = run_df[run_df["number_of_pieces"] == piece_count].copy()
+            piece_df["is_bad"] = piece_df["score"] < bad_threshold
+            piece_df["is_good"] = piece_df["score"] >= good_threshold
+            piece_df["is_middling"] = (~piece_df["is_bad"]) & (~piece_df["is_good"])
 
             grouped = (
-                piece_df.groupby("iterations")["score"]
-                .agg(["count", "mean", "std", "min", "max", "median"])
+                piece_df.groupby("iterations")
+                .agg(
+                    runs=("score", "count"),
+                    mean=("score", "mean"),
+                    std_dev=("score", "std"),
+                    min=("score", "min"),
+                    max=("score", "max"),
+                    median=("score", "median"),
+                    bad_count=("is_bad", "sum"),
+                    middling_count=("is_middling", "sum"),
+                    good_count=("is_good", "sum"),
+                )
                 .reset_index()
-                .rename(columns={"count": "runs", "std": "std_dev"})
                 .sort_values("iterations")
             )
+            grouped["std_dev"] = grouped["std_dev"].fillna(0)
 
-            bad_runs = (piece_df["score"] < bad_threshold).sum()
-            bad_rate = (piece_df["score"] < bad_threshold).mean() * 100
+            bad_runs = int(piece_df["is_bad"].sum())
+            middling_runs = int(piece_df["is_middling"].sum())
+            good_runs = int(piece_df["is_good"].sum())
+
+            bad_rate = piece_df["is_bad"].mean() * 100
+            middling_rate = piece_df["is_middling"].mean() * 100
+            good_rate = piece_df["is_good"].mean() * 100
+
             piece_mean = piece_df["score"].mean()
             piece_std = piece_df["score"].std()
+            total_runs = len(piece_df)
 
             report_file.write(f"\n{int(piece_count)} Pieces\n")
             report_file.write("-" * 70 + "\n")
             report_file.write(f"Mean score: {piece_mean:.2f}\n")
             report_file.write(f"Standard deviation: {piece_std:.2f}\n")
-            report_file.write(f"Bad-track rate: {bad_rate:.2f}% ({int(bad_runs)} out of {len(piece_df)} runs)\n\n")
+            report_file.write(f"Bad-track rate: {bad_rate:.2f}% ({bad_runs} out of {total_runs} runs)\n")
+            report_file.write(
+                f"Middling rate: {middling_rate:.2f}% ({middling_runs} out of {total_runs} runs)\n"
+            )
+            report_file.write(f"Good-run rate: {good_rate:.2f}% ({good_runs} out of {total_runs} runs)\n\n")
 
             report_file.write("Per-Iteration Details:\n")
             for _, row in grouped.iterrows():
@@ -165,6 +193,9 @@ def generate_summary_report(json_file_path: str, output_directory: str) -> None:
                 min_val = row["min"]
                 max_val = row["max"]
                 median = row["median"]
+                bad_count = int(row["bad_count"])
+                middling_count = int(row["middling_count"])
+                good_count = int(row["good_count"])
                 report_file.write(
                     f"  Iterations: {iterations:5d} | "
                     f"Runs: {runs} | "
@@ -172,7 +203,10 @@ def generate_summary_report(json_file_path: str, output_directory: str) -> None:
                     f"Std: {std:6.2f} | "
                     f"Min: {min_val:6.2f} | "
                     f"Max: {max_val:6.2f} | "
-                    f"Median: {median:6.2f}\n"
+                    f"Median: {median:6.2f} | "
+                    f"Bad: {bad_count} | "
+                    f"Middling: {middling_count} | "
+                    f"Good: {good_count}\n"
                 )
 
 

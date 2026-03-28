@@ -2,9 +2,9 @@ iterations: 30000
 profiler_file_name: null
 dot_file_name: null
 pieces:
-    straights: 10
-    curves: 10
-    junctions: 0
+    straights: 4
+    curves: 4
+    junctions: 4
 MCTS_values:
     c_max: 15
     c_min: 0.05

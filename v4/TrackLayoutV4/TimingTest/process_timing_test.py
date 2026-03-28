@@ -40,7 +40,7 @@ def main():
         plt.ylabel("Number Of Workers")
         plt.title(f"Average Search Time (Seconds) For {number_of_pieces} Track Pieces")
         plt.tight_layout()
-        plt.savefig(os.path.join(json_results_base_path, f"heatmap-{number_of_pieces}-pieces.pdf"), bbox_inches="tight")
+        plt.savefig(os.path.join(json_results_base_path, f"heatmap-{os.path.splitext(result_file)[0]}.pdf"), bbox_inches="tight")
         plt.close()
 
 def parseFile(filename) -> tuple[int, list[dict]]:
