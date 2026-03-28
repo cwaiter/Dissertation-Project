@@ -55,6 +55,19 @@
                 "PYTHONPATH": "${workspaceFolder}"
             },
             "preLaunchTask": "Install dependencies"
+        },
+        {
+            "name": "Python: Run available pieces test",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "AvailablePiecesTest.available_pieces_test",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "preLaunchTask": "Install dependencies"
         }
     ]
 }   
