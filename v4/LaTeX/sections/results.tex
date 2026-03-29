@@ -13,10 +13,9 @@ generated using different configurations in order to observe how the generator p
 
 \subsubsection{Timing Evaluation}
 
-Figure~\ref{fig:timing} shows the effect of increasing the number of parallel workers on generator speed. Performance improves as the number of workers increases, demonstrating the 
-effectiveness of parallelisation. However, the rate of improvement diminishes beyond a certain point, and even starts to degrade, suggesting the presence of overheads such as 
-inter-process communication and scheduling. This indicates that there is an optimal number of workers for a given problem size, beyond which additional parallelism provides limited
-benefit, and then actively worsens performance. For reference, these results were gathered on a 16 logical processor CPU. 
+In this subsection, the term performance is used to refer exclusively to computational speed.
+
+Figure~\ref{fig:timing} shows the effect of increasing the number of parallel workers on generator speed. Each value in Figure~\ref{fig:timing} is the average over five separate runs of the generator with the pair of values. This was done ensure random variance did not impact the results. For reference, these results were gathered on a 16 logical processor CPU.
 
 \begin{figure}[H]
     \centering
@@ -25,77 +24,178 @@ benefit, and then actively worsens performance. For reference, these results wer
     \label{fig:timing}
 \end{figure}
 
-\subsubsection{Generated Track Layouts}
+Performance improves as the number of workers increases, demonstrating the effectiveness of parallelisation. However, the rate of improvement diminishes beyond a certain point, and
+even starts to degrade, suggesting the presence of overheads such as inter-process communication and scheduling. This indicates that there is an optimal number of workers for a given
+problem size, beyond which additional parallelism provides limited benefit, and then actively worsens performance.
 
-Figures~\ref{fig:tracks-a} through~\ref{fig:tracks-d} demonstrate that the generator can produce valid layouts from the multiple input configurations. All of these layouts are
-complete and contain closed loops, indicating that the constraints of the problem are satisfied. Additionally, the structural differences between the layouts suggest that the MCTS 
-algorithm effectively explores the search space rather than converging prematurely on a single solution.
+\subsubsection{Consistency of Generated Track Layouts}
+
+In this and all subsequent subsections of Section~\ref{results}, the term performance is used to denote the quality and consistency of the generated tracks.
+
+Figures~\ref{fig:distribution-no-junctions} and \ref{fig:distribution-with-junctions} illustrate the consistency of the track generator across multiple runs and configurations. The
+green line at 80 marks the threshold for high-quality tracks, while the red line at 40 indicates the threshold for poor-quality tracks. Each iteration sample was repeated ten times to
+ensure that the box plots accurately capture the variability and reliability of the generator.
+
+For layouts without junctions (Figure~\ref{fig:distribution-no-junctions}), we observe that smaller configurations (12 and 16 pieces) quickly converge to high-quality tracks after a
+modest number of iterations. Specifically, the 12-piece layout reaches a near-perfect mean score of 100 by 4800 iterations, with zero variance, indicating extremely consistent
+generation. Similarly, the 16-piece layout achieves perfect scores by 3200 iterations, demonstrating that the generator reliably produces optimal layouts as the iteration count
+increases. Even in early iterations, the proportion of bad tracks is minimal (less than 10\%), and there are no middling tracks, emphasizing that the generator rarely produces
+low-quality outputs for these configurations.
+
+Larger layouts (20 pieces) exhibit more variability in early iterations, as reflected in the wider interquartile ranges and higher standard deviations. Early runs (1600-9600
+iterations) show a mixture of bad and good runs, with bad-track rates reaching up to 33\%. However, after approximately 11200 iterations, the generator consistently produces
+high-quality tracks, and the median scores reach 100, illustrating that iteration count plays a key role in stabilizing performance for larger layouts.
+
+When junctions are included (Figure~\ref{fig:distribution-with-junctions}), the overall variability increases across all layout sizes. For smaller layouts (12 and 16 pieces), median
+scores remain in the middling range for the majority of iterations, though the generator still produces occasional good runs even at early iteration counts. The 20-piece layouts
+display the greatest variability, with a notable presence of bad and middling tracks in early iterations. However, with increasing iterations (beyond 30000), the generator gradually
+converges to higher-quality outputs, with good-run rates improving significantly.
+
+Overall, these results demonstrate that the track generator is capable of producing highly consistent layouts, particularly for smaller configurations or after sufficient iterations. The inclusion of junctions increases variability, but high-quality outputs remain achievable with adequate sampling, highlighting both the reliability and scalability of the generator.
 
 \begin{figure}[H]
     \centering
-    \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{figs/distribution-no-junctions.pdf}
+    \caption{Consistency of generator without including junctions.}
+    \label{fig:distribution-no-junctions}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/distribution-with-junctions.pdf}
+    \caption{Consistency of generator including junctions.}
+    \label{fig:distribution-with-junctions}
+\end{figure}
+
+While the score of produced tracks is consistent, the layout produced may not be. In smaller piece sets without junctions, the number of valid solutions can be very limited. 
+This means that the generator produces consistent layouts, as seen in Figure~\ref{fig:small-tracks-no-junctions}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.32\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{figs/10-Straights-10-Curves-1.png}
-        \caption{10 straight and 10 curved pieces.}
-        \label{fig:tracks-a}
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-1.png}
+        \caption{Run 1.}
+        \label{fig:small-track-no-junctions-1}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}[b]{0.32\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{figs/24-Curves-Cross.png}
-        \caption{24 curved pieces.}
-        \label{fig:tracks-b}
-    \end{subfigure}
-
-    \vspace{0.5em}
-
-    \begin{subfigure}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{figs/4-Curves-6-Straights.png}
-        \caption{6 straight and 4 curves pieces.}
-        \label{fig:tracks-c}
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-2.png}
+        \caption{Run 2.}
+        \label{fig:small-track-no-junctions-2}
     \end{subfigure}
     \hfill
-    \begin{subfigure}{0.48\textwidth}
+    \begin{subfigure}[b]{0.32\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{figs/4-Straights-7-Curves-2-Junc.png}
-        \caption{4 straight, 7 curves, and 2 junction pieces.}
-        \label{fig:tracks-d}
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-3.png}
+        \caption{Run 3.}
+        \label{fig:small-track-no-junctions-3}
     \end{subfigure}
-
-    \caption{Example layouts generated.}
-    \label{fig:tracks}
+    \caption{Examples of tracks produced on consecutive runs with 4 curves and 2 straights.}
+    \label{fig:small-tracks-no-junctions}
 \end{figure}
 
-\subsubsection{Search Tree Evaluation}
-
-The GraphViz visualisations provide insight into how the MCTS algorithm explores the search space. Figure~\ref{fig:smalltree} shows a relatively balanced tree, indicating that 
-multiple branches are explored during early iterations. In contrast, Figure~\ref{fig:largetree} demonstrates deeper, more selective exploration, where certain branches are 
-prioritised based on their estimated value. This behaviour is consistent with the exploration-exploitation trade-off inherent in MCTS.
+However in larger sets of pieces, still without junctions, the produced layouts can be more varied, as seen in Figure~\ref{fig:large-tracks-no-junctions}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figs/4-Curves.pdf}
-    \caption{Small example search tree generated by GraphViz.}
-    \label{fig:smalltree}
+    \begin{subfigure}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-1.png}
+        \caption{Run 1.}
+        \label{fig:large-track-no-junctions-1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-2.png}
+        \caption{Run 2.}
+        \label{fig:large-track-no-junctions-2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-3.png}
+        \caption{Run 3.}
+        \label{fig:large-track-no-junctions-3}
+    \end{subfigure}
+    \caption{Examples of tracks produced on consecutive runs with 10 curves and 10 straights.}
+    \label{fig:large-tracks-no-junctions}
 \end{figure}
+
+When junctions are included, even small sets of available pieces can produce varied results, as seen in Figure~\ref{fig:small-tracks-junctions}. 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/10-Straights-10-Curves-1-Junction.png}
-    \caption{Figure showing a portion of a larger search tree generated by GraphViz}
-    \label{fig:largetree}
+    \begin{subfigure}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-junction-1.png}
+        \caption{Run 1.}
+        \label{fig:small-track-junctions-1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-junction-2.png}
+        \caption{Run 2.}
+        \label{fig:small-track-junctions-2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-junction-3.png}
+        \caption{Run 3.}
+        \label{fig:small-track-junctions-3}
+    \end{subfigure}
+    \caption{Examples of tracks produced on consecutive runs with 4 curves and 2 straights and 4 junctions.}
+    \label{fig:small-tracks-junctions}
 \end{figure}
 
-When optimising the performance, performance profiling was performed at each stage. These were then compared using a utility script that was developed, which allows for the comparison
-of the top functions, sorted by their cumulative time. The output of this script is seen in figure \ref{fig:profiler}. 
+Junctions also increase the variety of tracks produced with large sets of pieces, as seen in Figure~\ref{fig:large-tracks-junctions}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/profiler-comparison.png}
-    \caption{Figure showing a comparison between two performance profiling results.}
-    \label{fig:profiler}
+    \begin{subfigure}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-junction-1.png}
+        \caption{Run 1.}
+        \label{fig:large-track-junctions-1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-junction-2.png}
+        \caption{Run 2.}
+        \label{fig:large-track-junctions-2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-junction-3.png}
+        \caption{Run 3.}
+        \label{fig:large-track-junctions-3}
+    \end{subfigure}
+    \caption{Examples of tracks produced on consecutive runs with 4 curves and 2 straights and 4 junctions.}
+    \label{fig:large-tracks-junctions}
 \end{figure}
+
+All runs for Figures~\ref{fig:small-tracks-no-junctions} through \ref{fig:large-tracks-junctions} where performed using the configuration values found in Table~\ref{tab:default-config}.
+
+\subsection{Available Pieces}\label{available-pieces}
+Figure~\ref{fig:average-score-no-junctions} shows the average score for all pairs of straights and curves values from one to ten. This highlights that when only straights and curves are
+present in the available pieces, the combinations that produce valid tracks are limited. Note that due to the metric design mentioned in Section~\ref{metrics}, a score of 17.5 means
+no layout was found that connected into a continuos loop. An example of one of these tracks can be found in Figure~\ref{fig:track-with-score-of-17-5}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-no-junctions.pdf}
+    \caption{Figure showing the average scores for straights and curves only.}
+    \label{fig:average-score-no-junctions}
+\end{figure}
+
+However, Figure~\ref{fig:average-score-no-junctions} highlights the consistency of the generator. If there are valid layouts for a given set of straights and curves, the generator 
+consistently produces high quality layouts. 
 
 \subsection{Returning to the Objectives}
 
@@ -104,56 +204,7 @@ This section evaluates whether the objectives defined in the introduction were a
 \subsubsection{Objective 1: Improve the configurability of the generator.}
 
 This objective has been achieved through the addition of a config YAML file. This provides a more user friendly way of modifying the parameters, without having to make code changes.
-
-\begin{table}[H]
-    \centering
-    \begin{tabularx}{\textwidth}{|l|X|l|}
-        \hline
-        \textbf{Name} & \textbf{Explanation} & \textbf{Default Value} \\
-        \hline
-        \texttt{iterations} & Number of MCTS iterations performed during search. & 30000 \\
-        \hline
-        \texttt{profiler\_file\_name} & Filename to save the profiler results to. If null, no profiling is performed. & \texttt{null} \\
-        \hline
-        \texttt{dot\_file\_name} & Filename to save the GraphViz file to. If null, no graphs are saved. & \texttt{null} \\
-        \hline
-        \texttt{pieces.straights} & Number of straight track pieces available. & 4 \\
-        \hline
-        \texttt{pieces.curves} & Number of curved track pieces available. & 4 \\
-        \hline
-        \texttt{pieces.junctions} & Number of junction track pieces available. & 0 \\
-        \hline
-    \end{tabularx}
-    \caption{General configuration parameters for the generator.}
-    \label{tab:config-general}
-\end{table}
-
-\begin{table}[H]
-    \centering
-    \begin{tabularx}{\textwidth}{|l|X|l|}
-        \hline
-        \textbf{Name} & \textbf{Explanation} & \textbf{Default Value} \\
-        \hline
-        \texttt{c\_max} & Maximum exploration constant used at the root of the tree. & $\sqrt{2}$ \\
-        \hline
-        \texttt{c\_min} & Minimum exploration constant used at deeper levels. If null, then no C value narrowing is performed. & \texttt{null} \\
-        \hline
-        \texttt{track\_multiplier} & Weight applied to completed track length in the evaluation function. & 10 \\
-        \hline
-        \texttt{branch\_multiplier} & Weight applied to branching structures in the evaluation function. & 10 \\
-        \hline
-        \texttt{loop\_multiplier} & Weight applied to loops in the generated track. & 80 \\
-        \hline
-        \texttt{partial\_junction\_penalty} & Weight applied to partially utilised junctions. & 5 \\
-        \hline
-        \texttt{max\_children\_per\_node} & Maximum number of child nodes expanded per node. If null, no limit is applied. & \texttt{null} \\
-        \hline
-        \texttt{num\_of\_simulation\_workers} & Number of parallel workers used during simulation. & 4 \\
-        \hline
-    \end{tabularx}
-    \caption{MCTS-specific configuration parameters.}
-    \label{tab:config-mcts}
-\end{table}
+A breakdown of each tunable parameter and the corresponding default value can be found in \ref{default-config}.
 
 \subsubsection{Objective 2: Impliment parallel programming to improve the speed of the generator.}
 This objective was successfully achieved. The introduction of parallel workers resulted in a significant reduction in execution time, with improvements of up to 84\% observed 
@@ -161,8 +212,17 @@ This objective was successfully achieved. The introduction of parallel workers r
 associated with parallel execution.
 
 \subsubsection{Objective 3: Produce high-quality layouts.}
-The generator consistently produced complete and valid layouts, as shown in Figures~\ref{fig:tracks-a} and~\ref{fig:tracks-b}. The variation between outputs demonstrates effective
-exploration of the search space, while maintaining structural correctness. This indicates that the quality requirements of the project were met.
+The results indicate that the generator is capable of producing high-quality layouts under a range of conditions, although performance varies depending on the complexity of the
+configuration. In scenarios without junctions, the algorithm consistently achieved near-perfect scores, with high good-run rates and minimal occurrence of invalid or low-quality
+layouts. This demonstrates that, for simpler track configurations, the method reliably converges to optimal or near-optimal solutions. This can be seen in Figure~\ref{fig:distribution-no-junctions}.
+
+When junctions are introduced, the problem becomes significantly more challenging, as reflected by lower mean scores and a higher proportion of middling results. Despite this, the
+generator still produces valid and complete layouts, and performance improves with increased iteration counts, particularly for larger piece sets where good-run rates rise
+substantially at higher iterations. The variation observed across runs suggests effective exploration of the search space, while the overall trends indicate that the algorithm is
+capable of refining solutions over time. This can be seen in Figure~\ref{fig:distribution-with-junctions}.
+
+Taken together, these results demonstrate that the system meets the objective of producing high-quality layouts, particularly for simpler configurations, while also maintaining
+robustness and scalability as problem complexity increases.
 
 \subsubsection{Objective 4: Analyse generator performance.}
 Performance analysis was conducted using both timing measurements and profiling tools. These analyses identified key bottlenecks and guided optimisation efforts, resulting in 

@@ -17,7 +17,7 @@
 The Waterfall Methodology was chosen for this project. This involves a rigid process where each stage is started only after the proceeding stage is completed. These stages are \cite{Atlassian2025}: 
 
 \begin{description}
-    \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussion with The Supervisor was used to generate some requirements
+    \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussion with the supervisor was used to generate some requirements
     that were not able to be added to the previous version. The second method was evaluating the previous version. This was approached from a user perspective, and requirements were added where there were improvements that
     could have been made.  
 
@@ -177,16 +177,19 @@ junctions, branch points, and actions). Geometry, clipping checks, and rendering
 from being tightly coupled to drawing or display concerns.
 
 Parallelisation is incorporated at the simulation stage through worker abstractions, allowing multiple rollouts to be executed concurrently while the
-overall control flow remains deterministic from the user perspective. To enable parallelisation, the WU-UCT (Watch the Unobserved in UCT) parallelisation pattern \cite{liu2020watch}
-will be adopted. This involves adding two additional terms to the UCT algorithm: $O_{node}$ and $O_{parent}$, which represent the number of rollouts that have been started but not 
-yet finished. The paper calls these unobserved samples. Since these counts can be incremented immediately when a rollout begins, the UCT algorithm can operate as if the results of 
-in-progress simulations have already been observed. When multiple workers are already performing rollouts on a node, the addition to $O_{node}$ temporarily reduces the exploration
-pressure for that node, making it less attractive for additional workers selecting nodes to simulate. This mechanism prevents redundant exploration and enables more effective
-parallelization of rollouts. The full WU-UCT algorithm in the notation of this paper is: 
+overall control flow remains deterministic from the user perspective. To enable parallelisation, the WU-UCT (Watch the Unobserved in UCT) parallelisation pattern developed
+in Liu et al.~\cite{liu2020watch}, will be adopted. This involves adding two additional terms to the UCT algorithm: $O_{node}$ and $O_{parent}$, which represent the number of rollouts
+that have been started but not yet finished. Liu et al.~\cite{liu2020watch} calls these unobserved samples. Since these counts can be incremented immediately when a rollout begins,
+the UCT algorithm can operate as if the results of in-progress simulations have already been observed. When multiple workers are already performing rollouts on a node, the addition to
+$O_{node}$ temporarily reduces the exploration pressure for that node, making it less attractive for additional workers selecting nodes to simulate. This mechanism prevents redundant
+exploration and enables more effective parallelization of rollouts. The full WU-UCT algorithm in the notation of this report is: 
 
 \begin{equation}
 	selected_{node} = \arg\max\left(\frac{W_{node}}{n_{node}} + c \sqrt{\frac{\ln (N_{parent} + O_{parent})}{n_{node} + O_{node}}}\right)
 \end{equation}
+
+Where all variables retain their previously defined meanings from Section~\ref{selection}, with the exception of $O_{node}$ and $O_{parent}$, which represent the number of unobserved
+(in-progress) rollouts associated with the node and its parent, respectively.
 
 This improves throughput for larger searches and aligns with the non-functional requirement for reasonable runtime. The architecture was deliberately designed so that scoring
 heuristics, available piece sets, and execution parameters can be modified independently. 
@@ -208,3 +211,18 @@ Where:
 $C_{\min}$ \& $C_{\max}$ are both pre-set values from the user,\\
 $depth$ is the current node's depth in the search tree, \\
 $piece~count$ is the total number of pieces, and as result the maximum depth of the tree. 
+
+\subsection{Metrics}\label{metrics}
+The evaluation function assigns each generated track a score in the range 0-100 based on a weighted combination of structural and qualitative metrics. As in the previous
+implementation, the primary components consider (i) the proportion of available pieces used in the final layout, encouraging more complete tracks, (ii) the number of branch points,
+where fewer branches are preferred to promote coherent, well-connected layouts, and (iii) the proportion of the track that forms closed loops, rewarding designs that maximise
+continuous circuits rather than fragmented segments. These metrics are normalised and combined using configurable multipliers, allowing their relative importance to be tuned.
+
+In addition to these existing factors, this work introduces a penalty for partially utilised junctions. Junction pieces are intended to provide three valid connection points. However,
+in some generated layouts, not all connections are used, resulting in unrealistic or incomplete structures. The evaluation function detects such cases by analysing endpoint
+connectivity and subtracts a penalty proportional to the number of underutilised junctions. This encourages the generator to form fully integrated junctions and reduces the likelihood
+of structurally invalid or aesthetically poor track layouts. Together, these metrics provide a balanced assessment of completeness, connectivity, cyclic structure, and correctness.
+
+The specific weighting values were determined empirically through iterative experimentation, with adjustments made until the resulting scores aligned closely with subjective
+assessments of track quality. These values were then used as the default values for the generator, as well as all tests unless specified otherwise. A full breakdown of these values can
+be found in \ref{tab:default-config}. 

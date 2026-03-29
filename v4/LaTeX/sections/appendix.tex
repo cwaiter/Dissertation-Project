@@ -28,3 +28,422 @@
 %     \includegraphics[width=\textwidth]{figs/marking.png}
 
 % \end{figure}
+
+\subsection{Default Configuration}\label{default-config}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|l|}
+        \hline
+        \textbf{Variable} & \textbf{Explanation} & \textbf{Value} \\
+        \hline
+        \texttt{iterations} & Number of MCTS iterations performed during search. & 20000 \\
+        \hline
+        \texttt{profiler\_file\_name} & Filename to save the profiler results to. If null, no profiling is performed. & \texttt{null} \\
+        \hline
+        \texttt{dot\_file\_name} & Filename to save the GraphViz file to. If null, no graphs are saved. & \texttt{null} \\
+        \hline
+        \texttt{c\_max} & Maximum exploration constant used at the root of the tree. & 15 \\
+        \hline
+        \texttt{c\_min} & Minimum exploration constant used at deeper levels. If null, then no C value narrowing is performed. & 0.05 \\
+        \hline
+        \texttt{track\_multiplier} & Weight applied to completed track length in the evaluation function. & 15 \\
+        \hline
+        \texttt{branch\_multiplier} & Weight applied to branching structures in the evaluation function. & 5 \\
+        \hline
+        \texttt{loop\_multiplier} & Weight applied to loops in the generated track. & 80 \\
+        \hline
+        \texttt{partial\_junction\_penalty} & Weight applied to partially utilised junctions. & 10 \\
+        \hline
+        \texttt{max\_children\_per\_node} & Maximum number of child nodes expanded per node. If null, no limit is applied. & \texttt{null} \\
+        \hline
+        \texttt{num\_of\_simulation\_workers} & Number of parallel workers used during simulation. & 8 \\
+        \hline
+    \end{tabularx}
+    \caption{Default configuration values.}
+    \label{tab:default-config}
+\end{table}
+
+\subsection{Testing}
+
+\subsubsection{Consistency Box Plot}\label{consistency-plot-data}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{|X|X|X|}
+        \hline
+            \textbf{Number of pieces} & \textbf{Curves} & \textbf{Straights} \\
+        \hline
+            20 & 10 & 10 \\
+        \hline
+            16 & 8 & 8 \\
+        \hline
+            12 & 6 & 6 \\
+        \hline
+    \end{tabularx}
+    \caption{Composition of available pieces for plot without junctions.}
+    \label{tab:consistency-composition-no-junctions}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{|X|X|X|X|}
+        \hline
+            \textbf{Number of pieces} & \textbf{Curves} & \textbf{Straights} & \textbf{Junctions} \\
+        \hline
+            20 & 8 & 8 & 4 \\
+        \hline
+            16 & 6 & 6 & 4 \\
+        \hline
+            12 & 4 & 4 & 4 \\
+        \hline
+    \end{tabularx}
+    \caption{Composition of available pieces for plot with junctions.}
+    \label{tab:consistency-composition-with-junctions}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lcccc}
+        \hline
+            Pieces & Mean Score & Std Dev & Bad (\%) & Good (\%) \\
+        \hline
+            12 & 92.50 & 23.97 & 9.00 & 91.00 \\
+            16 & 97.51 & 14.25 & 3.00 & 97.00 \\
+            20 & 71.64 & 40.02 & 33.00 & 67.00 \\
+        \hline
+    \end{tabular}
+    \caption{Score summary (no junctions)}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccccccccc}
+        \hline
+            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        \hline
+            1600 & 10 & 33.25 & 35.20 & 15.00 & 100.00 & 17.50 & 8 & 0 & 2 \\
+            3200 & 10 & 91.75 & 26.09 & 17.50 & 100.00 & 100.00 & 1 & 0 & 9 \\
+            4800 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            6400 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            8000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            9600 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            11200 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            12800 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            14400 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            16000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+        \hline
+    \end{tabular}
+    \caption{12 pieces, no junctions}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccccccccc}
+        \hline
+            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        \hline
+            1600 & 10 & 75.06 & 40.16 & 15.62 & 100.00 & 100.00 & 3 & 0 & 7 \\
+            3200 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            4800 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            6400 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            8000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            9600 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            11200 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            12800 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            14400 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            16000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+        \hline
+    \end{tabular}
+    \caption{16 pieces, no junctions}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccccccccc}
+        \hline
+            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        \hline
+            1600 & 10 & 28.15 & 34.73 & 10.00 & 94.00 & 11.50 & 8 & 0 & 2 \\
+            3200 & 10 & 64.07 & 42.57 & 13.00 & 100.00 & 94.00 & 4 & 0 & 6 \\
+            4800 & 10 & 40.90 & 40.80 & 13.75 & 100.00 & 16.75 & 7 & 0 & 3 \\
+            6400 & 10 & 74.42 & 41.19 & 13.00 & 100.00 & 100.00 & 3 & 0 & 7 \\
+            8000 & 10 & 75.25 & 39.85 & 17.50 & 100.00 & 100.00 & 3 & 0 & 7 \\
+            9600 & 10 & 66.70 & 42.99 & 16.00 & 100.00 & 100.00 & 4 & 0 & 6 \\
+            11200 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            12800 & 10 & 75.10 & 40.09 & 16.75 & 100.00 & 100.00 & 3 & 0 & 7 \\
+            14400 & 10 & 91.75 & 26.09 & 17.50 & 100.00 & 100.00 & 1 & 0 & 9 \\
+            16000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+        \hline
+    \end{tabular}
+    \caption{20 pieces, no junctions}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lcccccc}
+        \hline
+            Pieces & Mean & Std & Bad (\%) & Mid (\%) & Good (\%) \\
+        \hline
+            12 & 60.56 & 13.57 & 11.00 & 89.00 & 0.00 \\
+            16 & 54.83 & 19.19 & 8.00 & 79.00 & 13.00 \\
+            20 & 63.24 & 25.12 & 16.00 & 39.00 & 45.00 \\
+        \hline
+    \end{tabular}
+    \caption{Score summary (with junctions)}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccccccccc}
+        \hline
+            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        \hline
+            1000  & 10 & 29.61 & 12.92 & 12.89 & 52.81 & 25.56 & 9 & 1 & 0 \\
+            2500  & 10 & 55.12 & 17.84 & 12.80 & 65.91 & 64.31 & 2 & 8 & 0 \\
+            5000  & 10 & 60.55 & 6.06  & 51.76 & 64.31 & 64.31 & 0 & 10 & 0 \\
+            7500  & 10 & 65.86 & 6.64  & 51.76 & 74.19 & 64.31 & 0 & 10 & 0 \\
+            10000 & 10 & 65.17 & 5.22  & 60.05 & 74.19 & 64.31 & 0 & 10 & 0 \\
+            15000 & 10 & 67.25 & 5.88  & 60.05 & 74.19 & 64.31 & 0 & 10 & 0 \\
+            20000 & 10 & 66.37 & 3.51  & 64.31 & 72.60 & 64.31 & 0 & 10 & 0 \\
+            30000 & 10 & 64.29 & 5.90  & 51.76 & 72.60 & 64.31 & 0 & 10 & 0 \\
+            40000 & 10 & 66.96 & 4.28  & 64.31 & 74.19 & 64.31 & 0 & 10 & 0 \\
+            50000 & 10 & 64.42 & 3.97  & 60.05 & 72.60 & 64.31 & 0 & 10 & 0 \\
+        \hline
+    \end{tabular}
+    \caption{12 pieces, with junctions}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccccccccc}
+        \hline
+            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        \hline
+            1000  & 10 & 28.11 & 30.58 & -12.81 & 91.13 & 26.38 & 8 & 1 & 1 \\
+            2500  & 10 & 54.75 & 13.30 & 46.66  & 90.90 & 52.45 & 0 & 9 & 1 \\
+            5000  & 10 & 64.92 & 20.33 & 46.66  & 93.37 & 52.45 & 0 & 7 & 3 \\
+            7500  & 10 & 51.96 & 4.67  & 45.82  & 59.08 & 52.45 & 0 & 10 & 0 \\
+            10000 & 10 & 54.56 & 13.99 & 45.82  & 93.37 & 52.45 & 0 & 9 & 1 \\
+            15000 & 10 & 59.31 & 20.23 & 45.82  & 100.00 & 52.45 & 0 & 8 & 2 \\
+            20000 & 10 & 59.39 & 18.39 & 45.82  & 93.37 & 52.45 & 0 & 8 & 2 \\
+            30000 & 10 & 57.62 & 13.13 & 45.82  & 93.37 & 52.87 & 0 & 9 & 1 \\
+            40000 & 10 & 55.43 & 6.34  & 45.82  & 69.02 & 52.45 & 0 & 10 & 0 \\
+            50000 & 10 & 62.29 & 17.74 & 45.82  & 93.37 & 55.76 & 0 & 8 & 2 \\
+        \hline
+    \end{tabular}
+    \caption{16 pieces, with junctions}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccccccccc}
+        \hline
+            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        \hline
+            1000  & 10 & 34.90 & 12.93 & 6.25  & 55.54 & 33.04 & 7 & 3 & 0 \\
+            2500  & 10 & 39.06 & 17.70 & 16.90 & 80.22 & 38.95 & 6 & 3 & 1 \\
+            5000  & 10 & 48.53 & 18.80 & 16.78 & 88.51 & 49.51 & 2 & 7 & 1 \\
+            7500  & 10 & 61.23 & 25.29 & 27.15 & 100.00 & 47.89 & 1 & 5 & 4 \\
+            10000 & 10 & 62.98 & 21.30 & 40.41 & 94.48 & 51.83 & 0 & 7 & 3 \\
+            15000 & 10 & 70.00 & 23.18 & 40.78 & 94.48 & 84.69 & 0 & 4 & 6 \\
+            20000 & 10 & 74.99 & 20.61 & 45.10 & 94.48 & 85.24 & 0 & 3 & 7 \\
+            30000 & 10 & 79.89 & 18.11 & 45.93 & 94.48 & 87.81 & 0 & 2 & 8 \\
+            40000 & 10 & 70.90 & 22.89 & 40.41 & 94.48 & 85.05 & 0 & 4 & 6 \\
+            50000 & 10 & 89.88 & 6.63  & 75.62 & 100.00 & 88.95 & 0 & 1 & 9 \\
+        \hline
+    \end{tabular}
+    \caption{20 pieces, with junctions}
+\end{table}
+
+\subsubsection{Profiling results}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/profiler-comparison.png}
+    \caption{Figure showing a comparison between two performance profiling results.}
+    \label{fig:profiler}
+\end{figure}
+
+\subsubsection{Available pieces testing}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/17-5-score.png}
+    \caption{An example track with a score of 17.5, composed of 9 curves and 9 straights.}
+    \label{fig:track-with-score-of-17-5}
+\end{figure}
+
+\newpage
+
+\subsection{User Guide}
+
+\subsubsection{Installation}
+\begin{itemize}
+    \item \textbf{System Requirements:} 
+        \begin{itemize}
+            \item Operating System: Windows 10 or later, Linux (Ubuntu 20.04+ recommended)
+            \item Python 3.10 or later
+            \item At least 8 GB RAM
+            \item Graphics support for visualization (optional)
+        \end{itemize}
+    \item \textbf{Required Software:}
+        \begin{itemize}
+            \item \textbf{GraphViz:} Required for visualizing track graphs. Download and install from \url{https://graphviz.org/download/}.
+            \item \textbf{VSCode:} Recommended IDE for running the project.
+            \item \textbf{Python packages:} Installed automatically via the pre-launch script. These include: \texttt{numpy, matplotlib, networkx, pyyaml}.
+        \end{itemize}
+    \item \textbf{Installation Steps:} 
+    \begin{enumerate}
+        \item Clone or download the repository and open the \texttt{v4/TrackLayoutV4} folder in your IDE.
+        \item Create a \texttt{.venv} in the \texttt{v4/TrackLayoutV4} folder. 
+        \item Verify that GraphViz is installed and available in your system PATH.
+        \item Select a debug configuration in VSCode (e.g., ``Python: Run main'') and click ``Run''.
+    \end{enumerate}
+    \item \textbf{Configuration:} 
+    \begin{itemize}
+        \item The project automatically reads \texttt{config.yaml} at runtime.
+        \item This file contains parameters for the MCTS generator, track pieces, iteration counts, and other settings.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Getting Started}
+\begin{enumerate}
+    \item Launch the generator using the debug configuration ``Python: Run main'' in VSCode or run \texttt{main.py} from the command line.
+    \item By default, the generator will use parameters specified in Table~\ref{tab:default-config}.
+    \item The generator will perform the specified number of MCTS iterations and display a generated track in a Matplotlib window.
+\end{enumerate}
+
+\subsubsection{Modifying Track Generation Parameters}
+\begin{itemize}
+    \item Open the \texttt{config.yaml} file in \texttt{v4/TrackLayoutV4/Config}.
+    \item Parameters you can adjust:
+        \begin{itemize}
+            \item \texttt{iterations}: Total number of MCTS iterations.
+            \item \texttt{track\_multiplier, branch\_multiplier, loop\_multiplier, partial\_junction\_penalty}: Metrics weights.
+            \item \texttt{num\_workers}: Number of parallel worker threads for WU-UCT rollouts.
+            \item \texttt{pieces}: Lists of track pieces available for generation (e.g., straights, curves, junctions).
+        \end{itemize}
+    \item After editing, save the file and re-run the generator to apply changes.
+\end{itemize}
+
+\subsubsection{Visualizing Generated Tracks}
+\begin{itemize}
+    \item Tracks are displayed in a Matplotlib figure after generation.
+    \item Junctions are highlighted to distinguish from straights and curves.
+    \item For more detailed analysis:
+        \begin{itemize}
+            \item Track metrics such as loops, branches, and partial junction penalties are printed to the console if \texttt{verbose=True}.
+            \item You can save the displayed track to a file using the Matplotlib ``Save'' button.
+        \end{itemize}
+\end{itemize}
+
+\subsubsection{Troubleshooting}
+\begin{itemize}
+    \item \textbf{GraphViz visualization not showing:} Ensure the GraphViz binaries are in the system PATH and restart the IDE.
+    \item \textbf{Tracks not generating correctly:} Check that \texttt{pieces} in \texttt{config.yaml} include at least one piece.
+\end{itemize}
+
+\subsubsection{Example Workflow}
+\begin{enumerate}
+    \item Open VSCode and select ``Python: Run main''.
+    \item Observe the generated track and metrics in the console.
+    \item Modify \texttt{config.yaml} to adjust iteration count or metric weights.
+    \item Re-run the generator and compare the new track with the previous one.
+    \item Save successful configurations for future use.
+\end{enumerate}
+
+\newpage
+
+\subsection{Technical Guide}
+
+\subsubsection{Overview}
+The system is designed around a modular architecture that separates track generation, evaluation, and visualization. The main components are:
+
+\begin{itemize}
+    \item \textbf{Generator Module:} Implements the MCTS-based track generation algorithm, including UCT and WU-UCT variants.
+    \item \textbf{Evaluation Module:} Computes scores for generated tracks based on metrics such as loop coverage, branch points, and junction utilization.
+    \item \textbf{Configuration Module:} Handles loading, parsing, and applying user-defined parameters from \texttt{config.yaml}.
+    \item \textbf{Visualization Module:} Displays generated tracks and statistics using Matplotlib and GraphViz.
+\end{itemize}
+
+This modular separation allows developers to modify evaluation metrics, add new track pieces, or adjust parallelisation strategies without affecting other components.
+
+\subsubsection{Installation and Development Setup}
+\begin{itemize}
+    \item \textbf{Development Environment:} Python 3.10+, VSCode or PyCharm, and standard scientific packages (\texttt{numpy}, \texttt{networkx}, \texttt{matplotlib}).
+    \item \textbf{Dependencies:} The pre-launch script is automatically run when one of the debug configurations are run.
+    \item \textbf{GraphViz:} Required for visualizing track graphs. Install from \url{https://graphviz.org/download/}.
+    \item \textbf{Building from Source:} Open the \texttt{v4/TrackLayoutV4} folder in VSCode. Select the appropriate debug configuration and click run.
+\end{itemize}
+
+\subsubsection{Architecture and Modules}
+The generator follows a tree-based architecture:
+
+\begin{itemize}
+    \item Each node in the tree represents a partial track.
+    \item The MCTS algorithm explores possible track completions by simulating rollouts from each node.
+    \item WU-UCT parallelisation allows multiple workers to evaluate nodes concurrently, while using $O_{node}$ and $O_{parent}$ counters to account for in-progress simulations.
+\end{itemize}
+
+\subsubsection{Configuration}
+Configuration parameters are stored in \texttt{config.yaml}. Key parameters include:
+
+\begin{itemize}
+    \item \texttt{track\_multiplier}, \texttt{branch\_multiplier}, \texttt{loop\_multiplier}, \texttt{partial\_junction\_penalty}: Used in track evaluation to weight metrics.
+    \item \texttt{pieces}: Specifies available track pieces (straights, curves, junctions) for generation.
+    \item \texttt{iterations}: Number of MCTS iterations per track generation.
+    \item \texttt{num\_workers}: Number of parallel workers for WU-UCT rollouts.
+\end{itemize}
+
+Changes to these parameters directly influence the quality, consistency, and style of generated tracks.
+
+\subsubsection{Testing}
+While there are no unit tests, there are a suite of tests that were used to create the graphs used in this report. These can be used to compare the affect changes to the generator
+have. The are each in their own folder, and produce a JSON file. There is then an accompanying script to convert this JSON into the graphs. 
+
+\subsubsection{Performance Considerations}
+Performance depends on the number of iterations, the number of workers, and track complexity:
+
+\begin{itemize}
+    \item Parallelisation using WU-UCT improves runtime by allowing multiple simulations concurrently.
+    \item Memory usage scales with the number of nodes stored in the MCTS tree.
+    \item Evaluation metrics with high weight (e.g., loops) can bias the generator towards early loop formation.
+\end{itemize}
+
+\subsubsection{Maintenance and Extension}
+\begin{itemize}
+    \item To extend the system, add new track pieces in the \texttt{pieces} module and update \texttt{config.yaml}.
+\end{itemize}
+
+\newpage
+
+\subsubsection{TBC}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-1-junctions.pdf}
+    \caption{Figure showing the average scores for straights and curves with 1 junction.}
+    \label{fig:average-score-1-junctions}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-2-junctions.pdf}
+    \caption{Figure showing the average scores for straights and curves with 2 junctions.}
+    \label{fig:average-score-2-junctions}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-3-junctions.pdf}
+    \caption{Figure showing the average scores for straights and curves with 3 junctions.}
+    \label{fig:average-score-3-junctions}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-4-junctions.pdf}
+    \caption{Figure showing the average scores for straights and curves with 4 junctions.}
+    \label{fig:average-score-4-junctions}
+\end{figure}

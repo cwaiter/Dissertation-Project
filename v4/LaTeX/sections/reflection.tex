@@ -29,7 +29,7 @@ code had to be completely changed to accommodate this. The second was the diffic
 parallelisation was significantly slower than the existing version. Lack of experience working with parallelism in Python meant that large chunks of time were spent researching 
 issues, only to find that there was a simple solution. The single largest example of this was not understanding how Python transfers objects from one process to another. It does
 this through something called Pickling. How this works is not relevant here, but it lead to a copy of the entire search tree, for every node in the tree, being sent to a process
-for processing. This was totally unnessacery for the worker to complete the task. Once the worker completed the task, all this information was then sent back to the main thread. 
+for processing. This was totally unnecessary for the worker to complete the task. Once the worker completed the task, all this information was then sent back to the main thread. 
 This massive overhead was ultimately the source of a huge portion of the performance issues. Simply excluding the entire search tree improved performance by 84\%, as seen in 
 in figure \ref{fig:profiler}.
 
@@ -49,14 +49,10 @@ making the tracing of the program flow through a single parallel worker difficul
 
 Despite the improvements achieved, several limitations remain. Firstly, the evaluation of track quality is based on a predefined analytical scoring system. While this provides
 consistency, it does not fully capture subjective aspects of what constitutes a "good" model railway layout, such as aesthetic appeal or realism. As a result, some generated
-tracks may score highly while still appearing unintuitive or impractical from a human perspective. An example of this can be seen below. 
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figs/Bad-Track.png}
-    \caption{Figure showing a "bad" track generated.}
-    \label{fig:bad-track}
-\end{figure}
+tracks may score highly while still appearing unintuitive or impractical from a human perspective. An examples of this can be seen in Figure~\ref{fig:large-tracks-junctions}. 
+Due to the relatively high weighting assigned to the loop component in the configuration (Table~\ref{tab:default-config}), the generator exhibits a preference for forming loops early
+in the construction process. To sustain a high overall score as the track develops, it consequently tends to generate multiple smaller loops, rather than a single large loop
+encompassing the majority of the pieces.
 
 Secondly, the scope of the generator is limited by the set of available track pieces. The use of a relatively small, fixed collection restricts the diversity and complexity of 
 layouts that can be produced. This limits the generalisability of the results to more realistic or commercially available track systems.  
@@ -78,3 +74,7 @@ is a subjective measure that this project tackles in a purely analytical way. Tr
 layouts to incorporate a more subjective scoring regimen. Currently, there is no GUI. This restricts the potential user base to those who are willing and able to run Python
 programs and interact with the command line. Adding a GUI can widen the audience for the generator. It can also make it even easier to configure the generator, as the user 
 could change these variables from the GUI, rather than manually editing a config file. 
+
+\subsection{Ethics}
+As this project did not involve the participation of human subjects, nor did it require the collection, use, or analysis of personal or sensitive data, formal ethical approval was 
+not required. The work was conducted entirely through computational and theoretical methods, with no interaction involving individuals, organizations, or identifiable datasets. 

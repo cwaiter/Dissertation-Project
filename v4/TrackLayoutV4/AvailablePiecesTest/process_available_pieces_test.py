@@ -53,7 +53,7 @@ def process_heatmap_results(filename):
 
     # Generate Heatmap
     plt.figure(figsize=(12, 10))
-    sns.heatmap(
+    ax = sns.heatmap(
         df,
         cmap="RdYlGn",
         annot=True,
@@ -62,6 +62,7 @@ def process_heatmap_results(filename):
         vmin=0,
         vmax=100
     )
+    ax.invert_yaxis()
     title = "Average Score for Straight and Curve Combinations"
     if num_junctions == 1:
         title += f" ({num_junctions} Junction)"

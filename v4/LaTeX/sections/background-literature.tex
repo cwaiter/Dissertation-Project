@@ -14,12 +14,12 @@
 
 \subsection{History of MCTS}
 The Monte Carlo Method, which MCTS is based upon, was created by Nicholas Metropolis and Stanisław Ulam in 1949 \cite{MetropolisUlam1949-MonteCarlo}.
-The method is based fundamentally on the Law of Large Numbers. This states that the result obtained from a large number of independent random samples tends toward the mean \cite{Dekking2005-IntroStats}. 
+The method is based fundamentally on the Law of Large Numbers~\cite{Dekking2005-IntroStats}. This states that the result obtained from a large number of independent random samples tends toward the mean. 
 Take the game of solitaire for example. The aim of the game is to organise the cards from a 52 card deck into piles of their suits, in descending order from top to bottom. Calculating the exact odds of winning 
 a game from a randomly shuffled deck is infeasible, as there are 52! ($\approx 8.07 \times 10^{67}$) possible outcomes. This problem is computationally infeasible for modern computing systems, and would have 
 been entirely impractical given the capabilities of computers in 1949. This was the problem that faced Ulam, and he came up with the Monte Carlo Method to solve this. His insight was to use the Law of Large
 Numbers to approximate the true odds of winning, without having to check every permutation. A random sample, in this case a dealt deck, is taken and then played out that hand until either completion or defeat. 
-This is then repeated say 10,000 times. Dividing the number of wins by the total number of games gives the approximate odds. Through the Law of Large Numbers, increasing the samples taken increases the confidence that the value is close to the true value. (33.0\% over 2,898,974
+This is then repeated say 10,000 times. Dividing the number of wins by the total number of games gives the approximate odds. Through the Law of Large Numbers~\cite{Dekking2005-IntroStats}, increasing the samples taken increases the confidence that the value is close to the true value. (33.0\% over 2,898,974
 games of the most popular variant of solitaire \cite{Taparia2023-cg}).
 
 The name "Monte Carlo Method" was a suggestion from Metropolis, as Ulam often mentioned his uncle frequently asked for money from relatives because he "just had to go to Monte Carlo" \cite{Metropolis1987-Beginning}. 

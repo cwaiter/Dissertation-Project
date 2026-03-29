@@ -33,3 +33,45 @@ results of these compared. This validated that the changes did indeed improve pe
 Validation was carried out by comparing the behaviour of the implemented system against the functional and non-functional requirements identified earlier in the project. 
 Each requirement was reviewed to confirm that it had been successfully implemented and that the generator provided the intended configurability and flexibility 
 improvements over the previous version described in \cite{Quinn2024-Dissertation}.
+
+Figures~\ref{fig:tracks-a} through~\ref{fig:tracks-d} demonstrate that the generator can produce valid layouts from the multiple input configurations. All of these layouts are
+complete and contain closed loops, indicating that the constraints of the problem are satisfied. Additionally, the structural differences between the layouts suggest that the MCTS 
+algorithm effectively explores the search space rather than converging prematurely on a single solution. The pieces used in the Figures~\ref{fig:tracks-a} through~\ref{fig:tracks-d}
+were chosen as they produce interesting track layouts, while showing the generator can produce tracks from a wide range of available pieces. More in-depth analysis of how available
+track pieces affect performance can be found in Section \ref{available-pieces}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/10-Straights-10-Curves-1.png}
+        \caption{10 straight and 10 curved pieces.}
+        \label{fig:tracks-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/24-Curves-Cross.png}
+        \caption{24 curved pieces.}
+        \label{fig:tracks-b}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/4-Curves-6-Straights.png}
+        \caption{6 straight and 4 curves pieces.}
+        \label{fig:tracks-c}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/4-Straights-7-Curves-2-Junc.png}
+        \caption{4 straight, 7 curves, and 2 junction pieces.}
+        \label{fig:tracks-d}
+    \end{subfigure}
+
+    \caption{Example layouts generated.}
+    \label{fig:tracks}
+\end{figure}
