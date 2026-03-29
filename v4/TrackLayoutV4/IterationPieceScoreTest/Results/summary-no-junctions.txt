@@ -1,67 +1,67 @@
 Score Summary Report
 ======================================================================
-Bad-track threshold: score < 40.0
+Low threshold: score < 40.0
 
-Good-run threshold: score >= 80.0
-Middling range: 40.0 <= score < 80.0
+High threshold: score >= 80.0
+Medium range: 40.0 <= score < 80.0
 
 
 12 Pieces
 ----------------------------------------------------------------------
 Mean score: 92.50
-Standard deviation: 23.97
-Bad-track rate: 9.00% (9 out of 100 runs)
-Middling rate: 0.00% (0 out of 100 runs)
-Good-run rate: 91.00% (91 out of 100 runs)
+Median score (IQR): 100.00 (0.00)
+Low rate: 9.00% (9 out of 100 runs)
+Medium rate: 0.00% (0 out of 100 runs)
+High rate: 91.00% (91 out of 100 runs)
 
 Per-Iteration Details:
-  Iterations:  1600 | Runs: 10 | Mean:  33.25 | Std:  35.20 | Min:  15.00 | Max: 100.00 | Median:  17.50 | Bad: 8 | Middling: 0 | Good: 2
-  Iterations:  3200 | Runs: 10 | Mean:  91.75 | Std:  26.09 | Min:  17.50 | Max: 100.00 | Median: 100.00 | Bad: 1 | Middling: 0 | Good: 9
-  Iterations:  4800 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations:  6400 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations:  8000 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations:  9600 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations: 11200 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations: 12800 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations: 14400 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations: 16000 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
+  Iterations:  1600 | Runs: 10 | Mean:  33.25 | Median:  17.50 | IQR:   1.88 | Min:  15.00 | Max: 100.00 | Low: 8 | Medium: 0 | High: 2
+  Iterations:  3200 | Runs: 10 | Mean:  91.75 | Median: 100.00 | IQR:   0.00 | Min:  17.50 | Max: 100.00 | Low: 1 | Medium: 0 | High: 9
+  Iterations:  4800 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations:  6400 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations:  8000 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations:  9600 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations: 11200 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations: 12800 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations: 14400 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations: 16000 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
 
 16 Pieces
 ----------------------------------------------------------------------
 Mean score: 97.51
-Standard deviation: 14.25
-Bad-track rate: 3.00% (3 out of 100 runs)
-Middling rate: 0.00% (0 out of 100 runs)
-Good-run rate: 97.00% (97 out of 100 runs)
+Median score (IQR): 100.00 (0.00)
+Low rate: 3.00% (3 out of 100 runs)
+Medium rate: 0.00% (0 out of 100 runs)
+High rate: 97.00% (97 out of 100 runs)
 
 Per-Iteration Details:
-  Iterations:  1600 | Runs: 10 | Mean:  75.06 | Std:  40.16 | Min:  15.62 | Max: 100.00 | Median: 100.00 | Bad: 3 | Middling: 0 | Good: 7
-  Iterations:  3200 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations:  4800 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations:  6400 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations:  8000 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations:  9600 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations: 11200 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations: 12800 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations: 14400 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations: 16000 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
+  Iterations:  1600 | Runs: 10 | Mean:  75.06 | Median: 100.00 | IQR:  61.87 | Min:  15.62 | Max: 100.00 | Low: 3 | Medium: 0 | High: 7
+  Iterations:  3200 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations:  4800 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations:  6400 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations:  8000 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations:  9600 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations: 11200 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations: 12800 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations: 14400 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations: 16000 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
 
 20 Pieces
 ----------------------------------------------------------------------
 Mean score: 71.64
-Standard deviation: 40.02
-Bad-track rate: 33.00% (33 out of 100 runs)
-Middling rate: 0.00% (0 out of 100 runs)
-Good-run rate: 67.00% (67 out of 100 runs)
+Median score (IQR): 100.00 (82.69)
+Low rate: 33.00% (33 out of 100 runs)
+Medium rate: 0.00% (0 out of 100 runs)
+High rate: 67.00% (67 out of 100 runs)
 
 Per-Iteration Details:
-  Iterations:  1600 | Runs: 10 | Mean:  28.15 | Std:  34.73 | Min:  10.00 | Max:  94.00 | Median:  11.50 | Bad: 8 | Middling: 0 | Good: 2
-  Iterations:  3200 | Runs: 10 | Mean:  64.07 | Std:  42.57 | Min:  13.00 | Max: 100.00 | Median:  94.00 | Bad: 4 | Middling: 0 | Good: 6
-  Iterations:  4800 | Runs: 10 | Mean:  40.90 | Std:  40.80 | Min:  13.75 | Max: 100.00 | Median:  16.75 | Bad: 7 | Middling: 0 | Good: 3
-  Iterations:  6400 | Runs: 10 | Mean:  74.42 | Std:  41.19 | Min:  13.00 | Max: 100.00 | Median: 100.00 | Bad: 3 | Middling: 0 | Good: 7
-  Iterations:  8000 | Runs: 10 | Mean:  75.25 | Std:  39.85 | Min:  17.50 | Max: 100.00 | Median: 100.00 | Bad: 3 | Middling: 0 | Good: 7
-  Iterations:  9600 | Runs: 10 | Mean:  66.70 | Std:  42.99 | Min:  16.00 | Max: 100.00 | Median: 100.00 | Bad: 4 | Middling: 0 | Good: 6
-  Iterations: 11200 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
-  Iterations: 12800 | Runs: 10 | Mean:  75.10 | Std:  40.09 | Min:  16.75 | Max: 100.00 | Median: 100.00 | Bad: 3 | Middling: 0 | Good: 7
-  Iterations: 14400 | Runs: 10 | Mean:  91.75 | Std:  26.09 | Min:  17.50 | Max: 100.00 | Median: 100.00 | Bad: 1 | Middling: 0 | Good: 9
-  Iterations: 16000 | Runs: 10 | Mean: 100.00 | Std:   0.00 | Min: 100.00 | Max: 100.00 | Median: 100.00 | Bad: 0 | Middling: 0 | Good: 10
+  Iterations:  1600 | Runs: 10 | Mean:  28.15 | Median:  11.50 | IQR:   3.56 | Min:  10.00 | Max:  94.00 | Low: 8 | Medium: 0 | High: 2
+  Iterations:  3200 | Runs: 10 | Mean:  64.07 | Median:  94.00 | IQR:  82.69 | Min:  13.00 | Max: 100.00 | Low: 4 | Medium: 0 | High: 6
+  Iterations:  4800 | Runs: 10 | Mean:  40.90 | Median:  16.75 | IQR:  64.69 | Min:  13.75 | Max: 100.00 | Low: 7 | Medium: 0 | High: 3
+  Iterations:  6400 | Runs: 10 | Mean:  74.42 | Median: 100.00 | IQR:  62.44 | Min:  13.00 | Max: 100.00 | Low: 3 | Medium: 0 | High: 7
+  Iterations:  8000 | Runs: 10 | Mean:  75.25 | Median: 100.00 | IQR:  61.87 | Min:  17.50 | Max: 100.00 | Low: 3 | Medium: 0 | High: 7
+  Iterations:  9600 | Runs: 10 | Mean:  66.70 | Median: 100.00 | IQR:  82.50 | Min:  16.00 | Max: 100.00 | Low: 4 | Medium: 0 | High: 6
+  Iterations: 11200 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10
+  Iterations: 12800 | Runs: 10 | Mean:  75.10 | Median: 100.00 | IQR:  61.87 | Min:  16.75 | Max: 100.00 | Low: 3 | Medium: 0 | High: 7
+  Iterations: 14400 | Runs: 10 | Mean:  91.75 | Median: 100.00 | IQR:   0.00 | Min:  17.50 | Max: 100.00 | Low: 1 | Medium: 0 | High: 9
+  Iterations: 16000 | Runs: 10 | Mean: 100.00 | Median: 100.00 | IQR:   0.00 | Min: 100.00 | Max: 100.00 | Low: 0 | Medium: 0 | High: 10

@@ -10,28 +10,22 @@
 % provide  explanations for your findings,
 % discuss  research findings, in terms of their contribution.
 
-The evaluation demonstrates that parallelisation substantially improves performance. Generated track layouts were consistently complete and structurally valid, with variations 
+The evaluation demonstrates that parallelisation substantially improves performance. Generated track layouts were consistently complete, with variations 
 between outputs demonstrating effective exploration of the search space. Visualisations of the MCTS search tree highlight how the algorithm balances exploration and exploitation,
 with branches corresponding to higher-scoring moves being preferentially expanded. 
 
 These results indicate that the project objectives were largely achieved: the generator is more configurable, performs efficiently under parallel execution, produces high-quality 
-layouts, and its behaviour has been thoroughly analysed. However, limitations remain, such as the restricted set of track pieces and the stochastic nature of MCTS, which can lead 
-to variability in outcomes. These insights provide a foundation for future improvements, including expanding the track library and incorporating more subjective measures of layout 
-quality.
+layouts, and its behaviour has been thoroughly analysed. However, limitations remain, such as the unrealistic set of track pieces and the consistency impact junctions have, which can
+lead to variability in outcomes. These insights provide a foundation for future improvements, including expanding the track library to include more realistic pieces and incorporating
+more subjective measures of layout quality.
 
 \subsection{Reflection}
 % Look back and think about what you would do differently if you were going to start the project with the knowledge you have now. Be honest about your mistakes or missteps. 
-One of the biggest mistakes that was made in this project was underestimating the time needed for the implementation of the parallelisation. Much of the first semester was spent
-conducting research for the progress report, and code refactors to improve the developer experience. While this time was well spent giving a strong foundation for future work, the
-time needed for it was overestimated. Conversely, the time needed for the actual implementation of the required changes was underestimated. This underestimation came from two main
-areas. The first was the difficulty in adapting the existing codebase to a parallel architecture. The existing version was not designed with this in mind, so large sections of the
-code had to be completely changed to accommodate this. The second was the difficulty in improving the parallelism once a working demo was complete. The starting point of the 
-parallelisation was significantly slower than the existing version. Lack of experience working with parallelism in Python meant that large chunks of time were spent researching 
-issues, only to find that there was a simple solution. The single largest example of this was not understanding how Python transfers objects from one process to another. It does
-this through something called Pickling. How this works is not relevant here, but it lead to a copy of the entire search tree, for every node in the tree, being sent to a process
-for processing. This was totally unnecessary for the worker to complete the task. Once the worker completed the task, all this information was then sent back to the main thread. 
-This massive overhead was ultimately the source of a huge portion of the performance issues. Simply excluding the entire search tree improved performance by 84\%, as seen in 
-in figure \ref{fig:profiler}.
+The biggest hurdle in this project was implementing parallelisation. Much of the first semester was spent on research for the progress report and refactoring the codebase to improve developer experience. While this provided a strong foundation, the time required was overestimated, and the time needed for implementation was underestimated.
+
+This underestimation stemmed from two main challenges. First, adapting the existing codebase to a parallel architecture proved difficult, as it had not been designed with parallelism in mind and required substantial restructuring. Second, improving performance after achieving a working parallel version was more complex than expected. The initial implementation was significantly slower than the original, and limited experience with parallelism in Python led to time being spent investigating issues that often had simple solutions.
+
+A key example was misunderstanding how Python transfers objects between processes via pickling. This resulted in the entire search tree being unnecessarily copied and sent to worker processes for each node, then returned to the main thread after processing. This excessive data transfer caused major performance overhead. Eliminating the transfer of the search tree alone improved performance by 84\%, as shown in \ref{profiler-results}.
 
 \subsection{Challenges}
 % This is not the place to mention personal circumstances but rather challenges related to the work involved in the project.
@@ -47,9 +41,9 @@ making the tracing of the program flow through a single parallel worker difficul
 % Acknowledge things like: small number of participants, software wasn't completely debugged, or whatever else went wrong and affected your project.
 % \emph{Include as appropriate}
 
-Despite the improvements achieved, several limitations remain. Firstly, the evaluation of track quality is based on a predefined analytical scoring system. While this provides
-consistency, it does not fully capture subjective aspects of what constitutes a "good" model railway layout, such as aesthetic appeal or realism. As a result, some generated
-tracks may score highly while still appearing unintuitive or impractical from a human perspective. An examples of this can be seen in Figure~\ref{fig:large-tracks-junctions}. 
+Despite the significant improvements achieved, several limitations remain. Firstly, the evaluation of track quality is based on a predefined analytical scoring system. While this
+provides consistency, it does not fully capture subjective aspects of what constitutes a "good" model railway layout, such as aesthetic appeal or realism. As a result, some generated
+tracks may score highly while still appearing unintuitive or impractical from a human perspective. An examples of this can be seen in \ref{low-quality-track}. 
 Due to the relatively high weighting assigned to the loop component in the configuration (Table~\ref{tab:default-config}), the generator exhibits a preference for forming loops early
 in the construction process. To sustain a high overall score as the track develops, it consequently tends to generate multiple smaller loops, rather than a single large loop
 encompassing the majority of the pieces.

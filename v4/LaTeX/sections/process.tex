@@ -17,59 +17,49 @@
 The Waterfall Methodology was chosen for this project. This involves a rigid process where each stage is started only after the proceeding stage is completed. These stages are \cite{Atlassian2025}: 
 
 \begin{description}
-    \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussion with the supervisor was used to generate some requirements
-    that were not able to be added to the previous version. The second method was evaluating the previous version. This was approached from a user perspective, and requirements were added where there were improvements that
-    could have been made.  
+    \item[Requirements:] As this project was a continuation of a previous year's \cite{Quinn2024-Dissertation}, the requirements were gathered in two main ways. Discussions with the
+    supervisor identified new requirements that could not be incorporated previously. The second method involved evaluating the earlier version from a user perspective, adding
+    requirements where improvements were needed.
 
-    \item[Design:] One major design decision that was made was to focus on configurability and testing. A key useability limitation of the previous version \cite{Quinn2024-Dissertation} was 
-    the difficulty modifying parameters or variables. This limited a user's ability to generate tracks that matched their specific requirements. 
+    \item[Design:] A key design decision was to prioritise configurability and testing. The previous version \cite{Quinn2024-Dissertation} was difficult to modify, limiting users'
+    ability to generate tracks suited to their needs.
 
-    In addition, the code was very tightly coupled. This means that components were heavily dependant on one another. As a result, even small modifications were time consuming, while being very likely to introduce errors in 
-    seemingly unrelated portions of the codebase. 
+    Additionally, the codebase was tightly coupled, meaning components were highly interdependent. This made even small changes time-consuming and prone to introducing errors in
+    unrelated areas.
 
-    To mitigate these issues going forward, the new version of the generator was designed with a specific focus on flexibility and configurability. At every stage, each component was specifically designed to be as independent
-    and modular as possible. All important configuration values were also moved to a single place, making it dramatically easier for users to fine tune the generator to their specific requirements.
+    To address this, the new generator was designed for flexibility and modularity. Components were made as independent as possible, and all key configuration values were centralised,
+    allowing users to easily adjust behaviour to meet specific requirements.
 
-    \item[Implementation:] The generator was written entirely in Python with Visual Studio Code as the integrated development environment. Python was chosen as it was 
-    compatible with the previous version of the project \cite{Quinn2024-Dissertation}, allowing for the reuse of portions of the previous version as needed.
+    \item[Implementation:] The generator was implemented in Python using Visual Studio Code, maintaining continuity with the previous project \cite{Quinn2024-Dissertation}. Beyond
+    these tools, the system was developed from the ground up, with all architecture, structure, and functionality redesigned to address prior limitations.
 
-    GraphViz \cite{ellson2001graphviz} was also used during development to generate visual representations of the MCTS search tree. GraphViz is a widely used open-source tool 
-    for creating structured diagrams of graphs, where nodes represent states or objects and edges represent relationships or transitions between them. In the context of the MCTS generator,
-    each node corresponds to a track state, and edges indicate the possible moves leading from one state to another.  
+    GraphViz \cite{ellson2001graphviz} was used to generate visual representations of the MCTS search tree, where nodes represent track states and edges represent transitions. These
+    visualisations made it easier to identify inefficiencies, anomalies, and dead ends that were not apparent from raw data, supporting debugging and refinement of the algorithm.
 
-    These visualisations allowed the structure of the search tree to be inspected at a glance, highlighting patterns, anomalies, or dead ends that were not immediately apparent from 
-    examining raw data or logs. By representing the tree graphically, it became significantly easier to identify inefficiencies, unreachable states, and unexpected branching behaviors. 
-    This insight facilitated debugging and refinement of the generator, as developers could quickly trace how the algorithm explored different layouts and ensure that the MCTS logic 
-    produced the intended outcomes.  
+    For performance optimisation, Python's built-in profiler, \texttt{cProfile}~\cite{cProfile}, was used to measure execution time and identify bottlenecks. This enabled targeted
+    optimisations, including refactoring for parallel execution and reducing unnecessary data transfer, significantly improving overall performance.
 
-    When optimising the performance of the generator, Python's inbuilt performance profiler, \texttt{cProfile}~\cite{cProfile}, was used to systematically measure the execution
-    time of individual functions and identify bottlenecks within the code. By collecting detailed statistics on function call frequency and cumulative runtime, \texttt{cProfile}
-    enabled the identification of inefficient code sections. This information guided targeted optimisation efforts, such as refactoring code for parallel execution and 
-    eliminating unnecessary data transfers, ultimately resulting in a significant improvement in the generator's overall performance.
+    \item[Verification:] Verification ensured the updated generator satisfied both new and existing requirements. Testing confirmed correct behaviour, including that parameter changes
+    were applied as expected and produced appropriate outputs.
 
-    \item[Verification:] The verification process focused on ensuring the updated generator satisfied both the requirements for the new version, as well as the requirements
-    for the previous version. Testing was carried out to ensure the generator behaved correctly, and that changes to any of the parameters were correctly applied and the output
-    of the generator was as expected. 
+    Multiple tracks were generated using different configurations and analysed for quality. In this report, high quality is defined as a score above 80, middling between 40 and 80,
+    and low quality below 40. GraphViz was also used to visualise search trees, aiding identification of issues within the search process.
 
-    A key part of the verification was generating multiple tracks, each with different parameters. These were then analysed and compared to ensure the tracks were high quality.
-    GraphViz was used to render the search tree into a graph for each of the tracks, allowing for the easier identification of issues with the searching algorithm. 
+    This process identified and resolved implementation errors, ensuring the final system behaved as intended and consistently produced high-quality tracks.
 
-    Through this process, errors in the track generation process were identified and fixed, ensuring the final system performed as expected and produced high quality tracks.
-
-    \item[Maintenance:] While long-term maintenance was outwith the scope of the project, The Supervisor expressed the desire for this project to be worked upon in future years. 
-    With this in mind, the project was designed in such a way that ensures future projects can modify and extend this work in whatever way necessary. This was achieved in part
-    by reducing the coupling of components in the codebase. This ensures that future projects can amend or swap out components with minimal refactoring required.
+    \item[Maintenance:] Although long-term maintenance was outside the project scope, the system was designed to support future development. The reduced coupling and modular structure
+    allow components to be modified or replaced with minimal refactoring, enabling future projects to extend this work effectively.
 \end{description}
 
 \subsection{Analysis}
 % How did you decide on the particular software artifact you decided to develop?
-The software artifact developed in this project was chosen as a continuation of a previous project \cite{Quinn2024-Dissertation}. The previous project was fundamentally
-sound and was capable of generating good tracks. However there were limitations with the implementation of the generator, which this project addresses. It was difficult
-to configure, and the components were very tightly coupled, making modifications difficult. 
+The software product developed in this project was chosen as a continuation of a previous project \cite{Quinn2024-Dissertation}. The earlier work was conceptually sound and capable of
+generating high-quality tracks. However, its implementation imposed several limitations. In particular, the generator was difficult to configure, and its tightly coupled components
+made modification challenging.
 
-Developing an improved version of the generator provided an opportunity to address these issues, and make the generator better from both a user and developer perspective.
-By improving upon the existing generator, instead of starting from scratch, this project could focus on performance and useability rather than attempting to re-build the
-fundamentals from the ground up. 
+Developing an improved version provided an opportunity to address these issues and enhance the system from both a user and developer perspective. By retaining the core MCTS approach
+from the previous version~\cite{Quinn2024-Dissertation}, this project focused on redesigning the surrounding architecture to improve performance, both in execution speed and track
+quality, as well as overall usability.
 
 \subsection{Requirements}
 % Here you explain what the functional and non-functional requirements are. Explain how you prioritised them. 
@@ -125,14 +115,13 @@ fundamentals from the ground up.
     \item Allow for the generated track to be exported to the train simulation project.
     \item Robust logging for ease of debugging.
     \item Improved metrics to allow the generator to produce higher quality tracks.
-    \item Have more track pieces then the current iteration, based upon real model railway track pieces. 
 \end{itemize}
 
 \subsubsection{Non-Functional Requirements}
 \begin{itemize}
-    \item The generator should run in a reasonable amount of time, ensuring usability.
+    \item The generator should run faster than the previous version~\cite{Quinn2024-Dissertation}.
     \item The generator should use parallelisation to increase efficiency.
-    \item The generator should report some kind of progress to the user, such as the number of simulations run for example, to improve the experience for the waiting unobserved.
+    \item The generator should report progress to the user, such as the number of simulations.
 \end{itemize}
 
 \subsection{Design}
@@ -142,8 +131,7 @@ fundamentals from the ground up.
 As this project is a command-line application, there was no need for traditional wireframes. Instead, the interface design focused on ensuring the
 commands and outputs were clear, consistent, and easy for users to understand. 
 
-The design was informed by the structure of the previous version \cite{Quinn2024-Dissertation}. This design was then iteratively improved upon to 
-improve the user experience.
+The design builds upon the structure of the previous version~\cite{Quinn2024-Dissertation}, with substantial improvements introduced across multiple aspects.
 
 In practical terms, the interface was centred around a single configuration file (YAML) and a predictable execution flow. Users specify search
 constraints (for example, iteration count and available track pieces) together with algorithm tuning values in one place, then run the generator
@@ -175,6 +163,9 @@ The main entry point is responsible for loading configuration, initialising the 
 behaviour is encapsulated in the MCTS components, while track-domain behaviour is represented by dedicated classes (for example, track pieces,
 junctions, branch points, and actions). Geometry, clipping checks, and rendering are kept in utility functions, which prevents the search algorithm
 from being tightly coupled to drawing or display concerns.
+
+While the MCTS, MCTSNode, BranchPoint, TrackPiece, and Junction classes were all present in the pervious version~\cite{Quinn2024-Dissertation}, they have all been substantially 
+modified in this version. 
 
 Parallelisation is incorporated at the simulation stage through worker abstractions, allowing multiple rollouts to be executed concurrently while the
 overall control flow remains deterministic from the user perspective. To enable parallelisation, the WU-UCT (Watch the Unobserved in UCT) parallelisation pattern developed
@@ -216,13 +207,56 @@ $piece~count$ is the total number of pieces, and as result the maximum depth of 
 The evaluation function assigns each generated track a score in the range 0-100 based on a weighted combination of structural and qualitative metrics. As in the previous
 implementation, the primary components consider (i) the proportion of available pieces used in the final layout, encouraging more complete tracks, (ii) the number of branch points,
 where fewer branches are preferred to promote coherent, well-connected layouts, and (iii) the proportion of the track that forms closed loops, rewarding designs that maximise
-continuous circuits rather than fragmented segments. These metrics are normalised and combined using configurable multipliers, allowing their relative importance to be tuned.
+continuous circuits rather than fragmented segments. These metrics are normalised and combined using configurable multipliers, allowing their relative importance to be tuned, as seen
+in the below equation.
+
+\begin{equation}
+    \begin{aligned}
+        score =\;& (trackPercentage \cdot trackMultiplier) \\
+        &+ (branchPercentage \cdot branchMultiplier) \\
+        &+ (loopPercentage \cdot loopMultiplier) \\
+        &- (partiallyUsedJunctions \cdot partiallyUsedJunctionMultiplier)
+    \end{aligned}
+\end{equation}
 
 In addition to these existing factors, this work introduces a penalty for partially utilised junctions. Junction pieces are intended to provide three valid connection points. However,
 in some generated layouts, not all connections are used, resulting in unrealistic or incomplete structures. The evaluation function detects such cases by analysing endpoint
 connectivity and subtracts a penalty proportional to the number of underutilised junctions. This encourages the generator to form fully integrated junctions and reduces the likelihood
 of structurally invalid or aesthetically poor track layouts. Together, these metrics provide a balanced assessment of completeness, connectivity, cyclic structure, and correctness.
 
-The specific weighting values were determined empirically through iterative experimentation, with adjustments made until the resulting scores aligned closely with subjective
-assessments of track quality. These values were then used as the default values for the generator, as well as all tests unless specified otherwise. A full breakdown of these values can
-be found in \ref{tab:default-config}. 
+The specific weighting values for this project  were determined empirically through iterative experimentation. With adjustments made until the resulting scores aligned closely with
+subjective assessments of track quality. These values were then used as the default values for the generator, as well as all tests unless specified otherwise. A full breakdown of these
+values can be found in Table~\ref{tab:default-config}. 
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{|l|X|l|}
+        \hline
+        \textbf{Variable} & \textbf{Explanation} & \textbf{Value} \\
+        \hline
+        \texttt{iterations} & Number of MCTS iterations performed during search. & 20000 \\
+        \hline
+        \texttt{profiler\_file\_name} & Filename to save the profiler results to. If null, no profiling is performed. & \texttt{null} \\
+        \hline
+        \texttt{dot\_file\_name} & Filename to save the GraphViz file to. If null, no graphs are saved. & \texttt{null} \\
+        \hline
+        \texttt{c\_max} & Maximum exploration constant used at the root of the tree. & 15 \\
+        \hline
+        \texttt{c\_min} & Minimum exploration constant used at deeper levels. If null, then no C value narrowing is performed. & 0.05 \\
+        \hline
+        \texttt{track\_multiplier} & Weight applied to completed track length in the evaluation function. & 15 \\
+        \hline
+        \texttt{branch\_multiplier} & Weight applied to branching structures in the evaluation function. & 5 \\
+        \hline
+        \texttt{loop\_multiplier} & Weight applied to loops in the generated track. & 80 \\
+        \hline
+        \texttt{partial\_junction\_penalty} & Weight applied to partially utilised junctions. & 10 \\
+        \hline
+        \texttt{max\_children\_per\_node} & Maximum number of child nodes expanded per node. If null, no limit is applied. & \texttt{null} \\
+        \hline
+        \texttt{num\_of\_simulation\_workers} & Number of parallel workers used during simulation. & 8 \\
+        \hline
+    \end{tabularx}
+    \caption{Default configuration values.}
+    \label{tab:default-config}
+\end{table}

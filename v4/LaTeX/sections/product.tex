@@ -18,27 +18,24 @@ allowing the behaviour of the generation algorithm to be inspected more easily.
 
 % How did you validate that you had implemented all the functional and non-functional requirements?
 
-The verification process described in Section~\ref{process} focused on ensuring that the generator behaved correctly and that the implementation was free from 
-significant errors. Testing was performed throughout development to confirm that individual components functioned as expected.
+The verification process described in Section~\ref{process} focused on ensuring correct behaviour and identifying implementation errors. Testing was conducted throughout development
+to confirm that individual components functioned as expected.
 
-Multiple tracks were generated using a variety of configuration parameters in order to test the behaviour of the generator under different conditions. The resulting 
-structures were analysed to ensure that the generator consistently produced valid and high-quality tracks.
+A range of configurations was used to generate multiple tracks and evaluate the generator under different conditions. The resulting structures were analysed to ensure consistent
+production of valid, high-quality tracks.
 
-GraphViz was also used to visualise the search tree generated during the MCTS process. These visualisations made it easier to identify issues in the 
-search algorithm that were not immediately obvious from raw data.
+GraphViz was used to visualise the search tree generated during the MCTS process, helping to identify issues not immediately apparent from raw data.
 
-When optimising the performance of the algorithm, performance profiling was run and the results were saved. This would then be repeated with a new optimisation, and the
-results of these compared. This validated that the changes did indeed improve performance, while also guiding future optimisation efforts. 
+Performance optimisation was guided by iterative profiling. After each change, results were recorded and compared with previous runs to confirm improvements and inform further
+refinements.
 
-Validation was carried out by comparing the behaviour of the implemented system against the functional and non-functional requirements identified earlier in the project. 
-Each requirement was reviewed to confirm that it had been successfully implemented and that the generator provided the intended configurability and flexibility 
-improvements over the previous version described in \cite{Quinn2024-Dissertation}.
+Validation involved comparing system behaviour against the functional and non-functional requirements defined earlier in the project. Each requirement was reviewed to ensure it had
+been met and that the generator provided the intended improvements in configurability and flexibility over the previous version described in \cite{Quinn2024-Dissertation}.
 
-Figures~\ref{fig:tracks-a} through~\ref{fig:tracks-d} demonstrate that the generator can produce valid layouts from the multiple input configurations. All of these layouts are
-complete and contain closed loops, indicating that the constraints of the problem are satisfied. Additionally, the structural differences between the layouts suggest that the MCTS 
-algorithm effectively explores the search space rather than converging prematurely on a single solution. The pieces used in the Figures~\ref{fig:tracks-a} through~\ref{fig:tracks-d}
-were chosen as they produce interesting track layouts, while showing the generator can produce tracks from a wide range of available pieces. More in-depth analysis of how available
-track pieces affect performance can be found in Section \ref{available-pieces}.
+Figures~\ref{fig:tracks-a} through \ref{fig:tracks-d} demonstrate that the generator can produce valid layouts across multiple input configurations. All layouts are complete and form
+closed loops, indicating that problem constraints are satisfied. The structural differences between them suggest that the MCTS algorithm effectively explores the search space rather
+than converging prematurely. The selected pieces highlight the generator’s ability to produce varied layouts from a wide range of inputs. Further analysis of how available track pieces
+affect performance is provided in Section~\ref{available-pieces}. In subsequent figures, a red dot at the origin indicates the generator’s starting position.
 
 \begin{figure}[H]
     \centering

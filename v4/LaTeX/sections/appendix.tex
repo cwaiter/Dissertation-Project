@@ -29,44 +29,7 @@
 
 % \end{figure}
 
-\subsection{Default Configuration}\label{default-config}
-
-\begin{table}[H]
-    \centering
-    \begin{tabularx}{\textwidth}{|l|X|l|}
-        \hline
-        \textbf{Variable} & \textbf{Explanation} & \textbf{Value} \\
-        \hline
-        \texttt{iterations} & Number of MCTS iterations performed during search. & 20000 \\
-        \hline
-        \texttt{profiler\_file\_name} & Filename to save the profiler results to. If null, no profiling is performed. & \texttt{null} \\
-        \hline
-        \texttt{dot\_file\_name} & Filename to save the GraphViz file to. If null, no graphs are saved. & \texttt{null} \\
-        \hline
-        \texttt{c\_max} & Maximum exploration constant used at the root of the tree. & 15 \\
-        \hline
-        \texttt{c\_min} & Minimum exploration constant used at deeper levels. If null, then no C value narrowing is performed. & 0.05 \\
-        \hline
-        \texttt{track\_multiplier} & Weight applied to completed track length in the evaluation function. & 15 \\
-        \hline
-        \texttt{branch\_multiplier} & Weight applied to branching structures in the evaluation function. & 5 \\
-        \hline
-        \texttt{loop\_multiplier} & Weight applied to loops in the generated track. & 80 \\
-        \hline
-        \texttt{partial\_junction\_penalty} & Weight applied to partially utilised junctions. & 10 \\
-        \hline
-        \texttt{max\_children\_per\_node} & Maximum number of child nodes expanded per node. If null, no limit is applied. & \texttt{null} \\
-        \hline
-        \texttt{num\_of\_simulation\_workers} & Number of parallel workers used during simulation. & 8 \\
-        \hline
-    \end{tabularx}
-    \caption{Default configuration values.}
-    \label{tab:default-config}
-\end{table}
-
-\subsection{Testing}
-
-\subsubsection{Consistency Box Plot}\label{consistency-plot-data}
+\subsection{Consistency Plots}\label{consistency-plot-data}
 
 \begin{table}[H]
     \centering
@@ -75,9 +38,7 @@
             \textbf{Number of pieces} & \textbf{Curves} & \textbf{Straights} \\
         \hline
             20 & 10 & 10 \\
-        \hline
             16 & 8 & 8 \\
-        \hline
             12 & 6 & 6 \\
         \hline
     \end{tabularx}
@@ -92,9 +53,7 @@
             \textbf{Number of pieces} & \textbf{Curves} & \textbf{Straights} & \textbf{Junctions} \\
         \hline
             20 & 8 & 8 & 4 \\
-        \hline
             16 & 6 & 6 & 4 \\
-        \hline
             12 & 4 & 4 & 4 \\
         \hline
     \end{tabularx}
@@ -104,168 +63,168 @@
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{lcccc}
+    \begin{tabular}{lccccc}
         \hline
-            Pieces & Mean Score & Std Dev & Bad (\%) & Good (\%) \\
+        Pieces & Mean Score & Median (IQR) & Low (\%) & Medium (\%) & High (\%) \\
         \hline
-            12 & 92.50 & 23.97 & 9.00 & 91.00 \\
-            16 & 97.51 & 14.25 & 3.00 & 97.00 \\
-            20 & 71.64 & 40.02 & 33.00 & 67.00 \\
+        12 & 92.50 & 100.00 (0.00) & 9.00 & 0.00 & 91.00 \\
+        16 & 97.51 & 100.00 (0.00) & 3.00 & 0.00 & 97.00 \\
+        20 & 71.64 & 100.00 (82.69) & 33.00 & 0.00 & 67.00 \\
         \hline
     \end{tabular}
-    \caption{Score summary (no junctions)}
+    \caption{Score summary without junctions.}
 \end{table}
 
 \begin{table}[H]
     \centering
     \begin{tabular}{cccccccccc}
         \hline
-            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+            Iter & Runs & Mean & Median & IQR & Min & Max & Low & Medium & High \\
         \hline
-            1600 & 10 & 33.25 & 35.20 & 15.00 & 100.00 & 17.50 & 8 & 0 & 2 \\
-            3200 & 10 & 91.75 & 26.09 & 17.50 & 100.00 & 100.00 & 1 & 0 & 9 \\
-            4800 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            6400 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            8000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            9600 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            11200 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            12800 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            14400 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            16000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            1600 & 10 & 33.25 & 17.50 & 1.88 & 15.00 & 100.00 & 8 & 0 & 2 \\
+            3200 & 10 & 91.75 & 100.00 & 0 & 17.50 & 100.00 & 1 & 0 & 9 \\
+            4800 & 10 & 100.00 & 100.00 & 0 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            6400 & 10 & 100.00 & 100.00 & 0 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            8000 & 10 & 100.00 & 100.00 & 0 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            9600 & 10 & 100.00 & 100.00 & 0 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            11200 & 10 & 100.00 & 100.00 & 0 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            12800 & 10 & 100.00 & 100.00 & 0 & 100.00 & 100.00 & 0 & 0& 10 \\
+            14400 & 10 & 100.00 & 100.00 & 0 & 100.00 & 100.00 & 0 & 0 & 10 \\
+            16000 & 10 & 100.00 & 100.00 & 0 & 100.00 & 100.00 & 0 & 0 & 10 \\
         \hline
     \end{tabular}
-    \caption{12 pieces, no junctions}
+    \caption{12 pieces, per-iteration scores without junctions}
 \end{table}
 
 \begin{table}[H]
     \centering
     \begin{tabular}{cccccccccc}
         \hline
-            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        Iter & Runs & Mean & Median & IQR & Min & Max & Low & Medium & High \\
         \hline
-            1600 & 10 & 75.06 & 40.16 & 15.62 & 100.00 & 100.00 & 3 & 0 & 7 \\
-            3200 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            4800 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            6400 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            8000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            9600 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            11200 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            12800 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            14400 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            16000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+        1600  & 10 & 75.06  & 100.00 & 61.87 & 15.62  & 100.00 & 3 & 0 & 7 \\
+        3200  & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
+        4800  & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
+        6400  & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
+        8000  & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
+        9600  & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
+        11200 & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
+        12800 & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
+        14400 & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
+        16000 & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
         \hline
     \end{tabular}
-    \caption{16 pieces, no junctions}
+    \caption{16 pieces, per-iteration scores without junctions}
 \end{table}
 
 \begin{table}[H]
     \centering
     \begin{tabular}{cccccccccc}
         \hline
-            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        Iter & Runs & Mean & Median & IQR & Min & Max & Low & Medium & High \\
         \hline
-            1600 & 10 & 28.15 & 34.73 & 10.00 & 94.00 & 11.50 & 8 & 0 & 2 \\
-            3200 & 10 & 64.07 & 42.57 & 13.00 & 100.00 & 94.00 & 4 & 0 & 6 \\
-            4800 & 10 & 40.90 & 40.80 & 13.75 & 100.00 & 16.75 & 7 & 0 & 3 \\
-            6400 & 10 & 74.42 & 41.19 & 13.00 & 100.00 & 100.00 & 3 & 0 & 7 \\
-            8000 & 10 & 75.25 & 39.85 & 17.50 & 100.00 & 100.00 & 3 & 0 & 7 \\
-            9600 & 10 & 66.70 & 42.99 & 16.00 & 100.00 & 100.00 & 4 & 0 & 6 \\
-            11200 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
-            12800 & 10 & 75.10 & 40.09 & 16.75 & 100.00 & 100.00 & 3 & 0 & 7 \\
-            14400 & 10 & 91.75 & 26.09 & 17.50 & 100.00 & 100.00 & 1 & 0 & 9 \\
-            16000 & 10 & 100.00 & 0.00 & 100.00 & 100.00 & 100.00 & 0 & 0 & 10 \\
+        1600  & 10 & 28.15  & 11.50 & 3.56  & 10.00  & 94.00  & 8 & 0 & 2 \\
+        3200  & 10 & 64.07  & 94.00 & 82.69 & 13.00  & 100.00 & 4 & 0 & 6 \\
+        4800  & 10 & 40.90  & 16.75 & 64.69 & 13.75  & 100.00 & 7 & 0 & 3 \\
+        6400  & 10 & 74.42  & 100.00 & 62.44 & 13.00  & 100.00 & 3 & 0 & 7 \\
+        8000  & 10 & 75.25  & 100.00 & 61.87 & 17.50  & 100.00 & 3 & 0 & 7 \\
+        9600  & 10 & 66.70  & 100.00 & 82.50 & 16.00  & 100.00 & 4 & 0 & 6 \\
+        11200 & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
+        12800 & 10 & 75.10  & 100.00 & 61.87 & 16.75  & 100.00 & 3 & 0 & 7 \\
+        14400 & 10 & 91.75  & 100.00 & 0.00  & 17.50  & 100.00 & 1 & 0 & 9 \\
+        16000 & 10 & 100.00 & 100.00 & 0.00  & 100.00 & 100.00 & 0 & 0 & 10 \\
         \hline
     \end{tabular}
-    \caption{20 pieces, no junctions}
+    \caption{20 pieces, per-iteration scores without junctions}
 \end{table}
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{lcccccc}
+    \begin{tabular}{lccccc}
         \hline
-            Pieces & Mean & Std & Bad (\%) & Mid (\%) & Good (\%) \\
+        Pieces & Mean Score & Median (IQR) & Low (\%) & Medium (\%) & High (\%) \\
         \hline
-            12 & 60.56 & 13.57 & 11.00 & 89.00 & 0.00 \\
-            16 & 54.83 & 19.19 & 8.00 & 79.00 & 13.00 \\
-            20 & 63.24 & 25.12 & 16.00 & 39.00 & 45.00 \\
-        \hline
-    \end{tabular}
-    \caption{Score summary (with junctions)}
-\end{table}
-
-\begin{table}[H]
-    \centering
-    \begin{tabular}{cccccccccc}
-        \hline
-            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
-        \hline
-            1000  & 10 & 29.61 & 12.92 & 12.89 & 52.81 & 25.56 & 9 & 1 & 0 \\
-            2500  & 10 & 55.12 & 17.84 & 12.80 & 65.91 & 64.31 & 2 & 8 & 0 \\
-            5000  & 10 & 60.55 & 6.06  & 51.76 & 64.31 & 64.31 & 0 & 10 & 0 \\
-            7500  & 10 & 65.86 & 6.64  & 51.76 & 74.19 & 64.31 & 0 & 10 & 0 \\
-            10000 & 10 & 65.17 & 5.22  & 60.05 & 74.19 & 64.31 & 0 & 10 & 0 \\
-            15000 & 10 & 67.25 & 5.88  & 60.05 & 74.19 & 64.31 & 0 & 10 & 0 \\
-            20000 & 10 & 66.37 & 3.51  & 64.31 & 72.60 & 64.31 & 0 & 10 & 0 \\
-            30000 & 10 & 64.29 & 5.90  & 51.76 & 72.60 & 64.31 & 0 & 10 & 0 \\
-            40000 & 10 & 66.96 & 4.28  & 64.31 & 74.19 & 64.31 & 0 & 10 & 0 \\
-            50000 & 10 & 64.42 & 3.97  & 60.05 & 72.60 & 64.31 & 0 & 10 & 0 \\
+        12 & 60.56 & 64.31 (4.26) & 11.00 & 89.00 & 0.00 \\
+        16 & 54.83 & 52.45 (12.42) & 8.00 & 79.00 & 13.00 \\
+        20 & 63.24 & 55.61 (43.81) & 16.00 & 39.00 & 45.00 \\
         \hline
     \end{tabular}
-    \caption{12 pieces, with junctions}
+    \caption{Score summary with junctions.}
 \end{table}
 
 \begin{table}[H]
     \centering
     \begin{tabular}{cccccccccc}
         \hline
-            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        Iter & Runs & Mean & Median & IQR & Min & Max & Low & Medium & High \\
         \hline
-            1000  & 10 & 28.11 & 30.58 & -12.81 & 91.13 & 26.38 & 8 & 1 & 1 \\
-            2500  & 10 & 54.75 & 13.30 & 46.66  & 90.90 & 52.45 & 0 & 9 & 1 \\
-            5000  & 10 & 64.92 & 20.33 & 46.66  & 93.37 & 52.45 & 0 & 7 & 3 \\
-            7500  & 10 & 51.96 & 4.67  & 45.82  & 59.08 & 52.45 & 0 & 10 & 0 \\
-            10000 & 10 & 54.56 & 13.99 & 45.82  & 93.37 & 52.45 & 0 & 9 & 1 \\
-            15000 & 10 & 59.31 & 20.23 & 45.82  & 100.00 & 52.45 & 0 & 8 & 2 \\
-            20000 & 10 & 59.39 & 18.39 & 45.82  & 93.37 & 52.45 & 0 & 8 & 2 \\
-            30000 & 10 & 57.62 & 13.13 & 45.82  & 93.37 & 52.87 & 0 & 9 & 1 \\
-            40000 & 10 & 55.43 & 6.34  & 45.82  & 69.02 & 52.45 & 0 & 10 & 0 \\
-            50000 & 10 & 62.29 & 17.74 & 45.82  & 93.37 & 55.76 & 0 & 8 & 2 \\
+        1000   & 10 & 29.61 & 25.56 & 16.70 & 12.89 & 52.81 & 9  & 1  & 0 \\
+        2500   & 10 & 55.12 & 64.31 & 8.79  & 12.80 & 65.91 & 2  & 8  & 0 \\
+        5000   & 10 & 60.55 & 64.31 & 9.41  & 51.76 & 64.31 & 0  & 10 & 0 \\
+        7500   & 10 & 65.86 & 64.31 & 6.21  & 51.76 & 74.19 & 0  & 10 & 0 \\
+        10000  & 10 & 65.17 & 64.31 & 4.39  & 60.05 & 74.19 & 0  & 10 & 0 \\
+        15000  & 10 & 67.25 & 64.31 & 9.48  & 60.05 & 74.19 & 0  & 10 & 0 \\
+        20000  & 10 & 66.37 & 64.31 & 3.01  & 64.31 & 72.60 & 0  & 10 & 0 \\
+        30000  & 10 & 64.29 & 64.31 & 0.00  & 51.76 & 72.60 & 0  & 10 & 0 \\
+        40000  & 10 & 66.96 & 64.31 & 6.21  & 64.31 & 74.19 & 0  & 10 & 0 \\
+        50000  & 10 & 64.42 & 64.31 & 4.39  & 60.05 & 72.60 & 0  & 10 & 0 \\
         \hline
     \end{tabular}
-    \caption{16 pieces, with junctions}
+    \caption{12 pieces, per-iteration scores without junctions}
 \end{table}
 
 \begin{table}[H]
     \centering
     \begin{tabular}{cccccccccc}
         \hline
-            Iter & Runs & Mean & Std & Min & Max & Median & Bad & Mid & Good \\
+        Iter & Runs & Mean & Median & IQR & Min & Max & Low & Medium & High \\
         \hline
-            1000  & 10 & 34.90 & 12.93 & 6.25  & 55.54 & 33.04 & 7 & 3 & 0 \\
-            2500  & 10 & 39.06 & 17.70 & 16.90 & 80.22 & 38.95 & 6 & 3 & 1 \\
-            5000  & 10 & 48.53 & 18.80 & 16.78 & 88.51 & 49.51 & 2 & 7 & 1 \\
-            7500  & 10 & 61.23 & 25.29 & 27.15 & 100.00 & 47.89 & 1 & 5 & 4 \\
-            10000 & 10 & 62.98 & 21.30 & 40.41 & 94.48 & 51.83 & 0 & 7 & 3 \\
-            15000 & 10 & 70.00 & 23.18 & 40.78 & 94.48 & 84.69 & 0 & 4 & 6 \\
-            20000 & 10 & 74.99 & 20.61 & 45.10 & 94.48 & 85.24 & 0 & 3 & 7 \\
-            30000 & 10 & 79.89 & 18.11 & 45.93 & 94.48 & 87.81 & 0 & 2 & 8 \\
-            40000 & 10 & 70.90 & 22.89 & 40.41 & 94.48 & 85.05 & 0 & 4 & 6 \\
-            50000 & 10 & 89.88 & 6.63  & 75.62 & 100.00 & 88.95 & 0 & 1 & 9 \\
+        1000   & 10 & 28.11 & 26.38 & 14.09 & -12.81 & 91.13  & 8 & 1  & 1 \\
+        2500   & 10 & 54.75 & 52.45 & 6.58  & 46.66  & 90.90  & 0 & 9  & 1 \\
+        5000   & 10 & 64.92 & 52.45 & 34.07 & 46.66  & 93.37  & 0 & 7  & 3 \\
+        7500   & 10 & 51.96 & 52.45 & 4.35  & 45.82  & 59.08  & 0 & 10 & 0 \\
+        10000  & 10 & 54.56 & 52.45 & 4.97  & 45.82  & 93.37  & 0 & 9  & 1 \\
+        15000  & 10 & 59.31 & 52.45 & 11.60 & 45.82  & 100.00 & 0 & 8  & 2 \\
+        20000  & 10 & 59.39 & 52.45 & 10.15 & 45.82  & 93.37  & 0 & 8  & 2 \\
+        30000  & 10 & 57.62 & 52.87 & 5.80  & 45.82  & 93.37  & 0 & 9  & 1 \\
+        40000  & 10 & 55.43 & 52.45 & 6.63  & 45.82  & 69.02  & 0 & 10 & 0 \\
+        50000  & 10 & 62.29 & 55.76 & 14.08 & 45.82  & 93.37  & 0 & 8  & 2 \\
         \hline
     \end{tabular}
-    \caption{20 pieces, with junctions}
+    \caption{16 pieces, per-iteration scores with junctions}
 \end{table}
 
-\subsubsection{Profiling results}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccccccccc}
+        \hline
+        Iter & Runs & Mean & Median & IQR & Min & Max & Low & Medium & High \\
+        \hline
+        1000   & 10 & 34.90 & 33.04 & 8.50  & 6.25  & 55.54  & 7  & 3 & 0 \\
+        2500   & 10 & 39.06 & 38.95 & 14.20 & 16.90 & 80.22  & 6  & 3 & 1 \\
+        5000   & 10 & 48.53 & 49.51 & 12.59 & 16.78 & 88.51  & 2  & 7 & 1 \\
+        7500   & 10 & 61.23 & 47.89 & 39.43 & 27.15 & 100.00 & 1  & 5 & 4 \\
+        10000  & 10 & 62.98 & 51.83 & 38.34 & 40.41 & 94.48  & 0  & 7 & 3 \\
+        15000  & 10 & 70.00 & 84.69 & 40.56 & 40.78 & 94.48  & 0  & 4 & 6 \\
+        20000  & 10 & 74.99 & 85.24 & 34.22 & 45.10 & 94.48  & 0  & 3 & 7 \\
+        30000  & 10 & 79.89 & 87.81 & 4.71  & 45.93 & 94.48  & 0  & 2 & 8 \\
+        40000  & 10 & 70.90 & 85.05 & 42.86 & 40.41 & 94.48  & 0  & 4 & 6 \\
+        50000  & 10 & 89.88 & 88.95 & 4.14  & 75.62 & 100.00 & 0  & 1 & 9 \\
+        \hline
+    \end{tabular}
+    \caption{20 pieces, per-iteration scores with junctions}
+\end{table}
+
+\subsection{Profiling results}\label{profiler-results}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/profiler-comparison.png}
-    \caption{Figure showing a comparison between two performance profiling results.}
+    \caption{Figure showing the effect pickling had on generator execution speed.}
     \label{fig:profiler}
 \end{figure}
 
-\subsubsection{Available pieces testing}
+\subsection{Low Quality Track}\label{low-quality-track}
 
 \begin{figure}[H]
     \centering
@@ -291,7 +250,7 @@
         \begin{itemize}
             \item \textbf{GraphViz:} Required for visualizing track graphs. Download and install from \url{https://graphviz.org/download/}.
             \item \textbf{VSCode:} Recommended IDE for running the project.
-            \item \textbf{Python packages:} Installed automatically via the pre-launch script. These include: \texttt{numpy, matplotlib, networkx, pyyaml}.
+            \item \textbf{Python packages:} Installed automatically via the pre-launch script, which runs \texttt{pip install} on all packages found in the \texttt{v4/TrackLayoutV4/Config/requirements.txt} file. These include: \texttt{numpy, matplotlib, networkx, pyyaml}.
         \end{itemize}
     \item \textbf{Installation Steps:} 
     \begin{enumerate}
@@ -372,7 +331,8 @@ This modular separation allows developers to modify evaluation metrics, add new 
 \subsubsection{Installation and Development Setup}
 \begin{itemize}
     \item \textbf{Development Environment:} Python 3.10+, VSCode or PyCharm, and standard scientific packages (\texttt{numpy}, \texttt{networkx}, \texttt{matplotlib}).
-    \item \textbf{Dependencies:} The pre-launch script is automatically run when one of the debug configurations are run.
+    \item \textbf{Dependencies:} The pre-launch script is automatically run when one of the debug configurations are run, which runs \texttt{pip install} on all packages found in the
+    \texttt{v4/TrackLayoutV4/Config/requirements.txt} file.
     \item \textbf{GraphViz:} Required for visualizing track graphs. Install from \url{https://graphviz.org/download/}.
     \item \textbf{Building from Source:} Open the \texttt{v4/TrackLayoutV4} folder in VSCode. Select the appropriate debug configuration and click run.
 \end{itemize}
@@ -417,33 +377,3 @@ Performance depends on the number of iterations, the number of workers, and trac
 \end{itemize}
 
 \newpage
-
-\subsubsection{TBC}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-1-junctions.pdf}
-    \caption{Figure showing the average scores for straights and curves with 1 junction.}
-    \label{fig:average-score-1-junctions}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-2-junctions.pdf}
-    \caption{Figure showing the average scores for straights and curves with 2 junctions.}
-    \label{fig:average-score-2-junctions}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-3-junctions.pdf}
-    \caption{Figure showing the average scores for straights and curves with 3 junctions.}
-    \label{fig:average-score-3-junctions}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-4-junctions.pdf}
-    \caption{Figure showing the average scores for straights and curves with 4 junctions.}
-    \label{fig:average-score-4-junctions}
-\end{figure}

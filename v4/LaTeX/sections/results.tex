@@ -30,66 +30,71 @@ problem size, beyond which additional parallelism provides limited benefit, and 
 
 \subsubsection{Consistency of Generated Track Layouts}
 
-In this and all subsequent subsections of Section~\ref{results}, the term performance is used to denote the quality and consistency of the generated tracks.
+In this and all subsequent subsections of Section~\ref{results}, the term performance denotes the quality and consistency of the generated tracks. In this context, consistency refers
+to the degree to which the scores of generated tracks remain stable across multiple runs under the same configuration.
 
-Figures~\ref{fig:distribution-no-junctions} and \ref{fig:distribution-with-junctions} illustrate the consistency of the track generator across multiple runs and configurations. The
-green line at 80 marks the threshold for high-quality tracks, while the red line at 40 indicates the threshold for poor-quality tracks. Each iteration sample was repeated ten times to
-ensure that the box plots accurately capture the variability and reliability of the generator.
+Figures~\ref{fig:distribution-no-junctions} and \ref{fig:distribution-with-junctions} illustrate the consistency of the track generator across multiple runs and configurations. Each
+iteration sample was repeated ten times to ensure that the plots accurately capture the consistency of the generator.
 
 For layouts without junctions (Figure~\ref{fig:distribution-no-junctions}), we observe that smaller configurations (12 and 16 pieces) quickly converge to high-quality tracks after a
-modest number of iterations. Specifically, the 12-piece layout reaches a near-perfect mean score of 100 by 4800 iterations, with zero variance, indicating extremely consistent
-generation. Similarly, the 16-piece layout achieves perfect scores by 3200 iterations, demonstrating that the generator reliably produces optimal layouts as the iteration count
-increases. Even in early iterations, the proportion of bad tracks is minimal (less than 10\%), and there are no middling tracks, emphasizing that the generator rarely produces
+modest number of iterations. Specifically, the 12-piece layout reaches a perfect mean score of 100 by 4800 iterations, with zero variance accross ten repeats, indicating extremely
+consistent generation. Similarly, the 16-piece layout achieves perfect scores by 3200 iterations, demonstrating that the generator reliably produces optimal layouts as the iteration
+count increases. Even in early iterations, the proportion of bad tracks is minimal (less than 10\%), and there are no middling tracks, emphasizing that the generator rarely produces
 low-quality outputs for these configurations.
 
-Larger layouts (20 pieces) exhibit more variability in early iterations, as reflected in the wider interquartile ranges and higher standard deviations. Early runs (1600-9600
+Larger layouts (20 pieces) exhibit more variability in early iterations, as reflected Figure~\ref{fig:distribution-no-junctions}. Early runs (1600-9600
 iterations) show a mixture of bad and good runs, with bad-track rates reaching up to 33\%. However, after approximately 11200 iterations, the generator consistently produces
 high-quality tracks, and the median scores reach 100, illustrating that iteration count plays a key role in stabilizing performance for larger layouts.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/proportions-no-junctions.pdf}
+    \caption{Consistency of generator without including junctions.}
+    \label{fig:distribution-no-junctions}
+\end{figure}
 
 When junctions are included (Figure~\ref{fig:distribution-with-junctions}), the overall variability increases across all layout sizes. For smaller layouts (12 and 16 pieces), median
 scores remain in the middling range for the majority of iterations, though the generator still produces occasional good runs even at early iteration counts. The 20-piece layouts
 display the greatest variability, with a notable presence of bad and middling tracks in early iterations. However, with increasing iterations (beyond 30000), the generator gradually
 converges to higher-quality outputs, with good-run rates improving significantly.
 
-Overall, these results demonstrate that the track generator is capable of producing highly consistent layouts, particularly for smaller configurations or after sufficient iterations. The inclusion of junctions increases variability, but high-quality outputs remain achievable with adequate sampling, highlighting both the reliability and scalability of the generator.
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figs/distribution-no-junctions.pdf}
-    \caption{Consistency of generator without including junctions.}
-    \label{fig:distribution-no-junctions}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figs/distribution-with-junctions.pdf}
-    \caption{Consistency of generator including junctions.}
+    \includegraphics[width=\textwidth]{figs/violin-with-junctions.pdf}
+    \caption{Distribution of generated track scores including junctions. The green line indicates the threshold for high-quality tracks, the red
+    line marks the threshold for low-quality tracks, and scores between these lines are considered middling.}
     \label{fig:distribution-with-junctions}
 \end{figure}
 
-While the score of produced tracks is consistent, the layout produced may not be. In smaller piece sets without junctions, the number of valid solutions can be very limited. 
-This means that the generator produces consistent layouts, as seen in Figure~\ref{fig:small-tracks-no-junctions}.
+Overall, these results demonstrate that the track generator is capable of producing highly consistent layouts, particularly for smaller configurations or after sufficient iterations.
+The inclusion of junctions increases variability, but high-quality outputs remain achievable with adequate sampling, highlighting both the reliability and scalability of the generator.
+
+The consistency of the generator can be evaluated not only by the scores of produced tracks but also by the similarity of the layouts themselves. Even when scores are consistent, the
+layouts may vary depending on the number of available pieces and the presence of junctions.  
+
+For smaller sets of pieces without junctions, the number of valid track configurations is limited, resulting in highly consistent layouts, as illustrated in 
+Figure~\ref{fig:small-tracks-no-junctions}.  
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-1.png}
-        \caption{Run 1.}
+        \caption{Run 1 with a score of 100.}
         \label{fig:small-track-no-junctions-1}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-2.png}
-        \caption{Run 2.}
+        \caption{Run 2 with a score of 100.}
         \label{fig:small-track-no-junctions-2}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-3.png}
-        \caption{Run 3.}
+        \caption{Run 3 with a score of 100.}
         \label{fig:small-track-no-junctions-3}
     \end{subfigure}
     \caption{Examples of tracks produced on consecutive runs with 4 curves and 2 straights.}
@@ -103,21 +108,21 @@ However in larger sets of pieces, still without junctions, the produced layouts 
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-1.png}
-        \caption{Run 1.}
+        \caption{Run 1 with a score of 100.}
         \label{fig:large-track-no-junctions-1}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-2.png}
-        \caption{Run 2.}
+        \caption{Run 2 with a score of 100.}
         \label{fig:large-track-no-junctions-2}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-3.png}
-        \caption{Run 3.}
+        \caption{Run 3 with a score of 100.}
         \label{fig:large-track-no-junctions-3}
     \end{subfigure}
     \caption{Examples of tracks produced on consecutive runs with 10 curves and 10 straights.}
@@ -131,24 +136,24 @@ When junctions are included, even small sets of available pieces can produce var
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-junction-1.png}
-        \caption{Run 1.}
+        \caption{Run 1 with a score of 70.68.}
         \label{fig:small-track-junctions-1}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-junction-2.png}
-        \caption{Run 2.}
+        \caption{Run 2 with a score of 57.62.}
         \label{fig:small-track-junctions-2}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/small-track-junction-3.png}
-        \caption{Run 3.}
+        \caption{Run 3 with a score of 66.02.}
         \label{fig:small-track-junctions-3}
     \end{subfigure}
-    \caption{Examples of tracks produced on consecutive runs with 4 curves and 2 straights and 4 junctions.}
+    \caption{Examples of tracks produced on consecutive runs with 4 curves, 2 straights, and 4 junctions.}
     \label{fig:small-tracks-junctions}
 \end{figure}
 
@@ -159,33 +164,34 @@ Junctions also increase the variety of tracks produced with large sets of pieces
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-junction-1.png}
-        \caption{Run 1.}
+        \caption{Run 1 with a score of 83.84.}
         \label{fig:large-track-junctions-1}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-junction-2.png}
-        \caption{Run 2.}
+        \caption{Run 2 with a score of 40.68.}
         \label{fig:large-track-junctions-2}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.32\linewidth}
         \centering
         \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/large-track-junction-3.png}
-        \caption{Run 3.}
+        \caption{Run 3 with a score of 79.17.}
         \label{fig:large-track-junctions-3}
     \end{subfigure}
-    \caption{Examples of tracks produced on consecutive runs with 4 curves and 2 straights and 4 junctions.}
+    \caption{Examples of tracks produced on consecutive runs with 10 curves, 10 straights, and 4 junctions.}
     \label{fig:large-tracks-junctions}
 \end{figure}
 
 All runs for Figures~\ref{fig:small-tracks-no-junctions} through \ref{fig:large-tracks-junctions} where performed using the configuration values found in Table~\ref{tab:default-config}.
 
 \subsection{Available Pieces}\label{available-pieces}
-Figure~\ref{fig:average-score-no-junctions} shows the average score for all pairs of straights and curves values from one to ten. This highlights that when only straights and curves are
-present in the available pieces, the combinations that produce valid tracks are limited. Note that due to the metric design mentioned in Section~\ref{metrics}, a score of 17.5 means
-no layout was found that connected into a continuos loop. An example of one of these tracks can be found in Figure~\ref{fig:track-with-score-of-17-5}.
+Figure~\ref{fig:average-score-no-junctions} shows the average score for all combinations of straights and curves ranging from one to ten. This illustrates that when only straights and
+curves are available, the number of valid track layouts is limited. In particular, constructing a complete loop requires an even number of curves, with a minimum of four. The only
+exception occurs when there are exactly two straights, for which only two valid tracks exist. As described in Section~\ref{metrics}, a score of 17.5 indicates that no layout was able
+to form a continuous loop. An example of such a track is shown in Figure~\ref{fig:track-with-score-of-17-5}.
 
 \begin{figure}[H]
     \centering
@@ -197,14 +203,42 @@ no layout was found that connected into a continuos loop. An example of one of t
 However, Figure~\ref{fig:average-score-no-junctions} highlights the consistency of the generator. If there are valid layouts for a given set of straights and curves, the generator 
 consistently produces high quality layouts. 
 
-\subsection{Returning to the Objectives}
+\begin{figure}[H]
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-1-junctions.pdf}
+        \caption{Figure showing the average scores for straights and curves with 1 junction.}
+        \label{fig:average-score-1-junctions}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-2-junctions.pdf}
+        \caption{Figure showing the average scores for straights and curves with 2 junctions.}
+        \label{fig:average-score-2-junctions}
+    \end{subfigure}
 
-This section evaluates whether the objectives defined in the introduction were achieved.
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-3-junctions.pdf}
+        \caption{Figure showing the average scores for straights and curves with 3 junctions.}
+        \label{fig:average-score-3-junctions}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figs/average-score-4-junctions.pdf}
+        \caption{Figure showing the average scores for straights and curves with 4 junctions.}
+        \label{fig:average-score-4-junctions}
+    \end{subfigure}
+    \caption{Heatmaps showing the affect of adding increasing numbers of junctions to tracks.}
+    \label{fig:junction-heatmaps}
+\end{figure}
+
+\subsection{Returning to the Objectives}
 
 \subsubsection{Objective 1: Improve the configurability of the generator.}
 
 This objective has been achieved through the addition of a config YAML file. This provides a more user friendly way of modifying the parameters, without having to make code changes.
-A breakdown of each tunable parameter and the corresponding default value can be found in \ref{default-config}.
+A breakdown of each tunable parameter and the corresponding default value can be found in Table~\ref{tab:default-config}.
 
 \subsubsection{Objective 2: Impliment parallel programming to improve the speed of the generator.}
 This objective was successfully achieved. The introduction of parallel workers resulted in a significant reduction in execution time, with improvements of up to 84\% observed 
@@ -212,17 +246,16 @@ This objective was successfully achieved. The introduction of parallel workers r
 associated with parallel execution.
 
 \subsubsection{Objective 3: Produce high-quality layouts.}
-The results indicate that the generator is capable of producing high-quality layouts under a range of conditions, although performance varies depending on the complexity of the
-configuration. In scenarios without junctions, the algorithm consistently achieved near-perfect scores, with high good-run rates and minimal occurrence of invalid or low-quality
-layouts. This demonstrates that, for simpler track configurations, the method reliably converges to optimal or near-optimal solutions. This can be seen in Figure~\ref{fig:distribution-no-junctions}.
+The results show that the generator can produce high-quality layouts across a range of conditions, though performance varies with configuration complexity. In scenarios without
+junctions, the algorithm consistently achieves near-perfect scores, with high-quality outputs and very few invalid or low-quality layouts. This indicates reliable convergence to
+optimal or near-optimal solutions for simpler track configurations (Figure~\ref{fig:distribution-no-junctions}).
 
-When junctions are introduced, the problem becomes significantly more challenging, as reflected by lower mean scores and a higher proportion of middling results. Despite this, the
-generator still produces valid and complete layouts, and performance improves with increased iteration counts, particularly for larger piece sets where good-run rates rise
-substantially at higher iterations. The variation observed across runs suggests effective exploration of the search space, while the overall trends indicate that the algorithm is
-capable of refining solutions over time. This can be seen in Figure~\ref{fig:distribution-with-junctions}.
+Introducing junctions increases problem difficulty, reducing consistency (Figure~\ref{fig:distribution-with-junctions}). Despite this, the generator continues to produce valid
+layouts, with performance improving as iteration counts increase. This is particularly evident for larger piece sets, where success rates rise substantially at higher iterations. The
+variation between runs suggests effective exploration of the search space, while overall trends indicate the algorithm's ability to refine solutions over time.
 
-Taken together, these results demonstrate that the system meets the objective of producing high-quality layouts, particularly for simpler configurations, while also maintaining
-robustness and scalability as problem complexity increases.
+Overall, the system meets its objective of generating high-quality layouts, performing especially well on simpler configurations while remaining robust and scalable as complexity
+increases.
 
 \subsubsection{Objective 4: Analyse generator performance.}
 Performance analysis was conducted using both timing measurements and profiling tools. These analyses identified key bottlenecks and guided optimisation efforts, resulting in 
