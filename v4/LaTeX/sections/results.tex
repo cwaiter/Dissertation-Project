@@ -233,6 +233,11 @@ consistently produces high quality layouts.
     \label{fig:junction-heatmaps}
 \end{figure}
 
+Figures~\ref{fig:average-score-1-junctions} through \ref{fig:average-score-4-junctions} demonstrate the affect of adding junctions to the set of available pieces. While junctions do
+increase the number of possible tracks, they also reduce consistency and in general reduce the average score of tracks. Partly this is due to the increased possible track search
+space, but it also is due to the under underutilised junction penalty, as discussed in Section~\ref{metrics}. When a track has a high ratio of junctions to other pieces, the chances
+of a junction being underutilised is high, reducing the score. 
+
 \subsection{Returning to the Objectives}
 
 \subsubsection{Objective 1: Improve the configurability of the generator.}
