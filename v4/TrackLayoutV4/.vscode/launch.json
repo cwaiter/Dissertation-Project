@@ -10,6 +10,9 @@
             "request": "launch",
             "module": "main",
             "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "linux": {
+                "python": "${workspaceFolder}/.venv/bin/python"
+            },
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "env": {
@@ -23,6 +26,9 @@
             "request": "launch",
             "module": "CValueTest.c_value_test",
             "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "linux": {
+                "python": "${workspaceFolder}/.venv/bin/python"
+            },
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "env": {
@@ -36,6 +42,9 @@
             "request": "launch",
             "module": "TimingTest.timing_test",
             "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "linux": {
+                "python": "${workspaceFolder}/.venv/bin/python"
+            },
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "env": {
@@ -49,6 +58,9 @@
             "request": "launch",
             "module": "IterationPieceScoreTest.iteration_piece_score_test",
             "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "linux": {
+                "python": "${workspaceFolder}/.venv/bin/python"
+            },
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "env": {
@@ -62,6 +74,9 @@
             "request": "launch",
             "module": "AvailablePiecesTest.available_pieces_test",
             "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "linux": {
+                "python": "${workspaceFolder}/.venv/bin/python"
+            },
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "env": {
